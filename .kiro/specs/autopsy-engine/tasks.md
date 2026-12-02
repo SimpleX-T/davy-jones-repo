@@ -22,57 +22,57 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Map all 9 `Cause` enum values to their sea metaphor strings
     - _Requirements: 4.2_
 
-- [ ] 3. Implement signal collection layer
-  - [ ] 3.1 Create `packages/autopsy/src/signal-collector.ts` with `ETagCache` interface and in-memory implementation
+- [x] 3. Implement signal collection layer
+  - [x] 3.1 Create `packages/autopsy/src/signal-collector.ts` with `ETagCache` interface and in-memory implementation
     - Implement cache with `get(url)` and `set(url, etag, body)` methods
     - _Requirements: 1.2_
   
-  - [ ] 3.2 Implement `collectSignals()` function skeleton with retry logic
+  - [x] 3.2 Implement `collectSignals()` function skeleton with retry logic
     - Add jittered exponential backoff (base 1s, factor 2, ±20% jitter, max 3 retries)
     - Add rate-limit detection from `X-RateLimit-Remaining` header
     - Track `missingFields` array for skipped signals
     - _Requirements: 1.3, 1.4_
   
-  - [ ] 3.3 Add GitHub API calls for base repo data and commit info
+  - [x] 3.3 Add GitHub API calls for base repo data and commit info
     - `GET /repos/{owner}/{repo}` for archived, stars, forks, issues, dates, description, license, is_fork
     - `GET /repos/{owner}/{repo}/commits?per_page=1` for last commit SHA and date
     - Use ETag cache for each request
     - _Requirements: 1.1_
   
-  - [ ] 3.4 Add GitHub API calls for contributor and commit frequency data
+  - [x] 3.4 Add GitHub API calls for contributor and commit frequency data
     - `GET /repos/{owner}/{repo}/stats/contributors` for total commits, top contributor percentage
     - `GET /repos/{owner}/{repo}/stats/commit_activity` for 52-week frequency array
     - Implement commit frequency decay calculation (last 3 months < 10% of first 3 months)
     - _Requirements: 1.1, 1.10, 1.11_
   
-  - [ ] 3.5 Add GitHub API calls for issues, PRs, and CI status
+  - [x] 3.5 Add GitHub API calls for issues, PRs, and CI status
     - `GET /repos/{owner}/{repo}/issues?state=open` with comment counts for unanswered ratio
     - `GET /repos/{owner}/{repo}/pulls?state=open` for PR count and stale age
     - `GET /repos/{owner}/{repo}/commits/HEAD/check-runs` for CI status
     - _Requirements: 1.1, 1.9_
   
-  - [ ] 3.6 Add dependency manifest detection and parsing
+  - [x] 3.6 Add dependency manifest detection and parsing
     - `GET /repos/{owner}/{repo}/contents/` to find manifest files
     - Parse `package.json`, `requirements.txt`, `Cargo.toml`, `go.mod`, `pom.xml`
     - Compute `dep_outdated_ratio` against known-deprecated package list
     - Handle missing manifests by setting ratio to 0
     - _Requirements: 1.5, 1.6_
   
-  - [ ] 3.7 Add fork analysis and README signal detection
+  - [x] 3.7 Add fork analysis and README signal detection
     - `GET /repos/{owner}/{repo}/forks` to count active forks after upstream
     - `GET /repos/{owner}/{repo}/readme` and extract first 2000 characters
     - Search README for all signal strings case-insensitively
     - Search description for signal strings
     - _Requirements: 1.7, 1.8_
   
-  - [ ]* 3.8 Write unit tests for signal collector
+  - [x]* 3.8 Write unit tests for signal collector
     - Test ETag caching behavior (second call uses cached response on 304)
     - Test retry logic with 429/5xx responses
     - Test partial result on rate-limit exhaustion
     - Test dep_outdated_ratio calculation with known manifests
     - Test README signal detection with strings at positions <2000 and >2000
 
-- [ ] 4. Checkpoint - Ensure signal collection tests pass
+- [x] 4. Checkpoint - Ensure signal collection tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [x] 5. Implement dead gate check
