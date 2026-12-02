@@ -40,7 +40,14 @@ export const AutopsySchema = z
     dates: z.object({
       created: z.string().datetime(),
       lastPush: z.string().datetime(),
-      lastCommit: z.string().datetime(),
+      /** Null when the repo has no commits, and for startups (owner decision 4, 2026-12-02). */
+      lastCommit: z.string().datetime().nullable(),
+      /**
+       * Moment of death: the last commit (or last push when there are none); a startup's failure
+       * date. Optional only so autopsies written before 2026-12-02 still parse; the engine always
+       * sets it.
+       */
+      diedAt: z.string().datetime().optional(),
     }),
     confidence: ConfidenceSchema,
     hash: z.string().regex(/^[0-9a-f]{16}$/),
