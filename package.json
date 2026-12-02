@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "assets:optimize": "tsx scripts/assets-optimize.ts",
-    "eval:grounding": "tsx scripts/eval-grounding.ts"
+    "eval:grounding": "tsx scripts/eval-grounding.ts",
+    "models:check": "pnpm --filter @djr/server models:check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

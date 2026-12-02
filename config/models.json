@@ -27,8 +27,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "meta-llama/llama-3.1-8b-instruct:free",
-          "contextWindow": 131072,
+          "model": "google/gemma-4-26b-a4b-it:free",
+          "contextWindow": 262144,
           "jsonMode": false,
           "speedClass": "fast"
         }
@@ -60,8 +60,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "meta-llama/llama-3.1-8b-instruct:free",
-          "contextWindow": 131072,
+          "model": "google/gemma-4-26b-a4b-it:free",
+          "contextWindow": 262144,
           "jsonMode": false,
           "speedClass": "fast"
         }
@@ -131,8 +131,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "meta-llama/llama-3.1-70b-instruct:free",
-          "contextWindow": 131072,
+          "model": "google/gemma-4-31b-it:free",
+          "contextWindow": 262144,
           "jsonMode": true,
           "speedClass": "standard"
         }
@@ -150,8 +150,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "meta-llama/llama-3.1-70b-instruct:free",
-          "contextWindow": 131072,
+          "model": "google/gemma-4-31b-it:free",
+          "contextWindow": 262144,
           "jsonMode": true,
           "speedClass": "standard"
         }
@@ -169,8 +169,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "meta-llama/llama-3.1-70b-instruct:free",
-          "contextWindow": 131072,
+          "model": "google/gemma-4-31b-it:free",
+          "contextWindow": 262144,
           "jsonMode": true,
           "speedClass": "standard"
         }
@@ -195,8 +195,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "deepseek/deepseek-coder-v2-instruct:free",
-          "contextWindow": 131072,
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "contextWindow": 1000000,
           "jsonMode": true,
           "speedClass": "strong"
         }
@@ -221,8 +221,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "deepseek/deepseek-coder-v2-instruct:free",
-          "contextWindow": 131072,
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "contextWindow": 1000000,
           "jsonMode": true,
           "speedClass": "strong"
         }
@@ -247,8 +247,8 @@
         },
         {
           "provider": "openrouter",
-          "model": "deepseek/deepseek-coder-v2-instruct:free",
-          "contextWindow": 131072,
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "contextWindow": 1000000,
           "jsonMode": true,
           "speedClass": "strong"
         }

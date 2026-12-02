@@ -31,6 +31,7 @@ import {
   type RemoteProvider,
 } from './providers';
 import { RateLimitTracker } from './rate-limit';
+import { validateAgainstSnapshot } from './model-catalog';
 import { loadModelsConfig } from './tasks';
 import { UsageLog } from './usage-log';
 
@@ -92,6 +93,8 @@ export interface RouterLogger {
 export interface RouterOptions {
   env?: Partial<Env>;
   configPath?: string;
+  /** Defaults to models.available.json next to the config (written by `pnpm models:check`). */
+  catalogSnapshotPath?: string;
   /** Override provider modules (tests inject fakes here; no real HTTP). */
   providers?: Partial<Record<RemoteProvider, ProviderModule>>;
   sleep?: (ms: number) => Promise<void>;
@@ -134,7 +137,13 @@ export class LlmRouter {
   constructor(db: Database.Database, opts: RouterOptions = {}) {
     const now = opts.now ?? Date.now;
     this.env = opts.env ?? loadEnv();
-    this.chains = loadModelsConfig(opts.configPath ?? DEFAULT_MODELS_CONFIG);
+    const configPath = opts.configPath ?? DEFAULT_MODELS_CONFIG;
+    this.chains = loadModelsConfig(configPath);
+    // Decision 9: fail at boot if a configured model is missing from the last live catalogue.
+    validateAgainstSnapshot(
+      this.chains,
+      opts.catalogSnapshotPath ?? join(dirname(configPath), 'models.available.json'),
+    );
     this.modules = { ...DEFAULT_PROVIDERS, ...opts.providers };
     this.localModel =
       this.env.XENOVA_MODEL ??
