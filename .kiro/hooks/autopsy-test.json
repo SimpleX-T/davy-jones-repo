@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "Run autopsy tests on save",
+    "trigger": "PostFileSave",
+    "matcher": "packages/autopsy/",
+    "action": {
+      "type": "command",
+      "command": "cd /home/devtochukwu/Documents/C.O.D.E/djr && pnpm --filter autopsy test --run 2>&1 | tail -60"
+    }
+  }]
+}

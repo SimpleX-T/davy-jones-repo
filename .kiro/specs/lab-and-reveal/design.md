@@ -1,0 +1,999 @@
+# Design Document — lab-and-reveal
+
+## Overview
+
+This document covers the technical design for three contiguous surfaces of Davy Jones' Repo:
+
+- **Act III: The Laboratory** — a React Three Fiber gothic lab scene where the user diagnoses the dead repository, reviews donor candidates, drags limbs onto the skeleton harness, and pulls the lever to trigger real code generation via SSE-streamed `StitchEvent`s.
+- **Put to Rest** — burial (commit `TOMBSTONE.md` + archive), burn (repo deletion with multi-step confirmation), and lay a wreath (star + epitaph PNG card + OpenGraph page).
+- **Act V: The Reveal** — a Theatre.js orbit around the finished creature, a curtain-open transition, and the full Project View (Monaco editor with provenance annotations, live sandbox, stitch report, ZIP export, push to GitHub).
+
+The design integrates with four existing specs without re-specifying their internals: `stitching-pipeline` (SSE stream, `StitchEvent`, `FusionPlan`, `Donor_Selector`), `awakening-loop` (`AwakeningSession`, `awakening_complete`), `voyage-and-characters` (`CharacterTraits`, `Character_Renderer`, `Ghost_Material`, `Camera_Director`), `llm-router` (`LLMRouter`, task routing, caching).
+
+---
+
+## Architecture
+
+### Top-Level Flow
+
+```
+Journey_Store (zustand + immer)
+  harbor → voyage → wreck → [rest | lab] → awakening → reveal
+
+/lab/:sessionId   ←→  LabScene  ←→  POST /api/stitch (SSE)
+                                 ←→  POST /api/stitch/reroll
+                                 ←→  POST /api/diagnosis
+/rest             ←→  PutToRest ←→  POST /api/rest/bury | /burn | /wreath
+/creature/:id     ←→  RevealScene + ProjectView
+                                 ←→  GET  /api/creature/:id
+                                 ←→  GET  /api/creature/:id/zip
+                                 ←→  POST /api/creature/:id/push
+```
+
+### Client Boundaries
+
+The client is a Vite + React SPA. All 3D rendering runs inside a single `<Canvas>` (React Three Fiber). 2D overlays (`DiagnosisPanel`, `ProjectView`, confirmation modals, toast notifications) are mounted outside the canvas in the React DOM tree and layered via CSS `z-index`.
+
+The lab and reveal are isolated acts under `apps/web/src/acts/`:
+
+```
+apps/web/src/acts/
+├── lab/
+│   ├── Lab.tsx                   # Act entry point; mounts LabScene + DiagnosisPanel
+│   ├── LabScene.tsx              # R3F scene root for Act III
+│   ├── LabEnvironment.tsx        # Static geometry: walls, floor, lights, skylight, storm
+│   ├── SkeletonHarness.tsx       # Skeleton mesh in harness + Stitch_Effect per join point
+│   ├── DonorSlab.tsx             # One instance per Organ needing a donor
+│   ├── LeverProp.tsx             # Interactive lever with lit-state transition
+│   ├── StitchProgressOverlay.tsx # Suture-line animations driven by StitchEvent stream
+│   ├── DiagnosisPanel.tsx        # Framer Motion 2D overlay — Organ list + badges
+│   ├── use-stitch-progress.ts    # Hook: SSE subscription → per-Organ suture state machine
+│   ├── use-drag-attach.ts        # Hook: raycasting, snap detection, keyboard alternative
+│   └── index.ts
+└── reveal/
+    ├── Reveal.tsx                # Act entry point; mounts RevealScene then ProjectView
+    ├── RevealScene.tsx           # R3F scene: orbit, spotlight, curtain
+    ├── CurtainMesh.tsx           # Animated curtain with morph-target or clip
+    ├── ProjectView.tsx           # 2D DOM project view (mounted after curtain opens)
+    ├── MonacoViewer.tsx          # Monaco editor with provenance decorations
+    ├── SandboxPreview.tsx        # Sandpack / WebContainerPreview switcher
+    ├── WebContainerPreview.tsx   # WebContainers API wrapper
+    ├── StitchReport.tsx          # Repair history + donor table + creature concept
+    └── index.ts
+```
+
+### Server Boundaries
+
+```
+apps/server/src/
+├── routes/
+│   ├── rest.ts         # POST /api/rest/bury | /burn | /wreath
+│   └── creature.ts     # GET /api/creature/:id | /zip, POST /api/creature/:id/push
+├── services/
+│   ├── fusion/
+│   │   └── diagnosis.ts     # Diagnosis_Service
+│   └── narration/
+│       └── epitaph.ts       # Epitaph generation + grounding check
+```
+
+The existing `stitch.ts` route is extended with `POST /api/stitch/reroll`.
+
+---
+
+## Components and Interfaces
+
+### Act III: Laboratory
+
+#### `LabScene.tsx`
+
+The R3F scene root. Owns the Theatre.js sequence ref for lab cinematics. Mounts child scene components and wires their shared state via `useLabStore` (a local zustand slice or props from `Journey_Store`).
+
+```typescript
+interface LabSceneProps {
+  sessionId: string;
+  characterTraits: CharacterTraits;
+  diagnosis: Diagnosis | null;        // null while loading
+  donors: DonorAssignment[];          // one per Organ requiring a donor
+  onLeverPulled: () => void;
+  onAllAttached: () => void;
+}
+```
+
+Responsibilities:
+- Applies the `EffectComposer` post-processing stack (`Bloom`, `Vignette`, `Noise`, `ColorGrading`).
+- Applies `THREE.FogExp2` with lab colour `#1a1428` and density 0.015 for depth.
+- Manages the `letterboxActive` boolean that drives the CSS letterbox bars.
+- Instantiates `LabEnvironment`, `SkeletonHarness`, one `DonorSlab` per donor, `LeverProp`, and `StitchProgressOverlay`.
+
+#### `LabEnvironment.tsx`
+
+Renders the static lab geometry and all lights. All geometry is loaded from a single glTF chunk at `models/environments/lab.glb`. Missing assets fall back to `BoxGeometry` placeholders with a warning log.
+
+Lights (direct implementation of art direction spec):
+- Overhead arc lamp: `<pointLight color="#f0b040" intensity={1.5} position={[0, 6, 0]} castShadow />`
+- Fill lights (×2): `<pointLight color="#2a2010" intensity={0.3} />`
+- Tesla coil lights (×2): animated from 0.0–1.5, `<pointLight color="#40a0ff" />`; animation driven by a sine wave updated in `useFrame`.
+- Skylight: `<rectAreaLight color="#202030" intensity={0.2} position={[0, 8, -4]} />`
+- Lightning flash: a `useRef<PointLight>` with intensity normally 0, fired by a `useLightningFlash` callback (sets intensity to 20 for 80 ms then resets, triggered by SFX event bus).
+
+#### `SkeletonHarness.tsx`
+
+Renders the voyager skeleton suspended in the harness using `Character_Renderer` from the `voyage-and-characters` spec.
+
+**Ghost Material construction:** A single shared `THREE.MeshStandardMaterial` instance is created once and reused across all ghost-rendered meshes to avoid redundant GPU state changes:
+
+```typescript
+const ghostMaterial = useMemo(() => {
+  const mat = new THREE.MeshStandardMaterial({
+    transparent: true,
+    opacity: 0.65,
+    color: new THREE.Color('#80b0a8'),
+    emissive: new THREE.Color('#4dffd2'),
+    emissiveIntensity: 0.3,
+  });
+  // Fresnel rim + vertex drift injected via onBeforeCompile
+  mat.onBeforeCompile = injectGhostShaderChunks;
+  return mat;
+}, []);
+```
+
+The `injectGhostShaderChunks` function splices a Fresnel rim calculation into the `fragmentshader` and a sinusoidal vertex displacement into the `vertexshader`. The drift frequency is passed as a uniform derived from `characterTraits.vertexDriftFrequency`.
+
+Bone attachment points are stored as `useRef<THREE.Object3D>` refs keyed by `Organ` enum value. These refs are used by the drag-attach hook for snap detection.
+
+When an Organ is attached, the hidden body-part mesh is replaced with the donor limb mesh (preserving donor outfit material). `Stitch_Effect` is triggered via a callback that plays the suture line animation, spark particles, and the chromatic aberration spike.
+
+#### `DonorSlab.tsx`
+
+One instance per Organ needing a donor. Props:
+
+```typescript
+interface DonorSlabProps {
+  organ: Organ;
+  donor: DonorMeta;
+  position: THREE.Vector3;
+  onReroll: (organ: Organ) => void;
+  onDragStart: (organ: Organ, mesh: THREE.Mesh) => void;
+  isAttached: boolean;
+  isRerolling: boolean;
+  noAlternatives: boolean;
+}
+```
+
+The donor character mesh is rendered using `Character_Renderer` with `Ghost_Material`. The toe-tag billboard is a `<Html>` element from `@react-three/drei`, which keeps it screen-space aligned and CSS-styleable.
+
+When `isAttached` becomes true, the donor mesh transitions out (slide animation via `useSpring` from `@react-spring/three`) and the toe-tag text changes to "Harvested".
+
+The reroll button is rendered inside the `<Html>` billboard so it is keyboard-focusable. When focused and activated (Enter/Space), it calls `onReroll`.
+
+#### `LeverProp.tsx`
+
+Interactive lever geometry. States: `idle`, `lit`, `pulled`.
+
+- Transitions from `idle` to `lit` when all Organs are attached (driven by `Journey_Store`).
+- On interaction (click, touch, keyboard Enter when focused), rotates the lever mesh via a 600 ms `useSpring` animation, then calls `onLeverPulled`.
+- The `pulled` state triggers the bloom spike and chromatic aberration burst (posted to the `EffectComposer` via refs).
+
+The lever is keyboard-focusable via `tabIndex` on a `<mesh>` with `onClick`, wrapped in a focusable `<group>` using `drei`'s `<Interactive>` or a custom focus handler.
+
+#### `StitchProgressOverlay.tsx`
+
+Renders animated suture lines on the skeleton. Receives per-Organ `SutureState` from `useStitchProgress`. Each suture line is a `THREE.TubeGeometry` or a custom `THREE.Line` following the join contour path, with a custom `ShaderMaterial` that drives the travelling pulse, dim-green node, and electric-blue glow based on the suture state.
+
+#### `DiagnosisPanel.tsx`
+
+Framer Motion 2D overlay mounted in the React DOM tree outside `<Canvas>`. Receives `Diagnosis` as a prop.
+
+```typescript
+interface DiagnosisPanelProps {
+  diagnosis: Diagnosis;
+  attachedOrgans: Set<Organ>;
+  onDismiss: () => void;
+}
+```
+
+Layout: a vertically scrollable list of seven Organ rows. Each row shows the Organ icon, name, and a colour-coded badge (`green` = present, `amber` = broken, `red` = absent). On hover or keyboard focus, the row expands to reveal the LLM rationale sentence. Keyboard navigation: `Tab` cycles rows, `Enter`/`Space` toggles the expanded state.
+
+The panel uses `prefers-reduced-motion` to disable entrance animation when the media query is active.
+
+#### `use-stitch-progress.ts`
+
+Subscribes to the SSE stream opened by `LeverProp` and maintains a per-Organ suture state machine:
+
+```
+idle → pulsing (file_started) → dim-green-node (file_written) → electric-blue (organ_attached)
+```
+
+```typescript
+type SutureState = 'idle' | 'pulsing' | 'dim-green' | 'electric-blue';
+
+interface OrganSutureState {
+  organ: Organ;
+  suture: SutureState;
+  nodeCount: number;
+}
+
+function useStitchProgress(sseUrl: string): {
+  organStates: Map<Organ, OrganSutureState>;
+  isComplete: boolean;
+  isFailed: boolean;
+  failureReason: string | null;
+}
+```
+
+The hook opens an `EventSource`, parses each `StitchEvent`, and updates a `useReducer`-managed state map. It handles reconnection on connection drop: on `onerror`, the hook waits 2 seconds then reopens the EventSource with the same URL (which the server uses to replay from the last persisted state).
+
+#### `use-drag-attach.ts`
+
+Manages the 3D drag interaction.
+
+```typescript
+function useDragAttach(
+  boneRefs: Map<Organ, React.RefObject<THREE.Object3D>>,
+  SNAP_RADIUS: 1.5,  // world units
+  onAttach: (organ: Organ, donorMesh: THREE.Mesh) => void
+): {
+  startDrag: (organ: Organ, mesh: THREE.Mesh) => void;
+  pointerHandlers: { onPointerMove, onPointerUp };
+  activeDrag: { organ: Organ; mesh: THREE.Mesh } | null;
+  snapTarget: Organ | null;
+}
+```
+
+Raycasting approach:
+1. On `pointerdown` on a donor limb, capture the mesh and organ.
+2. On `pointermove`, unproject the pointer to a `THREE.Plane` aligned with the slab/skeleton. Move the mesh to that position.
+3. Each frame, measure distance from the mesh world position to each bone attachment ref. The closest within 1.5 units becomes `snapTarget` (shows the snap ring indicator).
+4. On `pointerup`, if `snapTarget` is set, trigger attach animation; otherwise animate mesh back to its slab position.
+
+Keyboard alternative: when an Organ row in `DiagnosisPanel` is focused and the user presses Enter/Space, `onAttach` is called directly (no raycasting), and the same snap animation + stitch effect plays programmatically.
+
+---
+
+### Diagnosis Service
+
+**Location:** `apps/server/src/services/fusion/diagnosis.ts`
+
+```typescript
+interface DiagnosisServiceInput {
+  repoId: string;             // "owner/repo"
+  lastCommitSha: string;
+  token: string;              // GitHub API access token
+}
+
+async function diagnose(input: DiagnosisServiceInput): Promise<Diagnosis>
+```
+
+**Algorithm:**
+1. Compute cache key: `sha256(repoId + ":" + lastCommitSha + ":diagnosis")` (16-hex truncation).
+2. Check SQLite cache; return cached `Diagnosis` if present.
+3. Fetch README via `GET /repos/{owner}/{repo}/readme` (base64-decode content).
+4. Fetch file tree via `GET /repos/{owner}/{repo}/git/trees/{sha}?recursive=1`, filter to source files only (exclude `*.md`, `*.json`, `*.lock`, `*.yaml`, `*.toml`, images, binaries).
+5. Select up to 20 representative files: sort by size descending, pick the top file per unique extension, then fill remaining slots from largest remaining files.
+6. Fetch each selected file's content in parallel (GitHub contents API).
+7. Compose prompt for `LLMRouter` task `diagnosis`: README + selected file contents + system instruction to classify all seven Organs.
+8. Call `LLMRouter.call('diagnosis', prompt)`, validate response against `DiagnosisSchema`.
+9. On schema failure, retry once with the validation error appended to the prompt. On second failure, fall through the provider chain.
+10. On total LLM failure (all providers exhausted), return fallback: all Organs `absent` with rationale `"Diagnosis unavailable — all providers exhausted"`.
+11. Write result to SQLite cache.
+12. Return `Diagnosis`.
+
+**Diagnosis Schema** (`packages/shared/src/diagnosis.ts`):
+
+```typescript
+const OrganStatusSchema = z.enum(['present', 'broken', 'absent']);
+
+const OrganDiagnosisSchema = z.object({
+  status: OrganStatusSchema,
+  rationale: z.string().min(1).max(200),
+  suggestedCapability: z.string().optional(),
+});
+
+const DiagnosisSchema = z.object({
+  repoId: z.string(),
+  lastCommitSha: z.string(),
+  face: OrganDiagnosisSchema,       // User interface
+  brain: OrganDiagnosisSchema,      // Core logic / AI
+  heart: OrganDiagnosisSchema,      // Persistence / state
+  arms: OrganDiagnosisSchema,       // Integrations / external APIs
+  legs: OrganDiagnosisSchema,       // Runtime / deployability
+  voice: OrganDiagnosisSchema,      // Output channel
+  eyes: OrganDiagnosisSchema,       // Input / perception
+});
+
+type Diagnosis = z.infer<typeof DiagnosisSchema>;
+```
+
+The `Organ` enum is added to `packages/shared/src/character.ts` (or `diagnosis.ts`) if not already present:
+
+```typescript
+export enum Organ {
+  Face = 'face',
+  Brain = 'brain',
+  Heart = 'heart',
+  Arms = 'arms',
+  Legs = 'legs',
+  Voice = 'voice',
+  Eyes = 'eyes',
+}
+```
+
+---
+
+### Donor Reroll Route
+
+`POST /api/stitch/reroll`
+
+Request body:
+```typescript
+{ sessionId: string; organ: Organ }
+```
+
+Response (200):
+```typescript
+{ donor: DonorMeta }
+```
+
+Response (409): `{ error: 'No alternative donors available for this organ' }`
+
+**Server logic:**
+1. Load session from SQLite; retrieve the discard list for the given `organ`.
+2. Call `Donor_Selector.selectNext(organ, discardList)` (from `stitching-pipeline` spec).
+3. If no donor returned, respond 409.
+4. Append the previous donor to the discard list; update the session's donor assignment for this Organ.
+5. Return the new `DonorMeta`.
+
+**Client flow:** `DonorSlab` posts to this endpoint, then animates the existing donor mesh out (`@react-spring/three` slide-left over 400 ms) and the new donor mesh in (slide-right over 400 ms). The toe-tag content is replaced atomically after the animation completes.
+
+---
+
+### Put to Rest Routes
+
+All three routes live in `apps/server/src/routes/rest.ts`.
+
+#### `POST /api/rest/bury`
+
+Request body: `{ sessionId: string; repoId: string }`
+
+Authentication: requires GitHub OAuth token with `repo` scope in session.
+
+**Algorithm:**
+1. Load `Autopsy` from session.
+2. Call `epitaph.generate(autopsy)` → `EpitaphContent`.
+3. Run grounding check on the generated text (see Epitaph Service below).
+4. Compose `TOMBSTONE.md` content from `EpitaphContent` + `Autopsy` fields.
+5. **Atomically:**
+   a. Commit `TOMBSTONE.md` to default branch via `PUT /repos/{owner}/{repo}/contents/TOMBSTONE.md` (Octokit `createOrUpdateFile`).
+   b. Only if (a) succeeds: archive via `PATCH /repos/{owner}/{repo}` with `{ archived: true }`.
+   c. If (a) fails: return error immediately — do not attempt (b).
+6. Return `{ success: true, commitSha, tombstoneUrl }`.
+
+#### `POST /api/rest/burn`
+
+Request body: `{ sessionId: string; repoId: string; typedConfirmation: string }`
+
+Authentication: requires `delete_repo` OAuth scope (escalate at this moment if not already in token).
+
+**Algorithm:**
+1. Validate `typedConfirmation === repoId` (exact case-sensitive string comparison) **server-side**. Return 422 if mismatch.
+2. If token lacks `delete_repo` scope: return 401 with `{ requiresScope: 'delete_repo' }` so the client can re-initiate OAuth with the additional scope.
+3. Call `DELETE /repos/{owner}/{repo}` via Octokit.
+4. On success: remove the repo from the session's fleet list in SQLite. Return `{ success: true }`.
+5. On API failure: return the exact GitHub error message. No partial state change.
+
+The destruction confirmation modal validates the typed value client-side only to enable the button; the server validates again independently and is authoritative.
+
+#### `POST /api/rest/wreath`
+
+Request body: `{ sessionId: string; repoId: string }`
+
+Authentication: optional (unauthenticated users skip the star step).
+
+**Algorithm:**
+1. If authenticated: `PUT /user/starred/{owner}/{repo}` via Octokit.
+2. Call `epitaph.generate(autopsy)` → `EpitaphContent`.
+3. Generate `Epitaph_Card` PNG (see below).
+4. Persist card as base64 in SQLite `epitaph_cards` table keyed by `repoId`.
+5. Return `{ cardUrl: '/epitaph/:owner/:repo/card.png', shareUrl: '/epitaph/:owner/:repo' }`.
+
+---
+
+### Epitaph Service
+
+**Location:** `apps/server/src/services/narration/epitaph.ts`
+
+```typescript
+interface EpitaphContent {
+  postmortem: string;         // Captain's narrative paragraph
+  epitaphText: string;        // The formal epitaph lines
+  groundedSentences: string[]; // Only sentences that passed the grounding check
+}
+
+async function generate(autopsy: Autopsy): Promise<EpitaphContent>
+```
+
+**Grounding check algorithm:**
+
+After generating the epitaph text, each sentence is extracted and checked against the evidence set:
+1. Extract all date strings (regex: `\d{1,2}\s+\w+\s+\d{4}` and ISO date patterns) and numeric values from the sentence.
+2. For each extracted date/number, verify it appears as a `raw` value or substring of a `value` string in `autopsy.evidence`.
+3. If any date or number in a sentence has no matching evidence item, that sentence is removed from the output.
+4. Sentences making qualitative claims only (no dates or numbers) are kept as-is.
+
+The grounding check runs on `EpitaphContent.postmortem` and `EpitaphContent.epitaphText` before the content is committed or returned.
+
+**Epitaph Card generation:**
+
+The card is a 1200×630 PNG. Two approaches in priority order:
+1. **node-canvas** (preferred for performance): Renders a canvas using the `canvas` npm package. Layout defined in `apps/server/src/services/narration/epitaph-card-template.ts` as a programmatic drawing function.
+2. **Puppeteer fallback** (if `canvas` is unavailable): Renders an HTML template at a hidden local URL and screenshots it.
+
+Card layout:
+- Background: `#0d1117` with a subtle wave texture overlay at 10% opacity.
+- Repository name: 48px serif font, `#e8eaf0`, top-left.
+- Cause of death phrase (`autopsy.seaMetaphor`): 24px italic, `#a0d8d0`, below the name.
+- Epitaph text: 20px, `#c8ccd4`, centered.
+- Dates: 16px monospace, `#406880`, bottom-left.
+- Site branding: bottom-right, 14px, `#406880`.
+
+The card PNG is served from `GET /epitaph/:owner/:repo/card.png` (Fastify static handler reading from SQLite blob).
+
+The OpenGraph page at `/epitaph/:owner/:repo` is a Fastify route that returns an HTML string with:
+```html
+<meta property="og:title" content="{owner}/{repo} — a Davy Jones' Repo wreck" />
+<meta property="og:description" content="{seaMetaphor}" />
+<meta property="og:image" content="https://{host}/epitaph/{owner}/{repo}/card.png" />
+<meta property="og:url" content="https://{host}/epitaph/{owner}/{repo}" />
+```
+
+---
+
+### Act V: Reveal Scene
+
+#### `RevealScene.tsx`
+
+R3F scene with:
+- Cinematic spotlight: `<spotLight color="#fff0d8" intensity={2.0} castShadow />`
+- Void background: `scene.background = new THREE.Color('#080a10')`, no ambient light.
+- `EffectComposer` with Bloom (always-on settings), Vignette, DepthOfField (focusDistance aimed at creature), LensFlare on the spotlight.
+
+The orbit sequence is a Theatre.js sheet exported from `useTheatre()`:
+
+```typescript
+const sheet = useTheatre('reveal-orbit');
+// Authored in the Theatre.js studio: 12–18s camera path orbiting the creature
+// Camera distance: 4 units from creature center
+// Shot type: "orbit" from Camera_Director
+```
+
+The suture pulse shader on the creature mesh samples a `uTime` uniform and outputs an oscillating emissive at 1 Hz (`sin(uTime * TAU) * 0.5 + 0.5`), colour `#0080cc`.
+
+`CurtainMesh.tsx` loads the curtain glTF and plays its built-in animation clip (or a morph-target blend) over 1.5 seconds triggered by `onOrbitComplete`. After the curtain fully opens, `Journey_Store.transitionToReveal()` unmounts `RevealScene` and mounts `ProjectView`.
+
+The `prefers-reduced-motion` path skips the Theatre.js sequence entirely and calls `onOrbitComplete` immediately on mount, proceeding straight to the curtain fade-in → ProjectView.
+
+---
+
+### Project View
+
+#### `ProjectView.tsx`
+
+Purely 2D DOM, mounted as a sibling to `<Canvas>` after the curtain transition. Layout: a two-column split (file tree + editor on the left, sandbox preview on the right), with a tab bar at the top (`Editor | Preview | Stitch Report`).
+
+Data is fetched once on mount from `GET /api/creature/:creatureId` → `CreatureData` (defined in `packages/shared`).
+
+#### `MonacoViewer.tsx`
+
+```typescript
+import MonacoEditor from '@monaco-editor/react';
+
+interface MonacoViewerProps {
+  files: GeneratedFile[];          // array of { path, content, provenanceRegions }
+  selectedFile: string;
+  onFileSelect: (path: string) => void;
+}
+```
+
+Provenance decorations use `editor.createDecorationsCollection`:
+- Each `ProvenanceRegion` in a file maps to a `IModelDeltaDecoration` with an `inlineClassName` of `provenance-annotation`.
+- A CSS class `.provenance-annotation` applies a left-border in `#406880` and a subtle background tint.
+- Clicking a decorated range opens a tooltip (Monaco `HoverProvider`) showing the full provenance header: Organ, donor repo, donor source file, SPDX license.
+
+The editor is `readOnly: true`. Language detection is by file extension.
+
+The file tree sidebar renders as a `<ul>` with keyboard navigation (arrow keys, Enter to select). Each file shows an Organ badge coloured with the same palette as `DiagnosisPanel`.
+
+#### `SandboxPreview.tsx`
+
+Switches between `Sandpack` and `WebContainerPreview` based on `creature.runtime`:
+
+```typescript
+function SandboxPreview({ creature }: { creature: CreatureData }) {
+  if (creature.runtime === 'sandpack') {
+    return <SandpackProvider files={creature.sandpackFiles} template={creature.template}>
+      <SandpackPreview />
+    </SandpackProvider>;
+  }
+  return <WebContainerPreview files={creature.sourceFiles} />;
+}
+```
+
+**WebContainerPreview** mounts a `WebContainer` instance lazily (the COOP/COEP headers on the page are verified at startup; a warning is shown if headers are absent rather than silently failing). Files from `creature.sourceFiles` are written to the container via `webcontainerInstance.mount(fileTree)`. The component renders an `<iframe>` pointed at the WebContainer's URL.
+
+The "Waking the creature…" loading indicator is shown until the first `server-ready` event from the WebContainer or the first successful Sandpack preview render, whichever applies.
+
+A 60-second timeout is managed via `useEffect` + `clearTimeout`. On timeout, the preview pane is replaced by the `creature.fusionPlan.creatureConcept` text in a styled block, without hiding the editor.
+
+#### `StitchReport.tsx`
+
+Tabbed/drawer panel. Sections:
+1. **Skeleton** — repoId, primary language, cause of death (linked to the `seaMetaphor`).
+2. **Donors** — table with Organ, donor repo (linked to GitHub), language, SPDX license.
+3. **Repair History** — ordered list of rounds from `AwakeningSession.repairHistory`. Each round shows: error bundle summary, patch summary (files changed, lines ±), creature narration line.
+4. **Concept** — `FusionPlan.creatureConcept` text.
+
+All content is keyboard-navigable. The drawer open/close toggle is keyboard-focusable. Tab order follows DOM order.
+
+#### ZIP Export
+
+`GET /api/creature/:creatureId/zip`
+
+Server builds the ZIP using `archiver` (Node streams-compatible):
+1. For each `GeneratedFile`: write to archive at the file's path, prepending a provenance comment header to the content.
+2. Add `CREDITS.md`: lists skeleton + all donors with Organs and SPDX licenses.
+3. Add `README.md`: creature concept, skeleton origin, donor list, repair-loop summary, link to DJR.
+4. Add `.gitignore` appropriate for the creature's runtime.
+5. Exclude any file matching `.env`, `*.key`, `*.pem`, `*secret*`, `*credential*`. Log each exclusion.
+6. Stream `application/zip` response.
+
+The client downloads via a temporary `<a href>` element created programmatically.
+
+#### Push to GitHub
+
+`POST /api/creature/:creatureId/push`
+
+Request body:
+```typescript
+{
+  repoName: string;      // slugified by client, final name determined server-side
+  description: string;
+  isPrivate: boolean;
+}
+```
+
+**Algorithm:**
+1. Create repo: `POST /user/repos` with `{ name: repoName, description, private: isPrivate }`.
+2. If 422 (name taken): append `-2`, retry; increment suffix until a name is accepted (up to `-10`, then error).
+3. Build a Git tree from all generated files + `CREDITS.md` + `README.md` using Octokit's tree/commit API (`createTree` + `createCommit` + `updateRef`).
+4. Single commit with message `"Born: {creatureConcept.substring(0,60)}"`.
+5. Return `{ repoUrl: 'https://github.com/...' }`.
+6. On any API failure: return exact GitHub error message. The client displays the error in the modal without closing it, allowing retry.
+
+The `README.md` committed to the new repo includes: creature concept, skeleton identifier + cause of death, donor table (Organ / repo / license), repair-loop summary (rounds used, final milestone reached), and a link back to `https://davyjonesrepo.com/creature/:creatureId`.
+
+---
+
+### State Machine and Persistence
+
+#### Journey_Store additions
+
+The existing `Journey_Store` (zustand + immer, `apps/web/src/state/journey.ts`) is extended with:
+
+```typescript
+type JourneyState =
+  | 'harbor' | 'voyage' | 'wreck'
+  | 'lab' | 'rest' | 'awakening' | 'reveal';
+
+interface LabSlice {
+  sessionId: string | null;
+  diagnosis: Diagnosis | null;
+  donors: Map<Organ, DonorAssignment>;
+  attachedOrgans: Set<Organ>;
+  stitchPhase: 'idle' | 'stitching' | 'complete' | 'failed';
+}
+
+interface RevealSlice {
+  creatureId: string | null;
+  orbitComplete: boolean;
+  projectViewOpen: boolean;
+}
+```
+
+Transitions:
+- `wreck → lab` on "Revive" choice; sets `sessionId`.
+- `wreck → rest` on "Put to rest" choice.
+- `lab → awakening` on `stitch_complete` SSE event.
+- `awakening → reveal` on `awakening_complete` event (from awakening-loop spec).
+- `rest → voyage` on completion of any rest action.
+
+#### SQLite Schema
+
+Two new tables managed via Drizzle ORM:
+
+```sql
+CREATE TABLE sessions (
+  session_id     TEXT PRIMARY KEY,
+  state          TEXT NOT NULL,                -- JourneyState
+  autopsy        TEXT NOT NULL,                -- JSON (Autopsy)
+  character_traits TEXT NOT NULL,             -- JSON (CharacterTraits)
+  donors         TEXT NOT NULL DEFAULT '{}',  -- JSON (Map<Organ, DonorAssignment>)
+  attachments    TEXT NOT NULL DEFAULT '[]',  -- JSON (Organ[])
+  discard_lists  TEXT NOT NULL DEFAULT '{}',  -- JSON (Map<Organ, string[]>)
+  updated_at     INTEGER NOT NULL
+);
+
+CREATE TABLE creatures (
+  creature_id      TEXT PRIMARY KEY,
+  session_id       TEXT NOT NULL REFERENCES sessions(session_id),
+  fusion_plan      TEXT NOT NULL,             -- JSON (FusionPlan)
+  source_files     TEXT NOT NULL,             -- JSON (GeneratedFile[])
+  awakening_session TEXT NOT NULL,            -- JSON (AwakeningSession)
+  runtime          TEXT NOT NULL,             -- 'sandpack' | 'webcontainers'
+  created_at       INTEGER NOT NULL
+);
+
+CREATE TABLE epitaph_cards (
+  repo_id      TEXT PRIMARY KEY,              -- "owner/repo"
+  card_png_b64 TEXT NOT NULL,                 -- base64-encoded PNG
+  share_url    TEXT NOT NULL,
+  created_at   INTEGER NOT NULL
+);
+```
+
+#### Resumable Routes
+
+`GET /lab/:sessionId` and `GET /creature/:creatureId` are client-side React Router routes. On load, `Journey_Store` calls `GET /api/session/:sessionId` or `GET /api/creature/:creatureId` to restore state. The client then skips the opening cinematic and starts in interactive mode, indicated by a `skipCinematic: true` flag in the restored slice.
+
+---
+
+## Data Models
+
+### `Diagnosis` (packages/shared/src/diagnosis.ts)
+
+```typescript
+export enum Organ {
+  Face = 'face',
+  Brain = 'brain',
+  Heart = 'heart',
+  Arms = 'arms',
+  Legs = 'legs',
+  Voice = 'voice',
+  Eyes = 'eyes',
+}
+
+export const OrganStatusSchema = z.enum(['present', 'broken', 'absent']);
+export type OrganStatus = z.infer<typeof OrganStatusSchema>;
+
+export const OrganDiagnosisSchema = z.object({
+  status: OrganStatusSchema,
+  rationale: z.string().min(1).max(200),
+  suggestedCapability: z.string().optional(),
+});
+
+export const DiagnosisSchema = z.object({
+  repoId: z.string(),
+  lastCommitSha: z.string(),
+  face: OrganDiagnosisSchema,
+  brain: OrganDiagnosisSchema,
+  heart: OrganDiagnosisSchema,
+  arms: OrganDiagnosisSchema,
+  legs: OrganDiagnosisSchema,
+  voice: OrganDiagnosisSchema,
+  eyes: OrganDiagnosisSchema,
+});
+
+export type Diagnosis = z.infer<typeof DiagnosisSchema>;
+```
+
+### `DonorAssignment` (packages/shared/src/donor.ts, extend)
+
+```typescript
+export const DonorAssignmentSchema = z.object({
+  organ: z.nativeEnum(Organ),
+  repoId: z.string(),
+  repoName: z.string(),
+  primaryLanguage: z.string(),
+  lastCommitYear: z.number(),
+  spdxLicense: z.string(),
+  semanticDistance: z.number().min(0).max(1),
+  characterTraits: CharacterTraitsSchema,
+});
+
+export type DonorAssignment = z.infer<typeof DonorAssignmentSchema>;
+```
+
+### `GeneratedFile` (packages/shared/src/fusion.ts, extend)
+
+```typescript
+export const ProvenanceRegionSchema = z.object({
+  startLine: z.number(),
+  endLine: z.number(),
+  organ: z.nativeEnum(Organ),
+  donorRepo: z.string(),
+  donorFilePath: z.string(),
+  spdxLicense: z.string(),
+});
+
+export const GeneratedFileSchema = z.object({
+  path: z.string(),
+  content: z.string(),
+  provenanceRegions: z.array(ProvenanceRegionSchema),
+  primaryOrgan: z.nativeEnum(Organ),
+});
+
+export type GeneratedFile = z.infer<typeof GeneratedFileSchema>;
+```
+
+### `CreatureData` (packages/shared/src/fusion.ts, new top-level export)
+
+```typescript
+export const CreatureDataSchema = z.object({
+  creatureId: z.string(),
+  sessionId: z.string(),
+  fusionPlan: FusionPlanSchema,
+  sourceFiles: z.array(GeneratedFileSchema),
+  awakeningSession: AwakeningSessionSchema,
+  runtime: z.enum(['sandpack', 'webcontainers']),
+  characterTraits: CharacterTraitsSchema,
+  donors: z.array(DonorAssignmentSchema),
+  autopsy: AutopsySchema,
+});
+
+export type CreatureData = z.infer<typeof CreatureDataSchema>;
+```
+
+### `EpitaphContent` (apps/server/src/services/narration/epitaph.ts)
+
+Server-only type, not in `@djr/shared`:
+
+```typescript
+interface EpitaphContent {
+  postmortem: string;
+  epitaphText: string;
+  groundedSentences: string[];
+  usedFallback: boolean;        // true when LLM was unavailable
+}
+```
+
+---
+
+## Correctness Properties
+
+*A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+
+### Property 1: Diagnosis Completeness
+
+*For any* valid skeleton input (any `repoId` + `lastCommitSha` pair, with or without source files), the `Diagnosis_Service` SHALL return a `Diagnosis` object in which every Organ field (`face`, `brain`, `heart`, `arms`, `legs`, `voice`, `eyes`) is defined and each has a non-empty `rationale` and a valid `status`.
+
+**Validates: Requirements 3.9, 20.3**
+
+### Property 2: Suture State Ordering
+
+*For any* valid sequence of `StitchEvent`s received by `useStitchProgress`, the suture state for Organ O SHALL never be `electric-blue` unless at least one `organ_attached` event with `organ === O` has already appeared in the sequence.
+
+**Validates: Requirements 7.3, 7.4, 7.5, 20.9**
+
+### Property 3: Burial Atomicity
+
+*For any* call to `POST /api/rest/bury`, if the GitHub API commit of `TOMBSTONE.md` does not succeed (returns any non-2xx status), the archive API call SHALL not be attempted. The repository's `archived` state SHALL remain unchanged.
+
+**Validates: Requirements 8.4, 19.4, 20.5**
+
+### Property 4: Burn Confirmation Exactness
+
+*For any* request to `POST /api/rest/burn`, the server SHALL call `DELETE /repos/{owner}/{repo}` if and only if `typedConfirmation === repoId` (strict equality, case-sensitive). Any other `typedConfirmation` value SHALL result in a 422 response with no delete call made.
+
+**Validates: Requirements 9.1, 9.7, 20.4**
+
+### Property 5: Provenance Completeness
+
+*For any* `GeneratedFile` included in the ZIP archive served by `GET /api/creature/:id/zip`, the file content SHALL contain a provenance header and the file's `provenanceRegions` array SHALL be non-empty with every region containing non-empty values for `organ`, `donorRepo`, `donorFilePath`, and `spdxLicense`.
+
+**Validates: Requirements 12.2, 15.3, 20.11**
+
+### Property 6: Session Persistence Round-Trip
+
+*For any* valid `LabSession` object (any combination of state, autopsy, characterTraits, donors, attachments, and discard lists), serializing it to JSON, deserializing it via the session parser, and re-serializing it SHALL produce output identical to the original serialization. No data SHALL be lost, coerced, or reordered across the round-trip.
+
+**Validates: Requirements 17.2, 17.4**
+
+---
+
+## Error Handling
+
+### Diagnosis Failure
+
+If `Diagnosis_Service` fails (all LLM providers exhausted or GitHub API unavailable), the server returns a `Diagnosis` with all Organs `absent` and `rationale: "Diagnosis unavailable — all providers exhausted"`. The client renders the captain's fallback dialogue line and allows the user to continue (all donor slabs are shown; the user can still drag and attach).
+
+### Stitch SSE Disconnection
+
+`useStitchProgress` handles `EventSource.onerror` by waiting 2 seconds and re-opening the stream. The server replays all `StitchEvent`s from the last persisted checkpoint in the session row. The client does not reset the suture state machine on reconnection — it only applies new events, so replayed events that transition to an already-reached state are idempotent.
+
+### Donor Pool Exhaustion
+
+`POST /api/stitch/reroll` returns 409 with `{ error: 'No alternative donors available for this organ' }`. `DonorSlab` disables the reroll button and shows the "No alternatives" label. The user can still attach the current donor.
+
+### GitHub API Failures (Put to Rest)
+
+The `rest.ts` route wraps all GitHub API calls in try/catch. On any failure, it returns the exact GitHub error message (from `error.message` or `error.response.data.message`) to the client. No partial state changes: if commit succeeds but archive fails (bury), the archive failure is surfaced but the tombstone commit is kept. The archive step can be retried independently.
+
+### LLM Exhaustion (Epitaph)
+
+`epitaph.generate` falls through the LLM provider chain. If all providers fail, it generates a minimal `EpitaphContent` from deterministic `Autopsy` fields only: cause of death, dates, evidence labels. This minimal content is committed/used without LLM prose. `usedFallback: true` is set so the client can display a subtle notice.
+
+### Monaco Editor Bundle Failure
+
+If `@monaco-editor/react` fails to load (network error, CSP issue), `MonacoViewer` catches the error boundary and renders a syntax-highlighted `<pre>` element. Provenance annotations are rendered as inline `<span>` elements with `data-organ` and `data-donor-repo` attributes, styled via the same CSS class.
+
+### WebContainer Header Check
+
+On `WebContainerPreview` mount, the component checks `crossOriginIsolated === true`. If false, it renders a warning banner explaining that the preview requires COOP/COEP headers and falls back to the Sandpack renderer if the creature runtime allows it. It never silently fails.
+
+### ZIP Export Failure
+
+The `GET /api/creature/:id/zip` route streams the ZIP. If an error occurs mid-stream (e.g. file not found in SQLite), the route ends the stream with an error event. The client detects the failed download (via `Content-Length` mismatch or fetch error) and displays an inline error beside the Download ZIP button with a retry link.
+
+---
+
+## Testing Strategy
+
+### Unit Tests (vitest)
+
+**Diagnosis Service (`apps/server/src/services/fusion/diagnosis.test.ts`)**
+- Zero source files → all Organs `absent`.
+- Same `repoId` + `lastCommitSha` → cache hit, no second LLM call.
+- Schema validation failure on first LLM call → retry with error; on retry success → valid `Diagnosis` returned.
+- All providers exhausted → fallback `Diagnosis` with all `absent`.
+
+**Epitaph Grounding Check (`apps/server/src/services/narration/epitaph.test.ts`)**
+- Sentence containing an invented date not in `autopsy.evidence` is removed.
+- Sentence containing only qualitative language is kept.
+- Sentence containing a date that matches `autopsy.evidence[n].raw` is kept.
+
+**Epitaph Card (`apps/server/src/services/narration/epitaph-card.test.ts`)**
+- Generated card PNG is 1200×630 pixels.
+- Card content contains repository name string.
+- Card content contains cause of death from `autopsy.seaMetaphor`.
+*(These tests use `node-canvas` output + pixel sampling or string matching on the render call arguments.)*
+
+**Put to Rest Routes (`apps/server/src/routes/rest.test.ts`)**
+- Burn: typed value not matching `owner/repo` → 422, no delete call.
+- Burn: typed value exactly matching `owner/repo` → delete call issued.
+- Bury: commit step fails → archive step not called; response is 500 with GitHub error.
+- Bury: commit step succeeds, archive step fails → 500 with GitHub error; tombstone commit is not rolled back.
+- Wreath (unauthenticated): star call skipped; epitaph card generated.
+
+**Stitch Progress Hook (`apps/web/src/acts/lab/use-stitch-progress.test.ts`)**
+- `file_started` event for Organ Face → Face suture state is `pulsing`.
+- `file_written` event for Organ Face → Face suture state is `dim-green`.
+- `organ_attached` event for Organ Face → Face suture state is `electric-blue`.
+- `organ_attached` for Face does not change state of Brain suture.
+
+**Push to GitHub (`apps/server/src/routes/creature.test.ts`)**
+- Proposed name taken (422) → retry with `-2` suffix.
+- `-2` also taken → retry with `-3`; first available name used in both the API call and the response.
+
+### Property-Based Tests (vitest + fast-check)
+
+**Diagnosis completeness** (`apps/server/src/services/fusion/diagnosis.property.test.ts`):
+```typescript
+// Feature: lab-and-reveal, Property 1: Diagnosis Completeness
+fc.assert(fc.asyncProperty(
+  fc.record({ repoId: fc.string(), lastCommitSha: fc.hexaString({ minLength: 40, maxLength: 40 }) }),
+  async (input) => {
+    const result = await diagnose({ ...input, token: 'test', mockLLM: arbitraryDiagnosis });
+    return ORGAN_KEYS.every(k => result[k] !== undefined && result[k].rationale.length > 0);
+  }
+), { numRuns: 100 });
+```
+
+**Suture state ordering** (`apps/web/src/acts/lab/use-stitch-progress.property.test.ts`):
+```typescript
+// Feature: lab-and-reveal, Property 2: Suture State Ordering
+fc.assert(fc.property(
+  fc.array(stitchEventArbitrary()),
+  (events) => {
+    const states = applyStitchEvents(events);
+    return Object.entries(states).every(([organ, state]) => {
+      if (state === 'electric-blue') {
+        return events.some(e => e.type === 'organ_attached' && e.organ === organ);
+      }
+      return true;
+    });
+  }
+), { numRuns: 500 });
+```
+
+**Burn confirmation exactness** (`apps/server/src/routes/rest.property.test.ts`):
+```typescript
+// Feature: lab-and-reveal, Property 4: Burn Confirmation Exactness
+fc.assert(fc.asyncProperty(
+  fc.record({
+    repoId: fc.string({ minLength: 3 }).filter(s => s.includes('/')),
+    typedConfirmation: fc.string(),
+  }),
+  async ({ repoId, typedConfirmation }) => {
+    const { status, deleteCalled } = await simulateBurn({ repoId, typedConfirmation });
+    if (typedConfirmation === repoId) {
+      return deleteCalled === true;
+    }
+    return status === 422 && deleteCalled === false;
+  }
+), { numRuns: 200 });
+```
+
+**Provenance completeness** (`apps/server/src/routes/creature.property.test.ts`):
+```typescript
+// Feature: lab-and-reveal, Property 5: Provenance Completeness
+fc.assert(fc.property(
+  fc.array(generatedFileArbitrary(), { minLength: 1 }),
+  (files) => {
+    const zipEntries = buildZipEntries(files);
+    return zipEntries.every(entry =>
+      entry.provenanceRegions.length > 0 &&
+      entry.provenanceRegions.every(r =>
+        r.organ && r.donorRepo && r.donorFilePath && r.spdxLicense
+      )
+    );
+  }
+), { numRuns: 100 });
+```
+
+**Session persistence round-trip** (`apps/server/src/lib/session.property.test.ts`):
+```typescript
+// Feature: lab-and-reveal, Property 6: Session Persistence Round-Trip
+fc.assert(fc.property(
+  labSessionArbitrary(),
+  (session) => {
+    const serialized = JSON.stringify(session);
+    const deserialized = parseLabSession(serialized);
+    const reserialized = JSON.stringify(deserialized);
+    return serialized === reserialized;
+  }
+), { numRuns: 100 });
+```
+
+### Integration Tests (vitest + mocked GitHub API and LLMRouter)
+
+Located in `apps/server/tests/`:
+- Full bury flow: mock Octokit commit + archive; verify order of calls, verify `TOMBSTONE.md` content includes all `Autopsy.evidence` items as a list.
+- Full burn flow: mock Octokit delete; verify 422 on bad confirmation, verify delete called on exact match.
+- Full wreath flow: mock Octokit star + LLMRouter; verify PNG card dimensions, verify OpenGraph route returns correct `og:image` URL.
+- Reroll flow: 5 fixture session × reroll × reroll until 409; verify discard list grows and 409 fires when pool is empty.
+- ZIP content: 3 fixture creatures; verify ZIP contains `CREDITS.md`, `README.md`, all source files, no `.env` files.
+
+### End-to-End Tests (Playwright, `tests/e2e/`)
+
+All Playwright tests run against showcase seed content with no live LLM or GitHub calls.
+
+**`lab-flow.spec.ts`:**
+- Loads lab from `/lab/:showcaseSessionId`.
+- Verifies diagnosis panel renders all 7 Organs with badges.
+- Attaches all limbs via keyboard (Tab to each Organ row, Space to attach).
+- Verifies lever transitions to lit state.
+- Pulls lever (Enter while focused).
+- Verifies `organ_attached` event updates suture colour (checks canvas by sampling a pixel at the suture position, or by asserting the R3F state via a test-only data attribute on the HUD).
+- Verifies stitch-complete transitions to awakening.
+
+**`reveal-flow.spec.ts`:**
+- Loads creature from `/creature/:showcaseCreatureId`.
+- Skips orbit via "Skip orbit" button.
+- Verifies `ProjectView` is visible.
+- Opens a file in Monaco; verifies at least one provenance decoration is present (checks `.provenance-annotation` elements in DOM).
+- Verifies live preview shows "Waking the creature…" then resolves (Sandpack runtime in test).
+- Opens Stitch Report tab; verifies skeleton name and at least one donor row visible.
+- Clicks Download ZIP; verifies the response contains `CREDITS.md` (by intercepting the network request and checking response headers).
+
+**`burial-flow.spec.ts`:**
+- Verifies burial confirmation modal is visible after selecting "Put to rest" on a showcase-owned repo.
+- Clicks Bury; waits for burial cinematic text "This can be undone".
+- Verifies "Burn the ship" confirmation button is disabled until `owner/repo` is typed.
+- Types incorrect value; verifies button remains disabled.
+- Types exact `owner/repo`; verifies button enables.
+- Submits (mocked GitHub API); verifies Viking-funeral cinematic plays.
+
+**`accessibility-lab.spec.ts`:**
+- Tab through all interactive controls in lab (reroll buttons, lever, attach actions).
+- Verifies visible focus indicators on each.
+- Verifies confirmation modals trap focus.
+- Verifies "Skip orbit" is reachable by Tab during the reveal orbit.
