@@ -203,7 +203,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - [x]* 19.5 Test: `@xenova/transformers` model is loaded lazily (not at startup) on first embeddings call
     - _Requirements: 11.3_
 
-- [ ] 20. Checkpoint — all unit tests pass
+- [x] 20. Checkpoint — all unit tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 21. Write property-based tests (`apps/server/tests/llm-router.properties.test.ts`)
