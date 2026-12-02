@@ -19,7 +19,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Add barrel re-export from `packages/shared/src/index.ts`
   - _Requirements: 1.8, 3.4, 7.1, 9.5_
 
-- [ ] 2. Create SQLite schema migration
+- [x] 2. Create SQLite schema migration
   - Create the migration file (or inline schema setup) that creates all four tables on first run
   - `llm_cache(key TEXT PK, task TEXT, value TEXT, created_at INTEGER, expires_at INTEGER)`; include index on `task`
   - `llm_usage_log(id INTEGER PK AUTOINCREMENT, task, provider, model, input_tokens, output_tokens, latency_ms, outcome, cache_hit INTEGER, created_at INTEGER)`; include indexes on `task`, `provider`, `outcome`, `created_at`
@@ -29,7 +29,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Wire migration into the server startup sequence in `apps/server/src/index.ts`
   - _Requirements: 8.1, 9.2, 10.1_
 
-- [ ] 3. Implement `apps/server/src/lib/hash.ts`
+- [x] 3. Implement `apps/server/src/lib/hash.ts`
   - Export `sha256(input: string): string` using Node's built-in `crypto` module (no external dependency)
   - Export `truncatedHash(input: string, length = 32): string` that returns the hex digest truncated to `length` characters
   - _Requirements: 8.1, 8.4_
