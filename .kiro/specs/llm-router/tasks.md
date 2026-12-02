@@ -42,7 +42,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Use `stable_json` (or `fast-json-stable-stringify`) to serialise `inputs` before hashing
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
-- [ ] 5. Implement `apps/server/src/lib/circuit-breaker.ts`
+- [x] 5. Implement `apps/server/src/lib/circuit-breaker.ts`
   - Manage per-provider `CircuitBreakerState` in a `Map<ProviderName, CircuitBreakerState>`; persist to and restore from `llm_rate_limit_state` table (reuse the existing table or add a dedicated `llm_circuit_state` table if schema needs it — keep one source of truth)
   - Implement `getState(provider: ProviderName): CircuitBreakerState`
   - Implement `isCallAllowed(provider: ProviderName): boolean` — returns `false` when open and `halfOpenAt` is in the future; returns `true` for `closed` and for the half-open probe window
