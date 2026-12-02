@@ -260,13 +260,13 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - **Property 10: README 2000-char window** - signal detection boundaries
     - **Validates: Requirements 1.5, 1.6, 1.9, 1.7**
 
-- [ ] 15. Add integration tests with mocked GitHub API
-  - [ ] 15.1 Create `packages/autopsy/tests/integration.test.ts` with MSW setup
+- [x] 15. Add integration tests with mocked GitHub API
+  - [x] 15.1 Create `packages/autopsy/tests/integration.test.ts` with MSW setup
     - Mock GitHub REST API endpoints with `msw`
     - Create 5 fixture sets (one per representative cause)
     - _Requirements: 10.3_
   
-  - [ ]* 15.2 Write end-to-end integration tests
+  - [x]* 15.2 Write end-to-end integration tests
     - Test full `runAutopsy()` path including signal collection
     - Test ETag caching (second call with same repo doesn't re-fetch)
     - Test retry logic (429 on first call, success on retry)
@@ -289,7 +289,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Assert correct handling and output for each
     - _Requirements: 10.8_
 
-- [ ] 17. Final checkpoint - Run full test suite
+- [x] 17. Final checkpoint - Run full test suite
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
