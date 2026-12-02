@@ -86,7 +86,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - **Property 2: Dead gate is a pure predicate**
     - **Validates: Requirements 2.2, 2.3**
   
-  - [ ]* 5.3 Write unit tests for dead gate boundary conditions
+  - [x]* 5.3 Write unit tests for dead gate boundary conditions
     - Test 364 days returns not dead, 365 days returns dead
     - Test archived=true always returns dead
     - Test commits boundary (9 vs 10 with age > 90 days)
@@ -273,8 +273,8 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Test partial output on rate-limit exhaustion
     - _Requirements: 1.2, 1.3, 1.4, 6.4_
 
-- [ ] 16. Add edge case handling and tests
-  - [ ] 16.1 Implement edge case handling throughout the codebase
+- [x] 16. Add edge case handling and tests
+  - [x] 16.1 Implement edge case handling throughout the codebase
     - Zero commits: set `total_commits = 0`, `last_commit_date = null`, allow rules to evaluate
     - No README: set `readme_signals = []`, README-dependent rules don't fire
     - Null CI: skip HullRot rule (never-configured CI ≠ failing CI)
@@ -284,7 +284,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - No rule matches: fallback to `AbandonedCrew` + `confidence: 'low'`
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7_
   
-  - [ ]* 16.2 Write unit tests for all edge cases
+  - [x]* 16.2 Write unit tests for all edge cases
     - Test each edge case scenario from Requirement 8
     - Assert correct handling and output for each
     - _Requirements: 10.8_
