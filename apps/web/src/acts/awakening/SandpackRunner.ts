@@ -17,7 +17,15 @@ const SETTLE_MS = 2500;
 const INDEX_HTML =
   '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>creature</title></head><body><div id="root"></div></body></html>';
 
-function withTemplate(files: Record<string, string>) {
+/** The page is cross-origin isolated (COEP require-corp, for WebContainers); the Sandpack
+ * bundler sends no COEP of its own, so its iframe must be `credentialless` to load. */
+export function credentiallessFrame(): HTMLIFrameElement {
+  const f = document.createElement('iframe');
+  f.setAttribute('credentialless', '');
+  return f;
+}
+
+export function withTemplate(files: Record<string, string>) {
   const out: Record<string, { code: string }> = {};
   for (const [path, code] of Object.entries(files))
     out[path.startsWith('/') ? path : `/${path}`] = { code };
@@ -76,7 +84,7 @@ export class SandpackRunner implements SandboxRunner {
     const done = new Promise<void>((r) => (resolveDone = r));
 
     if (!this.iframe) {
-      this.iframe = document.createElement('iframe');
+      this.iframe = credentiallessFrame();
       this.iframe.title = 'creature sandbox';
       this.iframe.setAttribute('aria-hidden', 'true');
       Object.assign(this.iframe.style, {

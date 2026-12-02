@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { LoadingScreen } from '@/components/ui/LoadingScreen';
 import { useJourney } from '@/state/journey';
 import { useUrlSync } from '@/state/router';
@@ -9,6 +9,7 @@ const Voyage = lazy(() => import('@/acts/voyage/Voyage'));
 const RestScreen = lazy(() => import('@/acts/voyage/RestScreen'));
 const Lab = lazy(() => import('@/acts/lab/Lab'));
 const Awakening = lazy(() => import('@/acts/awakening/Awakening'));
+const Reveal = lazy(() => import('@/acts/reveal/Reveal'));
 
 export function App() {
   useUrlSync();
@@ -16,7 +17,7 @@ export function App() {
   const sessionId = useJourney((s) => s.lab.sessionId);
   const creatureId = useJourney((s) => s.reveal.creatureId);
 
-  let act;
+  let act: ReactNode = null;
   switch (current) {
     case 'harbor':
       act = <Harbor />;
@@ -34,12 +35,9 @@ export function App() {
     case 'awakening':
       act = <Awakening key={creatureId} />;
       break;
-    default:
-      act = (
-        <div className="act act--pending" role="status">
-          This act is still being built.
-        </div>
-      );
+    case 'reveal':
+      act = <Reveal key={creatureId} />;
+      break;
   }
 
   return (

@@ -149,12 +149,12 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
 
 - [ ] 22. Checkpoint — Ensure the lab scene renders with placeholder assets and all hooks connect, ask the user if questions arise.
 
-- [ ] 23. Build `RevealScene.tsx` and `CurtainMesh.tsx`
+- [x] 23. Build `RevealScene.tsx` and `CurtainMesh.tsx`
   - Create `apps/web/src/acts/reveal/RevealScene.tsx`: R3F scene with cinematic spotlight (`#fff0d8`, intensity 2.0, castShadow), void background (`#080a10`), no ambient; apply `EffectComposer` with Bloom, Vignette, `DepthOfField` (focusDistance on creature), `LensFlare` on spotlight; execute Theatre.js `reveal-orbit` sheet (12–18 s, 4-unit orbit distance); apply suture pulse shader on creature mesh using `uTime` uniform (1 Hz, `#0080cc`); render mismatched limb skin tones without correction; render scar decals at join points; on `prefers-reduced-motion` skip Theatre.js sequence and call `onOrbitComplete` immediately; show "Skip orbit" button (keyboard-focusable) throughout orbit; render CapsuleGeometry placeholder with `[MISSING ASSET creature-mesh]` log if mesh unavailable
   - Create `apps/web/src/acts/reveal/CurtainMesh.tsx`: load curtain glTF and play animation clip / morph-target blend over 1.5 s on `triggerOpen`; on animation end call `onCurtainOpen`
   - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 18.7_
 
-- [ ] 24. Build `MonacoViewer.tsx`
+- [x] 24. Build `MonacoViewer.tsx`
   - Create `apps/web/src/acts/reveal/MonacoViewer.tsx`; load `@monaco-editor/react` with `readOnly: true`; for each `ProvenanceRegion` create `IModelDeltaDecoration` with `inlineClassName: 'provenance-annotation'` (left border `#406880`, subtle background tint); register `HoverProvider` to show full provenance header on click/focus of decorated range; render file tree sidebar as `<ul>` with keyboard navigation (arrow keys, Enter to select) and per-file Organ badge coloured by `DiagnosisPanel` palette; pre-select creature entry-point file on load; on Monaco bundle failure render syntax-highlighted `<pre>` with inline `<span>` provenance annotations
   - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7_
 
@@ -163,20 +163,20 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
   - Create `apps/web/src/acts/reveal/WebContainerPreview.tsx`: verify `crossOriginIsolated === true` on mount (render warning banner if false, attempt Sandpack fallback); mount `WebContainer`, write files via `webcontainerInstance.mount(fileTree)`, render `<iframe>` on `server-ready`; display inline error overlay on post-boot runtime errors
   - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6_
 
-- [ ] 26. Build `StitchReport.tsx`
+- [x] 26. Build `StitchReport.tsx`
   - Create `apps/web/src/acts/reveal/StitchReport.tsx`; implement four sections in a tab/drawer panel: Skeleton (repoId, language, cause + seaMetaphor), Donors (table: Organ, donor repo link to GitHub, language, SPDX license), Repair History (ordered rounds from `AwakeningSession.repairHistory` each with error bundle summary, patch summary, creature narration line), Concept (`FusionPlan.creatureConcept` text); full keyboard navigation with Tab-focusable drawer open/close toggle and visible focus indicators
   - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 18.8_
 
-- [ ] 27. Build `ProjectView.tsx`
+- [x] 27. Build `ProjectView.tsx`
   - Create `apps/web/src/acts/reveal/ProjectView.tsx`; two-column split layout (file tree + Monaco editor left, sandbox preview right), tab bar (`Editor | Preview | Stitch Report`); fetch `CreatureData` once on mount from `GET /api/creature/:creatureId`; mount `MonacoViewer`, `SandboxPreview`, `StitchReport`; toolbar with **Download ZIP** button (request `GET /api/creature/:id/zip`, trigger download via programmatic `<a href>`, show loading state and disable during download, show inline error with retry on failure) and **Push to GitHub** button (show pre-push confirmation modal with proposed slug name, description, public/private toggle; on confirm call `POST /api/creature/:id/push`; replace button with **View on GitHub** link on success; show error in modal without closing on failure); keyboard-accessible with visible focus indicators throughout
   - _Requirements: 12.1, 15.1, 15.4, 16.1, 16.2, 16.4, 16.6, 18.8, 19.5_
 
-- [ ] 28. Build `Reveal.tsx` act entry point
+- [x] 28. Build `Reveal.tsx` act entry point
   - Create `apps/web/src/acts/reveal/Reveal.tsx`: mount `RevealScene`; on `onCurtainOpen` callback unmount `RevealScene` and mount `ProjectView`; manage `Journey_Store.orbitComplete` and `projectViewOpen` flags; on `prefers-reduced-motion` skip to `ProjectView` immediately with fade-in
   - Create `apps/web/src/acts/reveal/index.ts` barrel export
   - _Requirements: 11.6, 11.7_
 
-- [ ] 29. Implement resumable routes
+- [x] 29. Implement resumable routes
   - Add React Router routes `/lab/:sessionId` and `/creature/:creatureId` to `apps/web/src/App.tsx` (or router config); on route load call `GET /api/session/:sessionId` or `GET /api/creature/:creatureId`, restore `Journey_Store` slice, set `skipCinematic: true` flag; both scenes must start in interactive state (skip opening cinematic) when restored
   - _Requirements: 17.2, 17.4, 17.5, 17.6_
 

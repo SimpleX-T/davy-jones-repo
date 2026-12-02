@@ -1058,3 +1058,33 @@ The server routes are owned by another session. The lab runs against the fixture
 - **Floating organ labels.** They expire with a 1.5 s CSS animation instead of a timer.
 - **Performance (Req 1.6).** Draw calls are not counted at runtime. In placeholder mode the lab is well under 150 draw calls, because donors use simplified dolls.
 
+### 2026-12-03 — web client: Act V reveal (tasks 23, 24, 26–29; 25 partial)
+
+- **Reveal scene (task 23).**
+  - The finished creature is the composed paper-doll puppet: the skeleton's look, each donor's parts, and graft layers. Mismatched skin is left as it is.
+  - Scars are `Suture` overlays in their `resting` state (#0080cc, 1 Hz pulse) at every donor's organ seams.
+  - There is one #fff0d8 spotlight and no ambient light, on a #080a10 void. Depth of field focuses on the creature.
+  - The `reveal-orbit` Theatre sheet is a 14 s arc and push-in, limited to ±35° as the 2.5D notes require (not a full 4-unit orbit).
+  - "Skip orbit" (and Esc) works throughout. With reduced motion or a restored link, the act goes straight to the Project_View with a fade.
+  - **No LensFlare yet.** It is not wired into the shared PostFX stack, so the spotlight relies on bloom for its glow. This is a follow-up.
+- **Curtain.** `CurtainMesh` (glTF) is replaced by two DOM curtain panels animated with GSAP. They close over the orbit in 0.8 s, the Project_View mounts behind them, and they part over 1.5 s. Being DOM, they can cover both the canvas and the DOM hand-over. When they finish parting, the act dispatches `REVEAL_COMPLETE`.
+- **Monaco (task 24).**
+  - Each provenance region gets a whole-line tint, a #406880 left bar, and a labelled view zone above it (organ · donor · file · license).
+  - The label is a focusable button. Clicking or focusing it opens the full header; hovering the region shows it as Monaco hover text.
+  - Monaco loads from its default CDN. If loading fails or takes more than 15 s, a `<pre>` fallback with inline `<span>` annotations is shown instead.
+- **Preview (task 25, partial).**
+  - The page is cross-origin isolated (COEP `require-corp`, kept for WebContainers per `tech.md`). Sandpack's hosted bundler sends CORP but no COEP of its own, so **any plain Sandpack iframe, including `sandpack-react`'s `<SandpackPreview>`, is blocked**.
+  - The preview and the Act IV `SandpackRunner` therefore create their own `credentialless` iframes and drive them with `@codesandbox/sandpack-client`.
+  - "Waking the creature…" shows until the first `done`. Runtime errors after that appear in an in-pane overlay. With no render after 60 s, the creature concept is shown instead.
+  - `credentialless` is Chromium-only (Chrome 110+ and Edge). Firefox and Safari will hit the 60 s fallback unless isolation is relaxed or the bundler is self-hosted with COEP.
+  - **`WebContainerPreview` is not built.** `webcontainers` creatures show the concept with a `[NOT BUILT]` log, so task 25 stays unticked.
+- **Project_View (task 27).**
+  - There is no auth contract yet, so **Push to GitHub is always shown**. A 401 from `POST /api/creature/:id/push` appears in the modal as a "sign in" message, and the modal stays open.
+  - The proposed name is `slugify(concept)`. The modal notes that the server adds a numeric suffix if the name is taken; the client cannot show the final name before the push, because no endpoint reports it.
+  - ZIP downloads use `GET /api/creature/:id/zip` (in mock mode, `buildCreatureZip`) through an object-URL `<a download>`.
+  - Under 900 px wide, the three panes collapse to one, chosen by the tab bar.
+- **Stitch_Report (task 26).**
+  - Organs that no donor replaced are listed under the skeleton's own repo, marked "(original)".
+  - `CreatureData` has no skeleton language field, so the skeleton's language comes from an autopsy evidence row labelled "language" and falls back to the runtime.
+- **Routes (task 29).** The custom URL sync from Act II (not React Router) restores `/lab/:sessionId` and `/creature/:creatureId` with `skipCinematic: true`.
+
