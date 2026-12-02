@@ -1009,3 +1009,28 @@ Separate integration test suite in `apps/server/tests/routes/admin.test.ts`:
 - `packages/shared/src/llm.ts` also exports `TASK_NAMES` / `TaskNameSchema`, `PROVIDER_NAMES` / `ProviderNameSchema`, `OUTCOMES` / `OutcomeSchema` and `CONFIGURABLE_PROVIDERS` (the five providers allowed in `config/models.json`; `local` is excluded). These are runtime forms of the unions above, which task 6 and the usage log use for validation.
 - `CallOptions<T>.schema` is typed `z.ZodType<T, z.ZodTypeDef, unknown>` so that schemas with `.default()`, `.transform()` or `.refine()` (e.g. `AutopsySchema`, `SkeletonSpecSchema`) can be passed in.
 - `config/models.json` was added in the scaffold as a **verbatim copy of the example above**. Task 6 is not ticked. Before task 6, check every model ID against the providers' current catalogues: the `gemini-1.5-*` models and `text-embedding-004` in the example may be retired.
+
+### 2026-12-02 — milestone 2 (tasks 2–24)
+
+Deviations and additions. Requirements are unchanged.
+
+- **Circuit state is persisted** in a fifth table, `llm_circuit_state` (provider PK, state, consecutive failures, window start, last failure, opened/half-open timestamps), so an open circuit survives a restart. The half-open "probe in flight" flag stays in memory only.
+- **Half-open probe is claimed late.** The pre-flight uses a side-effect-free `CircuitBreaker.wouldAllow()`. The probe is claimed with `isCallAllowed()` only after the rate-limit and context checks pass, immediately before the HTTP call. If the probe were claimed in step 4b and then skipped in 4c or 4d, it would be held forever and the provider would never close.
+- **`lib/hash.ts`** gained `sha256()` and `truncatedHash(input, 32)`. `sha256Hex16()` and `repoHash()` were kept: the autopsy seed uses them.
+- **Cache key without `inputs`.** When the caller passes no `inputs`, the prompt messages are used as the inputs. Otherwise every call to a task would share one cache entry.
+- **Cache value is an envelope** `{p: provider, m: model, v: value}`, so a cache-hit usage row can name the provider and model that produced the result. `LlmRouter.getByCreature()` unwraps it. A cached value that no longer satisfies the caller's schema is treated as a miss.
+- **Pre-flight skips and context skips are logged** as one usage row each (`budget_exceeded`, `circuit_open`, `rate_limited` or `context_overflow`, with 0 tokens). They do not count as circuit failures. A first schema failure is logged as `schema_failure`, then the retry gets its own row, so each HTTP attempt has exactly one row (Property 9).
+- **Backoff** runs after each provider error except the last in the chain, since nothing follows it. There is no backoff after pre-emptive skips, and none before the embeddings local fallback.
+- **Rate-limit low-water marks expire.** A `remaining_* < threshold` reading is trusted until its reset header. If no reset header came, it is trusted for 60 s (`DEFAULT_RESET_MS`). Without this, a skipped provider is never called again, so its stale count would never refresh. The design's rules for null state and `blocked_until` are unchanged.
+- **Provider error statuses.** A timeout is `ProviderHttpError(408)`, a network failure is `0`, and a 2xx with an unusable body is `502`. All of these count as provider failures. Only HTTP 429 is logged as `rate_limited`; everything else is `provider_error`.
+- **Schema parsing** strips a surrounding ` ```json ` fence before `JSON.parse`, because models without JSON mode often add one. The correction message (exact wording from step 5) is appended as a new `user` message. If the retry prompt would exceed the window, it is compressed, or the retry is skipped.
+- **Stage 1 compression.** A `// [compressible]` section ends at a matching `// [/compressible]` line, if one appears before the next start marker. Otherwise it ends at the next blank line.
+- **Embeddings.** Gemini uses its OpenAI-compatible `/embeddings` endpoint, not the native `:embedContent`, so every provider shares one transport. `embeddingDimensionality` is per `LlmRouter` instance rather than per module, so tests do not leak state. `dimensionality_changed` is emitted on the exported `routerEvents` emitter. `custom` providers may also serve embeddings. The local model is 384-d while the shared `EmbeddingSchema` says 768: still open from milestone 1.
+- **`sharp` must build on install.** `@xenova/transformers` v2 imports `sharp` when it loads, so `sharp` is in `pnpm.onlyBuiltDependencies`. Without its binary, the local fallback fails at load. This was found by loading the real model, not by the unit tests, which inject a fake loader.
+- **`/admin/usage`** is mounted at the spec path `/admin/usage`, not under `/api`, so the Vite dev proxy does not forward it. Call the API port directly. Further behaviour:
+  - `limit` above 200 is clamped, not rejected. Invalid filters return 400.
+  - A bare-date `to` is inclusive of that whole day.
+  - In production, an unset `ADMIN_SECRET` means every request gets 401.
+  - The token comparison is constant-time.
+- **Module API.** `initRouter(db, options?)` takes optional test seams: `env`, `configPath`, `providers`, `sleep`, `now`, `random`, `loadLocalEmbedder` and `logger`. `call()` before `initRouter()` returns `ExhaustedError` rather than throwing. Property 3 excludes the `embeddings` task, because its in-process fallback has no budget.
+- **Task 6 was ticked** because `config/models.json` is JSON-equal to the example above. **The model IDs were not checked against live provider catalogues.** That check, flagged in the milestone-1 note, is still open. Replacing retired IDs is a config change for the owner to approve.
