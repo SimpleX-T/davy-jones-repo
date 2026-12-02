@@ -348,3 +348,255 @@ kbd {
 .act--voyage[data-phase='choosing'] .subtitles {
   bottom: calc(6vh + 8.5rem);
 }
+
+/* ── Lab: toe tags, organ labels, diagnosis ──────────────────────────── */
+.toe-tag {
+  transform: translate(-50%, 0.3rem);
+  display: grid;
+  gap: 0.1rem;
+  min-width: 9.5rem;
+  padding: 0.35rem 0.5rem;
+  background: #e8dcc0;
+  color: #2a2018;
+  border-radius: 2px 10px 10px 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  position: relative;
+}
+.toe-tag--focus {
+  box-shadow:
+    0 0 0 2px #00aaff,
+    0 2px 10px rgba(0, 170, 255, 0.4);
+}
+.toe-tag--harvested {
+  opacity: 0.55;
+}
+.toe-tag__organ {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  filter: brightness(0.6);
+}
+.toe-tag__repo {
+  all: unset;
+  cursor: pointer;
+  font-family: ui-monospace, monospace;
+  font-size: 0.74rem;
+  text-decoration: underline dotted;
+}
+.toe-tag__repo:focus-visible,
+.toe-tag__reroll:focus-visible {
+  outline: 2px solid #0060c0;
+  outline-offset: 2px;
+}
+.toe-tag__meta {
+  color: #5a4a38;
+}
+.toe-tag__harvested {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.toe-tag__reroll {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.3rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #2a2018;
+}
+.toe-tag__reroll:disabled {
+  cursor: not-allowed;
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
+.toe-tag__tip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.3rem);
+  white-space: nowrap;
+  background: rgba(10, 32, 40, 0.95);
+  color: #a0d8d0;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+}
+.organ-float {
+  display: inline-block;
+  color: #bfe8ff;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px #00aaff;
+  animation: organ-float 1.5s ease-out forwards;
+}
+@keyframes organ-float {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+    visibility: hidden;
+  }
+}
+.diagnosis {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  width: min(22rem, 90vw);
+  max-height: calc(100vh - 2rem);
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid #2e3a50;
+  border-radius: 8px;
+  z-index: 9;
+}
+.diagnosis--loading {
+  font-style: italic;
+  color: var(--ink-dim);
+}
+.diagnosis h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.diagnosis__sub {
+  margin: 0.1rem 0 0.8rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+}
+.diagnosis ul,
+.organ-bar ul {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.organ-row {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.4rem 1fr auto;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+.organ-row:hover,
+.organ-row--open {
+  background: rgba(255, 255, 255, 0.09);
+}
+.organ-row:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+.organ-row--attached {
+  opacity: 0.55;
+}
+.organ-row__glyph {
+  font-size: 1.1rem;
+  text-align: center;
+}
+.organ-row__badge {
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  color: #0a0c10;
+  text-transform: uppercase;
+}
+.organ-row__why,
+.organ-row__hint {
+  grid-column: 2 / -1;
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+.organ-row__hint {
+  color: #6cc8ff;
+  font-size: 0.7rem;
+}
+.organ-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--panel);
+  border: 1px solid #2e3a50;
+  border-radius: 8px;
+  max-width: 96vw;
+}
+.organ-bar ul {
+  display: flex;
+  margin: 0;
+}
+.organ-bar .organ-row {
+  grid-template-columns: auto auto;
+  padding: 0.3rem 0.45rem;
+}
+.organ-bar .organ-row__name {
+  display: none;
+}
+.organ-bar__why {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  background: var(--panel);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.stitch-status {
+  position: fixed;
+  top: calc(7vh + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: #9fd8ff;
+  text-shadow: 0 0 8px #0070c0;
+  z-index: 8;
+}
+.lever-prompt {
+  white-space: nowrap;
+  animation: pulse-glow 1.2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  50% {
+    box-shadow: 0 0 18px rgba(255, 48, 32, 0.7);
+  }
+}
+.fade-black {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 40;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lever-prompt {
+    animation: none;
+  }
+}

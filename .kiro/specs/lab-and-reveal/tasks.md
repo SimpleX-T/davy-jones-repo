@@ -22,12 +22,12 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
   - [ ]* 2.4 Write unit tests verifying each table schema round-trips via the Drizzle ORM layer without data loss
     - _Requirements: 17.4_
 
-- [ ] 3. Implement `Journey_Store` additions in `apps/web/src/state/journey.ts`
-  - [ ] 3.1 Add `lab`, `rest`, and `reveal` to the `JourneyState` union type; define `LabSlice` and `RevealSlice` interfaces; add transitions: `wreck → lab`, `wreck → rest`, `lab → awakening`, `awakening → reveal`, `rest → voyage`
+- [x] 3. Implement `Journey_Store` additions in `apps/web/src/state/journey.ts`
+  - [x] 3.1 Add `lab`, `rest`, and `reveal` to the `JourneyState` union type; define `LabSlice` and `RevealSlice` interfaces; add transitions: `wreck → lab`, `wreck → rest`, `lab → awakening`, `awakening → reveal`, `rest → voyage`
     - _Requirements: 17.1_
-  - [ ] 3.2 Implement `LabSlice` state fields (sessionId, diagnosis, donors map, attachedOrgans set, stitchPhase) with immer mutations; implement `RevealSlice` fields (creatureId, orbitComplete, projectViewOpen)
+  - [x] 3.2 Implement `LabSlice` state fields (sessionId, diagnosis, donors map, attachedOrgans set, stitchPhase) with immer mutations; implement `RevealSlice` fields (creatureId, orbitComplete, projectViewOpen)
     - _Requirements: 17.2, 17.3_
-  - [ ]* 3.3 Write unit tests verifying each state transition is reachable and that invalid transitions (e.g. `harbor → reveal`) are not taken
+  - [x]* 3.3 Write unit tests verifying each state transition is reachable and that invalid transitions (e.g. `harbor → reveal`) are not taken
     - _Requirements: 17.1_
 
 - [ ] 4. Implement Diagnosis_Service
@@ -102,46 +102,46 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
 
 - [ ] 12. Checkpoint — Ensure all server tests pass, ask the user if questions arise.
 
-- [ ] 13. Build `LabEnvironment.tsx`
+- [x] 13. Build `LabEnvironment.tsx`
   - Create `apps/web/src/acts/lab/LabEnvironment.tsx`; load `models/environments/lab.glb` via `useGLTF`; implement BoxGeometry placeholder fallback for missing assets with `[MISSING ASSET <id>]` console log; mount all lights matching art-direction spec: overhead arc lamp (`#f0b040`, intensity 1.5, castShadow), two fill lights (`#2a2010`, intensity 0.3), two Tesla coil animated point lights (`#40a0ff`, 0.0–1.5 sine-driven via `useFrame`), skylight rectAreaLight (`#202030`, intensity 0.2); implement `useLightningFlash` callback (intensity 20 for 80 ms triggered by SFX event bus); apply `THREE.FogExp2` colour `#1a2030`, density 0.015
   - _Requirements: 1.1, 1.2, 1.4, 1.7_
 
-- [ ] 14. Build `SkeletonHarness.tsx`
+- [x] 14. Build `SkeletonHarness.tsx`
   - Create `apps/web/src/acts/lab/SkeletonHarness.tsx`; render voyager mesh via `Character_Renderer` using `CharacterTraits` from `Journey_Store`; construct shared `ghostMaterial` via `useMemo` with `onBeforeCompile` injecting Fresnel rim (`#4dffd2`) and sinusoidal vertex drift (amplitude 0.003, frequency from `characterTraits.vertexDriftFrequency`); maintain `boneRefs` map keyed by `Organ`; hide absent-Organ body-part meshes; on limb attach swap hidden mesh for donor limb (preserving donor material colours), call Stitch_Effect; transition ghost material to cold grey-green `#808878` after all Organs attached; render CapsuleGeometry placeholder if skeleton mesh unavailable with `[MISSING ASSET skeleton-mesh]` log
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 6.4, 6.9_
 
-- [ ] 15. Build `use-drag-attach.ts`
+- [x] 15. Build `use-drag-attach.ts`
   - Create `apps/web/src/acts/lab/use-drag-attach.ts`; implement `useDragAttach` hook with raycasting: on `pointerdown` capture mesh + organ, on `pointermove` unproject pointer to `THREE.Plane` aligned with slab/skeleton, each frame measure distance to `boneRefs`, set `snapTarget` for closest within 1.5 units; on `pointerup` within snap radius animate limb to attachment point (300 ms), call `onAttach` and trigger Stitch_Effect; on `pointerup` outside snap radius animate limb back to slab; implement keyboard alternative: when Organ row is focused and Enter/Space is pressed call `onAttach` directly
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.7_
 
-- [ ] 16. Build `DonorSlab.tsx`
+- [x] 16. Build `DonorSlab.tsx`
   - Create `apps/web/src/acts/lab/DonorSlab.tsx`; render donor character mesh using `Character_Renderer` + `Ghost_Material`; mount `<Html>` from `@react-three/drei` for Donor_Toe_Tag billboard showing `owner/repo`, last commit year, primary language, and Organ; on hover/focus increase emissive glow and show tooltip with semantic distance percentage and SPDX license; display reroll dice-icon button inside `<Html>` (keyboard-focusable, Enter/Space activatable) calling `onReroll`; on `isAttached` transition: slide out donor mesh via `@react-spring/three`, replace toe-tag text with "Harvested", dim slab; on `noAlternatives` disable reroll button with "No alternatives" label
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 5.4, 5.6_
 
-- [ ] 17. Build `use-stitch-progress.ts`
-  - [ ] 17.1 Create `apps/web/src/acts/lab/use-stitch-progress.ts`; open `EventSource` on `sseUrl`; parse `StitchEvent`s and update per-Organ suture state machine via `useReducer`: `idle → pulsing` on `file_started`, `→ dim-green` on `file_written`, `→ electric-blue` on `organ_attached`; set `isComplete` on `stitch_complete`, `isFailed` + `failureReason` on `stitch_failed`; handle reconnect: on `onerror` wait 2 s then reopen EventSource (new events only applied — idempotent for already-reached states)
+- [x] 17. Build `use-stitch-progress.ts`
+  - [x] 17.1 Create `apps/web/src/acts/lab/use-stitch-progress.ts`; open `EventSource` on `sseUrl`; parse `StitchEvent`s and update per-Organ suture state machine via `useReducer`: `idle → pulsing` on `file_started`, `→ dim-green` on `file_written`, `→ electric-blue` on `organ_attached`; set `isComplete` on `stitch_complete`, `isFailed` + `failureReason` on `stitch_failed`; handle reconnect: on `onerror` wait 2 s then reopen EventSource (new events only applied — idempotent for already-reached states)
     - _Requirements: 7.3, 7.4, 7.5, 7.8_
 
-  - [ ]* 17.2 Write property test for Suture State Ordering: for any array of `StitchEvent` arbitraries, no Organ's suture state is `electric-blue` unless at least one `organ_attached` for that Organ appears before the final state is computed
+  - [x]* 17.2 Write property test for Suture State Ordering: for any array of `StitchEvent` arbitraries, no Organ's suture state is `electric-blue` unless at least one `organ_attached` for that Organ appears before the final state is computed
     - **Property 2: Suture State Ordering**
     - **Validates: Requirements 7.3, 7.4, 7.5, 20.9**
 
-  - [ ]* 17.3 Write unit tests: `file_started` for Face → Face suture is pulsing; `file_written` for Face → dim-green; `organ_attached` for Face → electric-blue; `organ_attached` for Face does not change Brain suture state
+  - [x]* 17.3 Write unit tests: `file_started` for Face → Face suture is pulsing; `file_written` for Face → dim-green; `organ_attached` for Face → electric-blue; `organ_attached` for Face does not change Brain suture state
     - _Requirements: 20.8_
 
-- [ ] 18. Build `StitchProgressOverlay.tsx`
+- [x] 18. Build `StitchProgressOverlay.tsx`
   - Create `apps/web/src/acts/lab/StitchProgressOverlay.tsx`; render one `THREE.TubeGeometry` or custom `THREE.Line` per Organ following the join contour path; use a `ShaderMaterial` with `uSutureState` and `uTime` uniforms driving: travelling white pulse at 2 units/s when `pulsing`, dim-green `#406040` node when `dim-green`, electric-blue `#00aaff` glow when `electric-blue`; on `organ_attached` add spark particle burst at all join points and show floating Organ name text label for 1.5 s
   - _Requirements: 7.3, 7.4, 7.5_
 
-- [ ] 19. Build `LeverProp.tsx`
+- [x] 19. Build `LeverProp.tsx`
   - Create `apps/web/src/acts/lab/LeverProp.tsx`; manage states `idle | lit | pulled`; transition to `lit` when `allAttached` prop is true (colour `#8a2010 → #ff3020`); on interaction (click/touch/keyboard Enter) animate lever mesh rotation over 600 ms via `useSpring`, then call `onLeverPulled`; from `EffectComposer` refs spike bloom 0.4 → 2.0 over 200 ms (back to 0.4 over 2000 ms) and chromatic aberration 0 → 0.012 over 200 ms (back to 0 over 2000 ms); Tesla coil lights animate to max intensity during pull; make lever focusable via `tabIndex` on a `<group>` with keyboard Enter handler; display "Pull the lever" prompt text when lit
   - _Requirements: 6.8, 7.1, 7.2_
 
-- [ ] 20. Build `DiagnosisPanel.tsx`
+- [x] 20. Build `DiagnosisPanel.tsx`
   - Create `apps/web/src/acts/lab/DiagnosisPanel.tsx`; mount as Framer Motion 2D overlay outside `<Canvas>`; render vertically scrollable list of seven Organ rows showing icon, name, and colour-coded badge (green = present, amber = broken, red = absent); on hover or keyboard focus expand row to reveal LLM rationale sentence; keyboard navigation: Tab cycles rows, Enter/Space toggles expanded state; dismiss button calls `onDismiss`; disable entrance animation when `prefers-reduced-motion` is active; pass `attachedOrgans` set to grey-out already-attached rows
   - _Requirements: 3.4, 3.5, 18.1_
 
-- [ ] 21. Build `LabScene.tsx` and `Lab.tsx`
+- [x] 21. Build `LabScene.tsx` and `Lab.tsx`
   - Create `apps/web/src/acts/lab/LabScene.tsx`: R3F scene root owning Theatre.js sequence ref; apply `EffectComposer` with Bloom (threshold 0.8, intensity 0.4, radius 0.4), Vignette (offset 0.5, darkness 0.6), Noise (0.03), Act III colour grading; manage `letterboxActive` boolean driving CSS letterbox bars (7vh, 300 ms fade); mount `LabEnvironment`, `SkeletonHarness`, one `DonorSlab` per donor requiring attachment, `LeverProp`, `StitchProgressOverlay`; wire `useStitchProgress` SSE to overlay and `Journey_Store`; wire `useDragAttach` to `SkeletonHarness` bone refs; on `stitch_complete` transition `Journey_Store` to `awakening`; on `stitch_failed` show captain dialogue and display retry/return options; disable Tesla coil animation, film grain, and chromatic aberration when `prefers-reduced-motion` is active; enforce performance: log warning when triangle count > 300 000 or draw calls > 150
   - Create `apps/web/src/acts/lab/Lab.tsx`: act entry point mounting `LabScene` + `DiagnosisPanel`; call `POST /api/diagnosis` on mount to fetch `Diagnosis`; show captain fallback dialogue if Diagnosis_Service fails
   - Create `apps/web/src/acts/lab/index.ts` barrel export

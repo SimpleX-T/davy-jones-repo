@@ -122,7 +122,7 @@ export function Suture({
       rotation-z={Math.atan2(dy, dx)}
       renderOrder={renderOrder}
       material={material}
-      data-suture={state}
+      userData={{ suture: state }}
     >
       <planeGeometry args={[length, width]} />
     </mesh>

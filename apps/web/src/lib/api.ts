@@ -22,6 +22,8 @@ import {
   type NarrationRequest,
   type Organ,
   type StitchEvent,
+  type StitchRequest,
+  ORGANS,
 } from '@djr/shared';
 import { z, type ZodType, type ZodTypeDef } from 'zod';
 import { mockApi } from './mock/mock-api';
@@ -133,12 +135,55 @@ const WreckOkSchema = z.object({
   owned: z.boolean().optional(),
 });
 
+/**
+ * GET /api/session/:id (lab design § Resumable Routes; the sessions table). Donors may arrive
+ * as the stored Record<Organ, DonorAssignment> or as an array; both normalise to an array.
+ */
 export const LabSessionSchema = z.object({
   sessionId: z.string(),
-  donors: z.array(DonorAssignmentSchema),
+  autopsy: AutopsySchema.optional(),
+  characterTraits: CharacterTraitsSchema.nullable().optional(),
+  donors: z
+    .union([z.array(DonorAssignmentSchema), z.record(z.string(), DonorAssignmentSchema)])
+    .transform((d) => (Array.isArray(d) ? d : Object.values(d))),
   attachments: z.array(OrganSchema).default([]),
 });
-export type LabSession = z.infer<typeof LabSessionSchema>;
+export type LabSession = z.output<typeof LabSessionSchema>;
+
+/**
+ * POST /api/stitch takes the shared StitchRequest (exactly 7 donors). The lab knows only
+ * DonorAssignments, so organs the skeleton already has are "donated" by the skeleton itself
+ * (distance 0) and embeddings are left for the server to fill from its pool (Implementation notes).
+ */
+export function buildStitchRequest(
+  sessionId: string,
+  skeletonRepo: string,
+  donors: Partial<Record<Organ, DonorAssignment>>,
+  skeletonLicense = 'NOASSERTION',
+): StitchRequest {
+  return {
+    sessionId,
+    skeletonRepo,
+    donors: ORGANS.map((organ) => {
+      const d = donors[organ];
+      return d
+        ? {
+            organ,
+            repoId: d.repoId,
+            cosineDistance: d.semanticDistance,
+            license: d.spdxLicense,
+            embedding: [],
+          }
+        : {
+            organ,
+            repoId: skeletonRepo,
+            cosineDistance: 0,
+            license: skeletonLicense,
+            embedding: [],
+          };
+    }),
+  };
+}
 
 export type RerollResult = { kind: 'ok'; donor: DonorAssignment } | { kind: 'exhausted' };
 
@@ -156,7 +201,7 @@ export interface Api {
   labSession(sessionId: string, init?: { repoId: string; missing: Organ[] }): Promise<LabSession>;
   reroll(sessionId: string, organ: Organ): Promise<RerollResult>;
   stitch(
-    req: { sessionId: string; skeletonRepo: string; attachments: Organ[] },
+    req: StitchRequest,
     signal?: AbortSignal,
     lastEventId?: string,
   ): AsyncIterable<{ event: StitchEvent; id: string | null }>;

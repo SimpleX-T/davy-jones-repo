@@ -1027,3 +1027,34 @@ Decided by the product owner: the project moves from 3D models to **2.5D**, with
   - The 12–18 s duration, the spotlight, depth of field, the 1 Hz suture pulse, scar overlays and the skip control are unchanged.
   - `CurtainMesh` becomes curtain sprite panels that part over 1.5 s via GSAP. The reduced-motion path is unchanged.
 - **Performance (Req 1.6).** "< 300 000 triangles" is read as the 2.5D budget: under 150 draw calls and no more than about 8 full-screen transparent layers.
+
+### 2026-12-03 — web client: Act III lab (tasks 3, 13–21)
+
+The server routes are owned by another session. The lab runs against the fixture transport in `apps/web/src/lib/api.ts`, which uses the same typed interface and validates against the shared schemas.
+
+- **Assumed contracts** (to confirm with the server session):
+  - **`GET /api/session/:id`** returns `{ sessionId, autopsy?, characterTraits?, donors, attachments }`. `donors` is accepted either as the stored `Record<Organ, DonorAssignment>` or as an array.
+  - **Initial donors.** The lab reads them from that endpoint after `POST /api/diagnosis` (body `{ sessionId, repoId, lastCommitSha }`). The design does not say which call selects the first donor per missing organ; the client assumes the server does it when the session is diagnosed.
+  - **`POST /api/stitch`** receives the shared `StitchRequest`, which needs exactly 7 `DonorSelection`s with embeddings, but the lab only knows `DonorAssignment`s. `buildStitchRequest` therefore:
+    - sends the skeleton itself as the donor for organs that are `present` (distance 0);
+    - maps `semanticDistance` to `cosineDistance` and `spdxLicense` to `license`;
+    - leaves `embedding: []` for the server to fill from its pool.
+- **Stitch stream.** It is consumed with `fetch` and an SSE parser, not `EventSource`, because the endpoint is a POST.
+  - A dropped stream shows "Connection lost — reconnecting", waits 2 s and resumes with `Last-Event-ID`.
+  - The suture reducer (`acts/lab/stitch-progress.ts`) never moves a suture backwards, so replayed events are harmless.
+  - After 5 failed reconnects the lab treats the stitch as failed.
+- **Lights.**
+  - The skylight `rectAreaLight` is a dim point light, because area lights do not light sprite materials without extra uniforms.
+  - There is no SFX bus yet, so the storm schedules its own lightning (every 7–14 s, none under reduced motion).
+  - Light intensities are multiplied by `LIGHT_SCALE`; see the voyage notes.
+- **Lab layout.**
+  - Donors lie on slabs in two columns either side of the harness. The skeleton hangs on chains above the operating slab. The lever is bottom-right and the captain bottom-left.
+  - The lab fog is `#1a1428` at 0.015, following the art-direction steering file rather than the `#1a2030` in task 13.
+- **Drag.**
+  - The drag proxy is the donor's sprites for that organ: limbs, the jaw, or graft patches.
+  - The keyboard path (Enter/Space on a Diagnosis_Panel row, or on the toe tag's repo button) flies the same proxy to the anchor and plays the same stitch effect.
+  - The Diagnosis_Panel collapses to a bar of organ chips after "Got it", so the keyboard path stays available.
+- **Lever focus.** The lever is focusable through a DOM "Pull the lever" button anchored to it, because an R3F `<group>` cannot take `tabIndex`.
+- **Floating organ labels.** They expire with a 1.5 s CSS animation instead of a timer.
+- **Performance (Req 1.6).** Draw calls are not counted at runtime. In placeholder mode the lab is well under 150 draw calls, because donors use simplified dolls.
+

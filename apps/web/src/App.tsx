@@ -7,10 +7,12 @@ import { useUrlSync } from '@/state/router';
 const Harbor = lazy(() => import('@/acts/harbor/Harbor'));
 const Voyage = lazy(() => import('@/acts/voyage/Voyage'));
 const RestScreen = lazy(() => import('@/acts/voyage/RestScreen'));
+const Lab = lazy(() => import('@/acts/lab/Lab'));
 
 export function App() {
   useUrlSync();
   const current = useJourney((s) => s.current);
+  const sessionId = useJourney((s) => s.lab.sessionId);
 
   let act;
   switch (current) {
@@ -23,6 +25,9 @@ export function App() {
       break;
     case 'rest':
       act = <RestScreen />;
+      break;
+    case 'lab':
+      act = <Lab key={sessionId} />;
       break;
     default:
       act = (

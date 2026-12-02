@@ -6,6 +6,8 @@ import {
   DiagnosisSchema,
   NarrationEventSchema,
   StitchEventSchema,
+  DIAGNOSIS_KEY,
+  ORGANS,
   type AwakeningEvent,
   type DonorAssignment,
   type Organ,
@@ -14,7 +16,7 @@ import {
 import type { Api, LabSession, RerollResult, WreckResult } from '../api';
 import { buildCreatureZip, slugify } from '../zip';
 import { awakeningScript, fixtureCreature, FIXTURE_CREATURE_ID } from './creature';
-import { diagnosisFor, DONOR_POOL, stitchScript } from './lab';
+import { diagnosisFor, DONOR_POOL, SKELETON_REPO, stitchScript } from './lab';
 import { findWreck, narrationEvents, WRECK_FIXTURES } from './wrecks';
 
 function speed(): number {
@@ -102,8 +104,21 @@ export const mockApi: Api = {
 
   async labSession(sessionId, init): Promise<LabSession> {
     await delay(300);
-    const s = session(sessionId, init?.missing ?? []);
-    return { sessionId, donors: [...s.donors.values()], attachments: s.attachments };
+    // A restored link has no init: fall back to the fixture skeleton and its diagnosis.
+    const repoId = init?.repoId ?? SKELETON_REPO;
+    const missing =
+      init?.missing ??
+      ORGANS.filter((o) => diagnosisFor(repoId, 'x')[DIAGNOSIS_KEY[o]].status !== 'present');
+    const s = session(sessionId, missing);
+    const [owner = '', repo = ''] = repoId.split('/');
+    const w = findWreck(owner, repo);
+    return {
+      sessionId,
+      autopsy: w?.autopsy,
+      characterTraits: w?.traits ?? null,
+      donors: [...s.donors.values()],
+      attachments: s.attachments,
+    };
   },
 
   async reroll(sessionId, organ): Promise<RerollResult> {
@@ -120,9 +135,11 @@ export const mockApi: Api = {
 
   async *stitch(req, signal, lastEventId) {
     const s = session(req.sessionId);
-    s.attachments = req.attachments;
+    // Organs donated by someone other than the skeleton are the ones stitched on.
+    const organs = req.donors.filter((d) => d.repoId !== req.skeletonRepo).map((d) => d.organ);
+    s.attachments = organs;
     if (!s.replay.length)
-      s.replay = stitchScript(req.sessionId, FIXTURE_CREATURE_ID, req.attachments, s.donors);
+      s.replay = stitchScript(req.sessionId, FIXTURE_CREATURE_ID, organs, s.donors);
     // Reconnect: replay everything after the last id the client saw (Req 7.8).
     const from = lastEventId ? Number(lastEventId) + 1 : 0;
     await delay(600, signal);
