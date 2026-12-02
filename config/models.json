@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "task": "narration.captain",
+      "chain": [
+        {
+          "provider": "groq",
+          "model": "llama-3.1-8b-instant",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "cerebras",
+          "model": "llama3.1-8b",
+          "contextWindow": 8192,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash-8b",
+          "contextWindow": 1048576,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "openrouter",
+          "model": "meta-llama/llama-3.1-8b-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        }
+      ]
+    },
+    {
+      "task": "narration.creature",
+      "chain": [
+        {
+          "provider": "groq",
+          "model": "llama-3.1-8b-instant",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "cerebras",
+          "model": "llama3.1-8b",
+          "contextWindow": 8192,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash-8b",
+          "contextWindow": 1048576,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "openrouter",
+          "model": "meta-llama/llama-3.1-8b-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        }
+      ]
+    },
+    {
+      "task": "autopsy.prose",
+      "chain": [
+        {
+          "provider": "groq",
+          "model": "llama-3.1-8b-instant",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash-8b",
+          "contextWindow": 1048576,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "cerebras",
+          "model": "llama3.1-8b",
+          "contextWindow": 8192,
+          "jsonMode": false,
+          "speedClass": "fast"
+        }
+      ]
+    },
+    {
+      "task": "epitaph",
+      "chain": [
+        {
+          "provider": "groq",
+          "model": "llama-3.1-8b-instant",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash-8b",
+          "contextWindow": 1048576,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "cerebras",
+          "model": "llama3.1-8b",
+          "contextWindow": 8192,
+          "jsonMode": false,
+          "speedClass": "fast"
+        }
+      ]
+    },
+    {
+      "task": "diagnosis",
+      "chain": [
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash",
+          "contextWindow": 1048576,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "openrouter",
+          "model": "meta-llama/llama-3.1-70b-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "standard"
+        }
+      ]
+    },
+    {
+      "task": "donor.extract",
+      "chain": [
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash",
+          "contextWindow": 1048576,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "openrouter",
+          "model": "meta-llama/llama-3.1-70b-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "standard"
+        }
+      ]
+    },
+    {
+      "task": "skeleton.extract",
+      "chain": [
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash",
+          "contextWindow": 1048576,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "openrouter",
+          "model": "meta-llama/llama-3.1-70b-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "standard"
+        }
+      ]
+    },
+    {
+      "task": "fusion.plan",
+      "chain": [
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-pro",
+          "contextWindow": 2097152,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash",
+          "contextWindow": 1048576,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-coder-v2-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        }
+      ]
+    },
+    {
+      "task": "codegen",
+      "chain": [
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-pro",
+          "contextWindow": 2097152,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash",
+          "contextWindow": 1048576,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-coder-v2-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        }
+      ]
+    },
+    {
+      "task": "repair",
+      "chain": [
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-pro",
+          "contextWindow": 2097152,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-1.5-flash",
+          "contextWindow": 1048576,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-coder-v2-instruct:free",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        }
+      ]
+    },
+    {
+      "task": "embeddings",
+      "chain": [
+        {
+          "provider": "gemini",
+          "model": "text-embedding-004",
+          "contextWindow": 2048,
+          "jsonMode": false,
+          "speedClass": "fast"
+        }
+      ]
+    }
+  ]
+}
