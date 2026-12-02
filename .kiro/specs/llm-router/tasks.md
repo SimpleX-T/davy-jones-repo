@@ -96,7 +96,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Reset is automatic: rows are keyed by YYYY-MM-DD UTC, so yesterday's rows are simply not matched
   - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.6_
 
-- [ ] 10. Implement rate-limit state helpers in `apps/server/src/services/llm/rate-limit.ts`
+- [x] 10. Implement rate-limit state helpers in `apps/server/src/services/llm/rate-limit.ts`
   - Export `RateLimitTracker` class taking a `BetterSqlite3.Database`
   - Implement `shouldSkip(provider: ProviderName): boolean` — reads `llm_rate_limit_state`; returns `true` if `blocked_until` is in the future, or if `remaining_requests < 5`, or if `remaining_tokens < 500`; returns `false` if all fields are null
   - Implement `update(provider: ProviderName, headers: RateLimitHeaders): void` — upserts the row; sets `blocked_until` from `retryAfterMs` when present
