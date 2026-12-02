@@ -1025,3 +1025,11 @@ Covered by the existing Act IV smoke test in `tests/e2e/`: connects to `POST /ap
 - The creature R3F animation state machine transitions correctly (verified via `data-milestone` attribute on the creature root element).
 - Creature narration subtitles appear for each round.
 - No network LLM calls are made (all from seed).
+
+## Implementation notes
+
+### 2026-12-02 — milestone 1 (task 1)
+
+- `MILESTONE_ORDER` and the pure `transitionMilestone()` live in `packages/shared/src/fusion.ts` (option allowed by the tasks.md notes), so server and client import one implementation. Property 2 is already covered by a fast-check test in `packages/shared/tests`.
+- `AwakeningFailureReasonSchema` is a named export of the `awakening_failed.reason` enum. `sandbox_booted.runtime` uses the shared `RuntimeSchema`.
+- `AwakeningSessionSchema` and `RepairHistoryEntrySchema` (the zod mirror of `awakening_sessions` + `repair_history`, with `repairHistory` inlined) were added because lab-and-reveal's `CreatureDataSchema` references `AwakeningSessionSchema` and no spec defined it.

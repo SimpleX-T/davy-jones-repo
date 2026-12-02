@@ -1001,3 +1001,11 @@ Separate integration test suite in `apps/server/tests/routes/admin.test.ts`:
 - Filter by date range: returns only rows within range.
 - Dev mode: no `ADMIN_SECRET` required.
 - Prod mode: request without `ADMIN_SECRET` returns 401; with correct token returns 200.
+
+## Implementation notes
+
+### 2026-12-02 — milestone 1 (task 1)
+
+- `packages/shared/src/llm.ts` also exports `TASK_NAMES` / `TaskNameSchema`, `PROVIDER_NAMES` / `ProviderNameSchema`, `OUTCOMES` / `OutcomeSchema` and `CONFIGURABLE_PROVIDERS` (the five providers allowed in `config/models.json`; `local` is excluded). These are runtime forms of the unions above, which task 6 and the usage log use for validation.
+- `CallOptions<T>.schema` is typed `z.ZodType<T, z.ZodTypeDef, unknown>` so that schemas with `.default()`, `.transform()` or `.refine()` (e.g. `AutopsySchema`, `SkeletonSpecSchema`) can be passed in.
+- `config/models.json` was added in the scaffold as a **verbatim copy of the example above**. Task 6 is not ticked. Before task 6, check every model ID against the providers' current catalogues: the `gemini-1.5-*` models and `text-embedding-004` in the example may be retired.

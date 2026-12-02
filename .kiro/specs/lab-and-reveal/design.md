@@ -997,3 +997,12 @@ All Playwright tests run against showcase seed content with no live LLM or GitHu
 - Verifies visible focus indicators on each.
 - Verifies confirmation modals trap focus.
 - Verifies "Skip orbit" is reachable by Tab during the reveal orbit.
+
+## Implementation notes
+
+### 2026-12-02 — milestone 1 (task 1)
+
+- **No separate `enum Organ`.** This design sketches a TypeScript `enum Organ { Face = 'face', … }` with lowercase values. The stitching-pipeline design defines `OrganSchema` with values `'Face'`…`'Eyes'`, which is used in `StitchEvent`, `FusionPlan` and the donor pool. Two organ types with different values would break `organ_attached` → suture mapping. So there is one: `OrganSchema` / `Organ` in `packages/shared/src/organ.ts`. `z.nativeEnum(Organ)` in this design becomes `OrganSchema`, and `Organ.Face` still works (it equals `'Face'`).
+- `DiagnosisSchema` keeps the lowercase keys (`face`, `brain`, …) exactly as designed. `DIAGNOSIS_KEY: Record<Organ, DiagnosisOrganKey>` maps between the two.
+- `DonorAssignmentSchema` lives in `packages/shared/src/donor.ts`, as this design's Data Models section says. tasks.md § 1 says `fusion.ts`; both are re-exported from `index.ts`, so the import path is the same.
+- `AwakeningSessionSchema`, referenced by `CreatureDataSchema`, is defined in `fusion.ts` (see the awakening-loop implementation notes).

@@ -6,7 +6,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
 
 ## Tasks
 
-- [ ] 1. Define shared LLM types in `packages/shared/src/llm.ts`
+- [x] 1. Define shared LLM types in `packages/shared/src/llm.ts`
   - Create `packages/shared/src/llm.ts` with all core types and error classes
   - Export `TaskName` as a union of the 11 string literals: `'narration.captain' | 'narration.creature' | 'autopsy.prose' | 'epitaph' | 'diagnosis' | 'donor.extract' | 'skeleton.extract' | 'fusion.plan' | 'codegen' | 'repair' | 'embeddings'`
   - Export `ProviderName` as `'gemini' | 'groq' | 'cerebras' | 'openrouter' | 'custom' | 'local'`

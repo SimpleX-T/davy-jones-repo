@@ -6,7 +6,7 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
 
 ## Tasks
 
-- [ ] 1. Add shared schemas to `packages/shared`
+- [x] 1. Add shared schemas to `packages/shared`
   - Create `packages/shared/src/diagnosis.ts` with `Organ` enum, `OrganStatusSchema`, `OrganDiagnosisSchema`, and `DiagnosisSchema` (all seven Organ fields: face, brain, heart, arms, legs, voice, eyes)
   - Extend `packages/shared/src/fusion.ts` with `ProvenanceRegionSchema`, `GeneratedFileSchema` (with `provenanceRegions` and `primaryOrgan`), `DonorAssignmentSchema` (with `semanticDistance`, `characterTraits`), and `CreatureDataSchema`
   - Re-export all new types from `packages/shared/src/index.ts`

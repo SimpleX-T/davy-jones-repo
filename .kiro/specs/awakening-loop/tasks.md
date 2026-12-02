@@ -8,7 +8,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
 
 ## Tasks
 
-- [ ] 1. Extend `packages/shared/src/fusion.ts` with awakening schemas
+- [x] 1. Extend `packages/shared/src/fusion.ts` with awakening schemas
   - Add `AwakeningMilestoneSchema` — `z.enum(['convulsing', 'twitching', 'sitting_up', 'standing', 'walking', 'speaking'])`
   - Add `BundlerErrorSchema`, `RuntimeExceptionSchema`, `ConsoleEntrySchema`, `SmokeCheckFailureSchema`
   - Add `ErrorBundleSchema` with all four error-category arrays and `captureUnavailable: z.array(z.string())`

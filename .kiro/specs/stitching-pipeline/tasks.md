@@ -8,7 +8,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
 
 ## Tasks
 
-- [ ] 1. Define shared schemas and types in `packages/shared`
+- [x] 1. Define shared schemas and types in `packages/shared`
   - Create `packages/shared/src/fusion.ts` with all zod schemas and TypeScript types: `OrganSchema`, `SkeletonSpecSchema`, `DonorSpecSchema`, `DonorSelectionSchema`, `FusionPlanSchema`, `StitchEventSchema` (discriminated union of all 10 event types), `StitchSessionSchema`
   - Export everything from `packages/shared/src/index.ts`
   - The `Organ` enum must cover all seven slots: `Face`, `Brain`, `Heart`, `Arms`, `Legs`, `Voice`, `Eyes`

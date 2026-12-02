@@ -1418,3 +1418,12 @@ apps/server/tests/fixtures/trait-mapping/
 - Asserts WCAG contrast on subtitle text and choice buttons
 
 Tag format for E2E: `Feature: voyage-and-characters, E2E: act2 traversal`
+
+## Implementation notes
+
+### 2026-12-02 — milestone 1 (task 1)
+
+- **`CauseSchema` is defined once**, in `packages/shared/src/autopsy.ts`. `character.ts` imports it and re-exports it (with the `Cause` type), so `import { CauseSchema } from '@djr/shared'` still resolves and there is one enum, not two that could drift.
+- **`z.number().int().nonneg()` → `.nonnegative()`.** zod has no `nonneg()`; the narration SSE schema uses `nonnegative()` with the same meaning.
+- **`NarrationRequestSchema` added** to `narration.ts` for the `POST /api/narration` body (`repoId`, `lastCommitSha`, `promptVersion`, `autopsy`), so client and server share it.
+- **`apps/web/src/state/journey.ts`** holds only the `JourneyStateId` / `WreckTarget` / `JourneyState` types from this design and a store that starts in `harbor`. The reducer, events and URL sync remain task 8.
