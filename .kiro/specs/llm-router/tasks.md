@@ -159,20 +159,20 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - [x]* 16.6 Test: a single success in `closed` state resets `consecutiveFailures` to 0
     - _Requirements: 4.1_
 
-- [ ] 17. Write unit tests for the router's fallback and retry logic (`apps/server/tests/services/llm/router.test.ts`)
-  - [ ] 17.1 Test: fallback advances to next provider on HTTP 429
+- [x] 17. Write unit tests for the router's fallback and retry logic (`apps/server/tests/services/llm/router.test.ts`)
+  - [x] 17.1 Test: fallback advances to next provider on HTTP 429
     - _Requirements: 3.1_
-  - [ ]* 17.2 Test: fallback advances on HTTP 500, 502, 503, 504 (one assertion each)
+  - [x]* 17.2 Test: fallback advances on HTTP 500, 502, 503, 504 (one assertion each)
     - _Requirements: 3.1_
-  - [ ]* 17.3 Test: timeout is treated as failure and advances the chain
+  - [x]* 17.3 Test: timeout is treated as failure and advances the chain
     - _Requirements: 3.2_
-  - [ ]* 17.4 Test: `ExhaustedError('all_providers_failed')` returned when every provider fails
+  - [x]* 17.4 Test: `ExhaustedError('all_providers_failed')` returned when every provider fails
     - _Requirements: 3.4, 3.5_
-  - [ ]* 17.5 Test: `Retry-After` header causes provider to be blocked for the specified duration
+  - [x]* 17.5 Test: `Retry-After` header causes provider to be blocked for the specified duration
     - _Requirements: 3.6_
-  - [ ]* 17.6 Test: `x-ratelimit-remaining-requests < 5` causes provider to be skipped
+  - [x]* 17.6 Test: `x-ratelimit-remaining-requests < 5` causes provider to be skipped
     - _Requirements: 5.2_
-  - [ ]* 17.7 Test: no rate-limit headers means provider is not pre-emptively skipped
+  - [x]* 17.7 Test: no rate-limit headers means provider is not pre-emptively skipped
     - _Requirements: 5.4_
 
 - [ ] 18. Write unit tests for schema validation and caching
