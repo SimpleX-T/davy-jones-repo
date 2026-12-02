@@ -51,7 +51,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Persist state changes to SQLite after every mutation
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6_
 
-- [ ] 6. Create `config/models.json` with all 11 task fallback chains
+- [x] 6. Create `config/models.json` with all 11 task fallback chains
   - Write the full `config/models.json` using the exact chain definitions from `design.md` (all 11 tasks: `narration.captain`, `narration.creature`, `autopsy.prose`, `epitaph`, `diagnosis`, `donor.extract`, `skeleton.extract`, `fusion.plan`, `codegen`, `repair`, `embeddings`)
   - Set `"version": 1` at the top level
   - Ensure all model identifiers, context windows, `jsonMode` flags, and `speedClass` values match `design.md` exactly
