@@ -191,16 +191,16 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - [x]* 18.7 Test: a cache-hit call logs one `UsageLogRow` with `cache_hit = true`, `latency_ms = 0`, `outcome = 'success'`
     - _Requirements: 10.4_
 
-- [ ] 19. Write unit tests for startup validation and embeddings
-  - [ ] 19.1 Test: `config/models.json` with an unknown provider name throws a startup error naming the provider and task
+- [x] 19. Write unit tests for startup validation and embeddings
+  - [x] 19.1 Test: `config/models.json` with an unknown provider name throws a startup error naming the provider and task
     - _Requirements: 2.4_
-  - [ ]* 19.2 Test: missing `config/models.json` throws a startup error identifying the file
+  - [x]* 19.2 Test: missing `config/models.json` throws a startup error identifying the file
     - _Requirements: 2.3_
-  - [ ]* 19.3 Test: Gemini embeddings endpoint is used when `GEMINI_API_KEY` is set
+  - [x]* 19.3 Test: Gemini embeddings endpoint is used when `GEMINI_API_KEY` is set
     - _Requirements: 11.1_
-  - [ ]* 19.4 Test: local `@xenova/transformers` fallback is used when Gemini is unavailable
+  - [x]* 19.4 Test: local `@xenova/transformers` fallback is used when Gemini is unavailable
     - _Requirements: 11.2_
-  - [ ]* 19.5 Test: `@xenova/transformers` model is loaded lazily (not at startup) on first embeddings call
+  - [x]* 19.5 Test: `@xenova/transformers` model is loaded lazily (not at startup) on first embeddings call
     - _Requirements: 11.3_
 
 - [ ] 20. Checkpoint — all unit tests pass
