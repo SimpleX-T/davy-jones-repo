@@ -129,7 +129,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Add `XENOVA_MODEL` with default `Xenova/all-MiniLM-L6-v2` noted in the comment
   - _Requirements: 1.3–1.7, 9.1, 10.6, 11.2_
 
-- [ ] 14. Implement `apps/server/src/routes/admin.ts`
+- [x] 14. Implement `apps/server/src/routes/admin.ts`
   - Register `GET /admin/usage` on the Fastify instance
   - Accept query params: `task`, `provider`, `outcome`, `from` (ISO date), `to` (ISO date), `page` (default 1), `limit` (default 50, max 200)
   - Build a parameterised SQLite query against `llm_usage_log` applying only the filters that are present
