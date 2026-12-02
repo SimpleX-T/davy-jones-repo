@@ -13,12 +13,12 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
   - Configure `packages/autopsy/tsconfig.json` extending root config with strict mode
   - _Requirements: 9.4_
 
-- [ ] 2. Implement core types and constants
-  - [ ] 2.1 Create `packages/autopsy/src/types.ts` with `RepoSignals` and `StartupRecord` interfaces
+- [x] 2. Implement core types and constants
+  - [x] 2.1 Create `packages/autopsy/src/types.ts` with `RepoSignals` and `StartupRecord` interfaces
     - Define all 23 signal fields with correct types (dates, ratios, counts, enums)
     - _Requirements: 1.1, 8.1, 8.2, 8.3, 8.4, 8.5_
   
-  - [ ] 2.2 Create `packages/autopsy/src/engine.ts` with `SEA_METAPHORS` constant
+  - [x] 2.2 Create `packages/autopsy/src/engine.ts` with `SEA_METAPHORS` constant
     - Map all 9 `Cause` enum values to their sea metaphor strings
     - _Requirements: 4.2_
 
