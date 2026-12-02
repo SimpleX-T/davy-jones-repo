@@ -166,8 +166,8 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - **Property 12: Priority ordering holds for multi-rule matches**
     - **Validates: Requirements 3.1, 3.2-3.10**
 
-- [ ] 9. Implement output builder
-  - [ ] 9.1 Create `packages/autopsy/src/output-builder.ts` with `buildAutopsy()` function
+- [x] 9. Implement output builder
+  - [x] 9.1 Create `packages/autopsy/src/output-builder.ts` with `buildAutopsy()` function
     - Collect baseline evidence (last commit, last push, created, total commits, contributors, archived)
     - Merge rule-specific evidence from evaluator
     - Compute hash as `sha256(repoId + ":" + lastCommitSha).slice(0, 16)`
