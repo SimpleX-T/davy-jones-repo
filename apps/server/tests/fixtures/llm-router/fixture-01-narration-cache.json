@@ -1,0 +1,73 @@
+{
+  "name": "narration.captain — first call hits the provider, second call hits the cache",
+  "covers": ["Req 8.1", "Req 8.2", "Req 8.3", "Req 8.4", "Req 10.1", "Req 10.4"],
+  "env": { "GROQ_API_KEY": "fake" },
+  "chains": {
+    "narration.captain": [
+      {
+        "provider": "groq",
+        "model": "llama-3.1-8b-instant",
+        "contextWindow": 131072,
+        "jsonMode": false,
+        "speedClass": "fast"
+      }
+    ]
+  },
+  "providers": {
+    "groq": {
+      "replies": ["Three hundred commits, then silence. She went down in the spring of 2021."]
+    }
+  },
+  "steps": [
+    {
+      "call": {
+        "task": "narration.captain",
+        "prompt": "Narrate the wreck of octo/lantern.",
+        "options": {
+          "promptVersion": "captain-v1",
+          "inputs": { "repo": "octo/lantern", "beat": "arrival" },
+          "repoId": "octo/lantern",
+          "lastCommitSha": "9f2c1e0"
+        }
+      },
+      "expect": {
+        "result": "Three hundred commits, then silence. She went down in the spring of 2021.",
+        "cacheKeyMaterial": "narration.captain:captain-v1:{\"beat\":\"arrival\",\"repo\":\"octo/lantern\"}:octo/lantern:9f2c1e0",
+        "newLogRows": [
+          {
+            "provider": "groq",
+            "model": "llama-3.1-8b-instant",
+            "outcome": "success",
+            "cache_hit": 0
+          }
+        ],
+        "providerCalls": { "groq": 1 }
+      }
+    },
+    {
+      "call": {
+        "task": "narration.captain",
+        "prompt": "Narrate the wreck of octo/lantern.",
+        "options": {
+          "promptVersion": "captain-v1",
+          "inputs": { "repo": "octo/lantern", "beat": "arrival" },
+          "repoId": "octo/lantern",
+          "lastCommitSha": "9f2c1e0"
+        }
+      },
+      "expect": {
+        "result": "Three hundred commits, then silence. She went down in the spring of 2021.",
+        "newLogRows": [
+          {
+            "provider": "groq",
+            "model": "llama-3.1-8b-instant",
+            "outcome": "success",
+            "cache_hit": 1,
+            "latency_ms": 0
+          }
+        ],
+        "providerCalls": { "groq": 1 }
+      }
+    }
+  ]
+}

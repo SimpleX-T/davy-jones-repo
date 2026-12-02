@@ -6,7 +6,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
 
 ## Tasks
 
-- [ ] 1. Set up package structure and shared schemas
+- [x] 1. Set up package structure and shared schemas
   - Create `packages/autopsy/` directory structure with `src/`, `tests/`, `tests/fixtures/`
   - Create `packages/shared/src/autopsy.ts` with zod schemas: `CauseSchema`, `EvidenceSchema`, `AutopsySchema`, `NotDeadSchema`
   - Set up `packages/autopsy/package.json` with dependencies: `zod`, `@djr/shared`, `vitest`, `fast-check`, `msw`

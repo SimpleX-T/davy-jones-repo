@@ -1,0 +1,67 @@
+{
+  "name": "fusion.plan — every provider at its daily token ceiling",
+  "covers": ["Req 9.3", "Req 9.4", "Req 9.5", "Req 10.3"],
+  "env": {
+    "GEMINI_API_KEY": "fake",
+    "OPENROUTER_API_KEY": "fake",
+    "GEMINI_DAILY_TOKEN_LIMIT": 1000000,
+    "OPENROUTER_DAILY_TOKEN_LIMIT": 200000
+  },
+  "chains": {
+    "fusion.plan": [
+      {
+        "provider": "gemini",
+        "model": "gemini-1.5-pro",
+        "contextWindow": 2097152,
+        "jsonMode": true,
+        "speedClass": "strong"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-1.5-flash",
+        "contextWindow": 1048576,
+        "jsonMode": true,
+        "speedClass": "standard"
+      },
+      {
+        "provider": "openrouter",
+        "model": "deepseek/deepseek-coder-v2-instruct:free",
+        "contextWindow": 131072,
+        "jsonMode": true,
+        "speedClass": "strong"
+      }
+    ]
+  },
+  "budgetState": [
+    { "provider": "gemini", "tokensUsed": 1000000, "requestsUsed": 812 },
+    { "provider": "openrouter", "tokensUsed": 200000, "requestsUsed": 95 }
+  ],
+  "providers": {
+    "gemini": { "replies": ["should never be called"] },
+    "openrouter": { "replies": ["should never be called"] }
+  },
+  "steps": [
+    {
+      "call": { "task": "fusion.plan", "prompt": "Plan the fusion of skeleton and donors." },
+      "expect": {
+        "exhausted": { "reason": "budget_exceeded", "triedProviders": ["gemini", "openrouter"] },
+        "newLogRows": [
+          {
+            "provider": "gemini",
+            "model": "gemini-1.5-pro",
+            "outcome": "budget_exceeded",
+            "cache_hit": 0
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-1.5-flash",
+            "outcome": "budget_exceeded",
+            "cache_hit": 0
+          },
+          { "provider": "openrouter", "outcome": "budget_exceeded", "cache_hit": 0 }
+        ],
+        "providerCalls": { "gemini": 0, "openrouter": 0 }
+      }
+    }
+  ]
+}

@@ -8,15 +8,15 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
 
 ## Tasks
 
-- [ ] 1. Shared type schemas
-  - [ ] 1.1 Write `CharacterTraits` zod schema in `packages/shared/src/character.ts`
+- [x] 1. Shared type schemas
+  - [x] 1.1 Write `CharacterTraits` zod schema in `packages/shared/src/character.ts`
     - Define and export `TradeSchema`, `RankSchema`, `CauseSchema` enums
     - Define and export `CharacterTraitsSchema` with all fields from the design data model (repoId, hash, trade, outfit, rank, rankDecoration, ageYears, greyRatio, crewCount, crewSilhouettes, cause, conditionMesh, conditionDetails, skinTone, hairStyle, facialHair, genderExpression, eyeColour, accessory, isGhost, vertexDriftFrequency)
     - Export `CharacterTraits`, `Trade`, `Rank`, `Cause` TypeScript types
     - Re-export from `packages/shared/src/index.ts`
     - _Requirements: 7.1, 7.9, 7.10, 7.11, 7.12_
 
-  - [ ] 1.2 Write `NarrationEvent` SSE schema in `packages/shared/src/narration.ts`
+  - [x] 1.2 Write `NarrationEvent` SSE schema in `packages/shared/src/narration.ts`
     - Define `NarrationEventSchema` as a discriminated union of `sentence`, `complete`, and `error` variants
     - Export `NarrationEvent` type
     - Re-export from `packages/shared/src/index.ts`

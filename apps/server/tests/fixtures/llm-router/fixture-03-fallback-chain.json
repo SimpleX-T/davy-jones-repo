@@ -1,0 +1,57 @@
+{
+  "name": "codegen — 500, then 429, then 200 with valid JSON",
+  "covers": ["Req 3.1", "Req 3.3", "Req 5.2"],
+  "env": { "GEMINI_API_KEY": "fake", "GROQ_API_KEY": "fake", "OPENROUTER_API_KEY": "fake" },
+  "random": 0.5,
+  "chains": {
+    "codegen": [
+      {
+        "provider": "gemini",
+        "model": "gemini-1.5-pro",
+        "contextWindow": 2097152,
+        "jsonMode": true,
+        "speedClass": "strong"
+      },
+      {
+        "provider": "groq",
+        "model": "llama-3.1-70b-versatile",
+        "contextWindow": 131072,
+        "jsonMode": true,
+        "speedClass": "strong"
+      },
+      {
+        "provider": "openrouter",
+        "model": "deepseek/deepseek-coder-v2-instruct:free",
+        "contextWindow": 131072,
+        "jsonMode": true,
+        "speedClass": "strong"
+      }
+    ]
+  },
+  "schema": "CodegenFile",
+  "providers": {
+    "gemini": { "replies": [{ "status": 500 }] },
+    "groq": { "replies": [{ "status": 429 }] },
+    "openrouter": {
+      "replies": [
+        "{\"path\": \"src/heart.ts\", \"content\": \"export const beat = () => 'thump';\"}"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "call": { "task": "codegen", "prompt": "Write the heart organ." },
+      "expect": {
+        "result": { "path": "src/heart.ts", "content": "export const beat = () => 'thump';" },
+        "triedOrder": ["gemini", "groq", "openrouter"],
+        "backoffMs": [750, 1250],
+        "newLogRows": [
+          { "provider": "gemini", "outcome": "provider_error", "cache_hit": 0 },
+          { "provider": "groq", "outcome": "rate_limited", "cache_hit": 0 },
+          { "provider": "openrouter", "outcome": "success", "cache_hit": 0 }
+        ],
+        "providerCalls": { "gemini": 1, "groq": 1, "openrouter": 1 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  background: #05070c;
+  color: #e8eaf0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 9vh;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 1px 4px #000;
+}
+.hud small {
+  display: block;
+  margin-top: 0.4rem;
+  color: #a0b0c0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}

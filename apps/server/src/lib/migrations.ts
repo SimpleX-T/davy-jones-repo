@@ -1,0 +1,65 @@
+// Idempotent schema setup, run once at startup (and on every in-memory test database).
+// LLMRouter tables: .kiro/specs/llm-router/design.md § SQLite Schema, plus llm_circuit_state
+// (task 5 — see the Implementation notes in that design).
+import type Database from 'better-sqlite3';
+
+const LLM_ROUTER_SCHEMA = /* sql */ `
+  CREATE TABLE IF NOT EXISTS llm_cache (
+    key         TEXT    NOT NULL PRIMARY KEY,
+    task        TEXT    NOT NULL,
+    value       TEXT    NOT NULL,
+    created_at  INTEGER NOT NULL,
+    expires_at  INTEGER
+  );
+  CREATE INDEX IF NOT EXISTS idx_llm_cache_task ON llm_cache(task);
+
+  CREATE TABLE IF NOT EXISTS llm_usage_log (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    task            TEXT    NOT NULL,
+    provider        TEXT    NOT NULL,
+    model           TEXT    NOT NULL,
+    input_tokens    INTEGER NOT NULL DEFAULT 0,
+    output_tokens   INTEGER NOT NULL DEFAULT 0,
+    latency_ms      INTEGER NOT NULL DEFAULT 0,
+    outcome         TEXT    NOT NULL,
+    cache_hit       INTEGER NOT NULL DEFAULT 0,
+    created_at      INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_usage_log_task     ON llm_usage_log(task);
+  CREATE INDEX IF NOT EXISTS idx_usage_log_provider ON llm_usage_log(provider);
+  CREATE INDEX IF NOT EXISTS idx_usage_log_outcome  ON llm_usage_log(outcome);
+  CREATE INDEX IF NOT EXISTS idx_usage_log_created  ON llm_usage_log(created_at);
+
+  CREATE TABLE IF NOT EXISTS llm_budget_state (
+    provider            TEXT    NOT NULL,
+    date                TEXT    NOT NULL,
+    tokens_used         INTEGER NOT NULL DEFAULT 0,
+    requests_used       INTEGER NOT NULL DEFAULT 0,
+    daily_token_limit   INTEGER,
+    daily_request_limit INTEGER,
+    PRIMARY KEY (provider, date)
+  );
+
+  CREATE TABLE IF NOT EXISTS llm_rate_limit_state (
+    provider              TEXT    NOT NULL PRIMARY KEY,
+    remaining_requests    INTEGER,
+    remaining_tokens      INTEGER,
+    reset_requests_at     INTEGER,
+    reset_tokens_at       INTEGER,
+    blocked_until         INTEGER
+  );
+
+  CREATE TABLE IF NOT EXISTS llm_circuit_state (
+    provider              TEXT    NOT NULL PRIMARY KEY,
+    state                 TEXT    NOT NULL,
+    consecutive_failures  INTEGER NOT NULL DEFAULT 0,
+    window_started_at     INTEGER,
+    last_failure_at       INTEGER,
+    opened_at             INTEGER,
+    half_open_at          INTEGER
+  );
+`;
+
+export function migrate(sqlite: Database.Database): void {
+  sqlite.exec(LLM_ROUTER_SCHEMA);
+}

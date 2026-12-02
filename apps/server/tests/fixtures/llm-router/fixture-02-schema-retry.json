@@ -1,0 +1,51 @@
+{
+  "name": "diagnosis — invalid JSON first, valid JSON on the schema retry",
+  "covers": ["Req 7.3", "Req 7.4"],
+  "env": { "GEMINI_API_KEY": "fake", "OPENROUTER_API_KEY": "fake" },
+  "chains": {
+    "diagnosis": [
+      {
+        "provider": "gemini",
+        "model": "gemini-1.5-flash",
+        "contextWindow": 1048576,
+        "jsonMode": true,
+        "speedClass": "standard"
+      },
+      {
+        "provider": "openrouter",
+        "model": "meta-llama/llama-3.1-70b-instruct:free",
+        "contextWindow": 131072,
+        "jsonMode": true,
+        "speedClass": "standard"
+      }
+    ]
+  },
+  "schema": "Diagnosis",
+  "providers": {
+    "gemini": {
+      "replies": [
+        "{\"cause\": \"abandoned\", \"confidence\": ",
+        "{\"cause\": \"abandoned\", \"confidence\": 0.82, \"evidence\": [\"no commits in 26 months\"]}"
+      ]
+    },
+    "openrouter": { "replies": [{ "status": 500 }] }
+  },
+  "steps": [
+    {
+      "call": { "task": "diagnosis", "prompt": "Diagnose octo/lantern from its autopsy." },
+      "expect": {
+        "result": {
+          "cause": "abandoned",
+          "confidence": 0.82,
+          "evidence": ["no commits in 26 months"]
+        },
+        "retryMessageStartsWith": "Your response did not match the required schema. Validation error: ",
+        "newLogRows": [
+          { "provider": "gemini", "outcome": "schema_failure", "cache_hit": 0 },
+          { "provider": "gemini", "outcome": "success", "cache_hit": 0 }
+        ],
+        "providerCalls": { "gemini": 2, "openrouter": 0 }
+      }
+    }
+  ]
+}

@@ -803,3 +803,13 @@ The five fixtures cover:
 ### End-to-End (Playwright)
 
 Covered by the existing Act III smoke test: connects to `POST /api/stitch` with showcase fixture data (all LLM calls served from seed), exercises the SSE event stream, and asserts that all `organ_attached` events arrive and the creature proceeds to Act IV.
+
+## Implementation notes
+
+### 2026-12-02 — milestone 1 (task 1)
+
+- **One `Organ` type.** `OrganSchema` lives in `packages/shared/src/organ.ts` (values `Face` … `Eyes`, exactly as above) and `fusion.ts` re-exports it. `Organ.Face`-style access comes from `Organ = OrganSchema.enum`. `PERMISSIVE_LICENSES` / `isPermissiveLicense` and `RuntimeSchema` live there too, so the licence gate has a single source.
+- **Embedding dimension** is a named constant: `EmbeddingSchema = z.array(z.number()).length(EMBEDDING_DIMENSIONS)` (768) in `embedding.ts`. It is used by `SkeletonSpec.embedding`, `DonorSpec.embedding` and `DonorPoolEntry.embedding`. Open issue for task 3: the llm-router design names `Xenova/all-MiniLM-L6-v2` as the local fallback, and it emits **384**-dimensional vectors. Property 8 (768 regardless of provider) needs either a 768-dim local model or a documented projection/padding.
+- **`DonorSelectionSchema` was not defined** in this design, though `StitchEvent` and the `POST /api/stitch` body reference it. Implemented as `{ organ, repoId, cosineDistance (0–2), license, embedding }`.
+- **`StitchSessionSchema`** is the zod mirror of the `stitch_sessions` table: `donorIds` is a parsed `string[]`, `stage` is the enum of the seven stage names from task 11.1, and dates are coerced. `StitchRequestSchema` (exactly 7 donors) was added for task 13.1.
+- `DonorPoolEntrySchema` lives in `packages/shared/src/donor.ts`.
