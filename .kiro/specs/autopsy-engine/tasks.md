@@ -91,58 +91,58 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Test archived=true always returns dead
     - Test commits boundary (9 vs 10 with age > 90 days)
 
-- [ ] 6. Implement cause-of-death rules
-  - [ ] 6.1 Create `packages/autopsy/src/rules/scuttled.ts`
+- [x] 6. Implement cause-of-death rules
+  - [x] 6.1 Create `packages/autopsy/src/rules/scuttled.ts`
     - Implement `matches()` function checking `archived === true`
     - Return `RuleResult` with cause, matched flag, and evidence items
     - _Requirements: 3.2_
   
-  - [ ] 6.2 Create `packages/autopsy/src/rules/abandoned-for-new-vessel.ts`
+  - [x] 6.2 Create `packages/autopsy/src/rules/abandoned-for-new-vessel.ts`
     - Check for README signals: "moved to", "superseded by", etc.
     - _Requirements: 3.3_
   
-  - [ ] 6.3 Create `packages/autopsy/src/rules/the-navy.ts`
+  - [x] 6.3 Create `packages/autopsy/src/rules/the-navy.ts`
     - Check README and description for "acquired by", "shut down", "legal", etc.
     - Check `StartupRecord.cause` for legal/acquisition values
     - _Requirements: 3.4_
   
-  - [ ] 6.4 Create `packages/autopsy/src/rules/storm.ts`
+  - [x] 6.4 Create `packages/autopsy/src/rules/storm.ts`
     - Check `StartupRecord.cause` for funding values
     - Check code repos for funding-related signals with <5 commits
     - _Requirements: 3.5_
   
-  - [ ] 6.5 Create `packages/autopsy/src/rules/never-left-port.ts`
+  - [x] 6.5 Create `packages/autopsy/src/rules/never-left-port.ts`
     - Check `total_commits < 10 AND repo_age_days > 30 AND days_between(created, last_push) < 60`
     - _Requirements: 3.6_
   
-  - [ ] 6.6 Create `packages/autopsy/src/rules/lone-sailor.ts`
+  - [x] 6.6 Create `packages/autopsy/src/rules/lone-sailor.ts`
     - Check `top_contributor_pct >= 0.90 AND days_since(last_push) > 548`
     - Check commit frequency decay (last 3 months < 10% of first 3 months)
     - _Requirements: 3.7_
   
-  - [ ] 6.7 Create `packages/autopsy/src/rules/hull-rot.ts`
+  - [x] 6.7 Create `packages/autopsy/src/rules/hull-rot.ts`
     - Check `dep_outdated_ratio >= 0.40 AND ci_last_status in [failure, timed_out, action_required] AND days_since(last_push) > 365`
     - Skip if `ci_last_status` is null (never configured)
     - _Requirements: 3.8_
   
-  - [ ] 6.8 Create `packages/autopsy/src/rules/mutiny.ts`
+  - [x] 6.8 Create `packages/autopsy/src/rules/mutiny.ts`
     - Check `forks_active_after_upstream >= 1 AND days_since(last_push) > 548`
     - _Requirements: 3.9_
   
-  - [ ] 6.9 Create `packages/autopsy/src/rules/abandoned-crew.ts`
+  - [x] 6.9 Create `packages/autopsy/src/rules/abandoned-crew.ts`
     - Check `days_since(last_push) > 548 AND unanswered_issues_ratio > 0.60 AND open_issues >= 5`
     - _Requirements: 3.10_
   
-  - [ ] 6.10 Create `packages/autopsy/src/rules/index.ts` barrel export
+  - [x] 6.10 Create `packages/autopsy/src/rules/index.ts` barrel export
     - Export all rule matchers in priority order array
   
-  - [ ]* 6.11 Write unit tests for each rule's exact boundary values
+  - [x]* 6.11 Write unit tests for each rule's exact boundary values
     - Test minimum input that fires each rule
     - Test maximum input that doesn't fire each rule
     - Test each rule's evidence item generation
     - _Requirements: 10.1_
 
-- [ ] 7. Checkpoint - Ensure rule tests pass
+- [x] 7. Checkpoint - Ensure rule tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. Implement rule evaluator engine
