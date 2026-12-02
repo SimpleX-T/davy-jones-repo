@@ -23,7 +23,12 @@ beforeAll(async () => {
 afterAll(() => new Promise<void>((r) => server.close(() => r())));
 
 const conn = () => ({ baseUrl, apiKey: 'test-key' });
-const params = { model: 'm', messages: [{ role: 'user' as const, content: 'hi' }], jsonMode: true, timeoutMs: 2000 };
+const params = {
+  model: 'm',
+  messages: [{ role: 'user' as const, content: 'hi' }],
+  jsonMode: true,
+  timeoutMs: 2000,
+};
 
 describe('OpenAI-compatible transport', () => {
   it('posts to /chat/completions with bearer auth and json mode, and parses usage + rate-limit headers', async () => {
@@ -36,7 +41,12 @@ describe('OpenAI-compatible transport', () => {
         'x-ratelimit-remaining-tokens': '9000',
         'x-ratelimit-reset-requests': '1m30s',
       });
-      res.end(JSON.stringify({ choices: [{ message: { content: '{"ok":true}' } }], usage: { prompt_tokens: 12, completion_tokens: 3 } }));
+      res.end(
+        JSON.stringify({
+          choices: [{ message: { content: '{"ok":true}' } }],
+          usage: { prompt_tokens: 12, completion_tokens: 3 },
+        }),
+      );
     };
     const r = await custom.chat(params, conn());
     expect(seen.url).toBe('/v1/chat/completions');
@@ -98,7 +108,10 @@ describe('provider enablement', () => {
     expect(cfg.get('groq')?.enabled).toBe(true);
     expect(cfg.get('gemini')?.enabled).toBe(false);
     expect(cfg.get('custom')?.enabled).toBe(false);
-    const both = resolveProviderConfigs({ CUSTOM_API_KEY: 'k', CUSTOM_BASE_URL: 'http://x/v1' } as never);
+    const both = resolveProviderConfigs({
+      CUSTOM_API_KEY: 'k',
+      CUSTOM_BASE_URL: 'http://x/v1',
+    } as never);
     expect(both.get('custom')).toMatchObject({ enabled: true, baseUrl: 'http://x/v1' });
   });
 });

@@ -21,9 +21,13 @@ describe('LlmCache', () => {
   it('adds repoId:lastCommitSha only for autopsy and narration tasks', () => {
     const c = setup();
     const base = c.computeKey('narration.captain', 'v1', {});
-    expect(c.computeKey('narration.captain', 'v1', {}, { repoId: 'o/r', lastCommitSha: 'abc' })).not.toBe(base);
+    expect(
+      c.computeKey('narration.captain', 'v1', {}, { repoId: 'o/r', lastCommitSha: 'abc' }),
+    ).not.toBe(base);
     const codegen = c.computeKey('codegen', 'v1', {});
-    expect(c.computeKey('codegen', 'v1', {}, { repoId: 'o/r', lastCommitSha: 'abc' })).toBe(codegen);
+    expect(c.computeKey('codegen', 'v1', {}, { repoId: 'o/r', lastCommitSha: 'abc' })).toBe(
+      codegen,
+    );
   });
 
   it('respects expiry and overwrites on set', () => {

@@ -25,7 +25,11 @@ describe('BudgetGuard', () => {
     unlimited.record('groq', 1_000_000, 0);
     expect(unlimited.isExhausted('groq', 1_000_000)).toBe(false);
 
-    const g = new BudgetGuard(sqlite, { GEMINI_DAILY_TOKEN_LIMIT: 100, GEMINI_DAILY_REQUEST_LIMIT: 2 }, () => t);
+    const g = new BudgetGuard(
+      sqlite,
+      { GEMINI_DAILY_TOKEN_LIMIT: 100, GEMINI_DAILY_REQUEST_LIMIT: 2 },
+      () => t,
+    );
     expect(g.isExhausted('gemini', 100)).toBe(false);
     expect(g.isExhausted('gemini', 101)).toBe(true);
     g.record('gemini', 30, 10);
@@ -82,7 +86,8 @@ describe('context fitting', () => {
   });
 
   it('stage 1 drops compressible sections', () => {
-    const text = 'keep\n// [compressible]\nbulky\nbulky\n\nalso keep\n// [compressible]\nx\n// [/compressible]\nend';
+    const text =
+      'keep\n// [compressible]\nbulky\nbulky\n\nalso keep\n// [compressible]\nx\n// [/compressible]\nend';
     expect(dropCompressible(text)).toBe('keep\n\nalso keep\nend');
   });
 
