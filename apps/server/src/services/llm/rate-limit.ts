@@ -30,7 +30,9 @@ export class RateLimitTracker {
     db: Database.Database,
     private readonly now: () => number = Date.now,
   ) {
-    this.readStmt = db.prepare<[string], Row>('SELECT * FROM llm_rate_limit_state WHERE provider = ?');
+    this.readStmt = db.prepare<[string], Row>(
+      'SELECT * FROM llm_rate_limit_state WHERE provider = ?',
+    );
     this.upsertStmt = db.prepare(
       `INSERT INTO llm_rate_limit_state
          (provider, remaining_requests, remaining_tokens, reset_requests_at, reset_tokens_at, blocked_until)
@@ -57,10 +59,18 @@ export class RateLimitTracker {
     const now = this.now();
     if (s.blockedUntil && now < s.blockedUntil.getTime()) return true;
     const live = (reset: Date | null) => reset === null || now < reset.getTime();
-    if (s.remainingRequests !== null && s.remainingRequests < MIN_REMAINING_REQUESTS && live(s.resetRequestsAt)) {
+    if (
+      s.remainingRequests !== null &&
+      s.remainingRequests < MIN_REMAINING_REQUESTS &&
+      live(s.resetRequestsAt)
+    ) {
       return true;
     }
-    if (s.remainingTokens !== null && s.remainingTokens < MIN_REMAINING_TOKENS && live(s.resetTokensAt)) {
+    if (
+      s.remainingTokens !== null &&
+      s.remainingTokens < MIN_REMAINING_TOKENS &&
+      live(s.resetTokensAt)
+    ) {
       return true;
     }
     return false;
@@ -74,7 +84,8 @@ export class RateLimitTracker {
       remaining === undefined ? null : (at?.getTime() ?? now + DEFAULT_RESET_MS);
     const retryUntil = headers.retryAfterMs !== undefined ? now + headers.retryAfterMs : null;
     // Keep an existing block that outlasts this response.
-    const prevBlock = prev.blockedUntil && prev.blockedUntil.getTime() > now ? prev.blockedUntil.getTime() : null;
+    const prevBlock =
+      prev.blockedUntil && prev.blockedUntil.getTime() > now ? prev.blockedUntil.getTime() : null;
     this.upsertStmt.run({
       provider,
       rr: headers.remainingRequests ?? null,

@@ -111,6 +111,18 @@ export class CircuitBreaker {
   }
 
   /**
+   * Side-effect-free version of isCallAllowed. The router checks this in its pre-flight and only
+   * claims the call (consuming the half-open probe) once rate-limit and context checks pass, so a
+   * probe is never claimed and then abandoned.
+   */
+  wouldAllow(provider: ProviderName): boolean {
+    const s = this.internal(provider);
+    if (s.state === 'closed') return true;
+    if (s.state === 'open') return Boolean(s.halfOpenAt && this.now() >= s.halfOpenAt.getTime());
+    return !s.probeInFlight;
+  }
+
+  /**
    * False while open (before halfOpenAt) or while a half-open probe is in flight.
    * The first call after halfOpenAt becomes the single probe.
    */

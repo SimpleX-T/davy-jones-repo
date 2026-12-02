@@ -86,7 +86,11 @@ function hardTruncate(messages: Message[], targetWindow: number): Message[] {
   // Cut the longest non-system message first; system instructions are kept intact if possible.
   const order = out
     .map((m, i) => ({ i, m }))
-    .sort((a, b) => (a.m.role === 'system' ? 1 : 0) - (b.m.role === 'system' ? 1 : 0) || b.m.content.length - a.m.content.length);
+    .sort(
+      (a, b) =>
+        (a.m.role === 'system' ? 1 : 0) - (b.m.role === 'system' ? 1 : 0) ||
+        b.m.content.length - a.m.content.length,
+    );
   for (const { i } of order) {
     const over = estimateTokens(out) - budget;
     if (over <= 0) break;

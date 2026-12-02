@@ -111,7 +111,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Re-measure after each stage and stop as soon as the prompt fits
   - _Requirements: 6.1, 6.2, 6.3, 6.5, 6.6_
 
-- [ ] 12. Implement `apps/server/src/services/llm/router.ts`
+- [x] 12. Implement `apps/server/src/services/llm/router.ts`
   - Export `initRouter(db: BetterSqlite3.Database): void` — initialises tasks, circuit breaker, cache, budget guard, rate-limit tracker; validates env and throws startup errors if `config/models.json` is invalid
   - Export `call<T = string>(task: TaskName, prompt: string | Message[], options?: CallOptions<T>): Promise<T | ExhaustedError>`
   - Implement the full 8-step pipeline from `design.md`: resolve chain → cache lookup → provider loop (budget check → circuit check → rate-limit check → context check → HTTP call → error handling → schema validation) → cache write → usage log → return result

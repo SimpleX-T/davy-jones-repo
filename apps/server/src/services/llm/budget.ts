@@ -3,7 +3,6 @@
 import type Database from 'better-sqlite3';
 import type { BudgetState, ProviderName } from '@djr/shared';
 
-
 interface Row {
   tokens_used: number;
   requests_used: number;
@@ -60,7 +59,8 @@ export class BudgetGuard {
 
   isExhausted(provider: ProviderName, estimatedTokens: number): boolean {
     const s = this.getState(provider);
-    if (s.dailyTokenLimit !== null && s.tokensUsed + estimatedTokens > s.dailyTokenLimit) return true;
+    if (s.dailyTokenLimit !== null && s.tokensUsed + estimatedTokens > s.dailyTokenLimit)
+      return true;
     if (s.dailyRequestLimit !== null && s.requestsUsed + 1 > s.dailyRequestLimit) return true;
     return false;
   }

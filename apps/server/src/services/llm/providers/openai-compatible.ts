@@ -50,7 +50,8 @@ export function parseDurationMs(value: string | null): number | undefined {
   for (const [, n, unit] of v.matchAll(re)) {
     matched = true;
     const x = Number(n);
-    total += unit === 'ms' ? x : unit === 's' ? x * 1000 : unit === 'm' ? x * 60_000 : x * 3_600_000;
+    total +=
+      unit === 'ms' ? x : unit === 's' ? x * 1000 : unit === 'm' ? x * 60_000 : x * 3_600_000;
   }
   return matched ? Math.round(total) : undefined;
 }
@@ -99,7 +100,8 @@ async function post(
     });
   } catch (err) {
     const name = (err as { name?: string }).name;
-    const status = name === 'TimeoutError' || name === 'AbortError' ? TIMEOUT_STATUS : NETWORK_STATUS;
+    const status =
+      name === 'TimeoutError' || name === 'AbortError' ? TIMEOUT_STATUS : NETWORK_STATUS;
     throw new ProviderHttpError(provider, status, null);
   }
   if (!res.ok) {
