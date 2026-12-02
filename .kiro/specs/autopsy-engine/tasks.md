@@ -76,7 +76,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. Implement dead gate check
-  - [ ] 5.1 Create `packages/autopsy/src/dead-gate.ts` with `checkDeadGate()` function
+  - [x] 5.1 Create `packages/autopsy/src/dead-gate.ts` with `checkDeadGate()` function
     - Implement three dead conditions (365 days since push, archived, <10 commits + >90 days old)
     - Return `{ dead: true }` or `{ dead: false, reason: string }`
     - Use `referenceDate` parameter for all date comparisons
