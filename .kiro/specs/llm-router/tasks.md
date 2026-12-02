@@ -34,7 +34,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Export `truncatedHash(input: string, length = 32): string` that returns the hex digest truncated to `length` characters
   - _Requirements: 8.1, 8.4_
 
-- [ ] 4. Implement `apps/server/src/lib/cache.ts`
+- [x] 4. Implement `apps/server/src/lib/cache.ts`
   - Accept a `BetterSqlite3.Database` instance in the constructor (injected, not opened here)
   - Implement `get(key: string): string | null` — query `llm_cache` respecting `expires_at`
   - Implement `set(key: string, task: TaskName, value: string, expiresAt?: Date): void`
