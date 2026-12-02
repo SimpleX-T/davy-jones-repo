@@ -145,18 +145,18 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Confirm the server throws a startup error when `config/models.json` is missing or malformed
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 16. Write unit tests for the circuit breaker (`apps/server/tests/lib/circuit-breaker.test.ts`)
-  - [ ] 16.1 Test: circuit opens after exactly 5 consecutive failures within 60-second window
+- [x] 16. Write unit tests for the circuit breaker (`apps/server/tests/lib/circuit-breaker.test.ts`)
+  - [x] 16.1 Test: circuit opens after exactly 5 consecutive failures within 60-second window
     - _Requirements: 4.2_
-  - [ ]* 16.2 Test: circuit blocks all calls while open (before half-open window)
+  - [x]* 16.2 Test: circuit blocks all calls while open (before half-open window)
     - _Requirements: 4.3_
-  - [ ]* 16.3 Test: circuit transitions to half-open after 120 seconds
+  - [x]* 16.3 Test: circuit transitions to half-open after 120 seconds
     - _Requirements: 4.4_
-  - [ ]* 16.4 Test: successful probe closes circuit and resets consecutive failure count
+  - [x]* 16.4 Test: successful probe closes circuit and resets consecutive failure count
     - _Requirements: 4.5_
-  - [ ]* 16.5 Test: failed probe returns circuit to open and resets the 120-second timer
+  - [x]* 16.5 Test: failed probe returns circuit to open and resets the 120-second timer
     - _Requirements: 4.6_
-  - [ ]* 16.6 Test: a single success in `closed` state resets `consecutiveFailures` to 0
+  - [x]* 16.6 Test: a single success in `closed` state resets `consecutiveFailures` to 0
     - _Requirements: 4.1_
 
 - [ ] 17. Write unit tests for the router's fallback and retry logic (`apps/server/tests/services/llm/router.test.ts`)
