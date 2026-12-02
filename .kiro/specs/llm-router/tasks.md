@@ -102,7 +102,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Implement `update(provider: ProviderName, headers: RateLimitHeaders): void` — upserts the row; sets `blocked_until` from `retryAfterMs` when present
   - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 11. Implement token estimator and compression in `apps/server/src/services/llm/context.ts`
+- [x] 11. Implement token estimator and compression in `apps/server/src/services/llm/context.ts`
   - Export `estimateTokens(messages: Message[]): number` using `@dqbd/tiktoken` with the `cl100k_base` encoding
   - Export `compressPrompt(messages: Message[], targetWindow: number): Message[]` implementing the three-stage compression strategy from `design.md`:
     - Stage 1: remove sections marked with `// [compressible]`
