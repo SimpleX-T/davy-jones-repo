@@ -50,6 +50,9 @@ importers:
 
   apps/server:
     dependencies:
+      '@djr/autopsy':
+        specifier: workspace:*
+        version: link:../../packages/autopsy
       '@djr/shared':
         specifier: workspace:*
         version: link:../../packages/shared

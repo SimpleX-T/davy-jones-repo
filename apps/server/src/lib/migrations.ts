@@ -60,6 +60,26 @@ const LLM_ROUTER_SCHEMA = /* sql */ `
   );
 `;
 
+// GitHub client ETag cache and autopsy verdict cache (autopsy-engine design, Implementation notes).
+const WRECK_SCHEMA = /* sql */ `
+  CREATE TABLE IF NOT EXISTS github_etag_cache (
+    url         TEXT    NOT NULL PRIMARY KEY,
+    etag        TEXT    NOT NULL,
+    body        TEXT    NOT NULL,
+    fetched_at  INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS autopsies (
+    hash            TEXT    NOT NULL PRIMARY KEY,
+    repo_id         TEXT    NOT NULL,
+    last_commit_sha TEXT    NOT NULL,
+    autopsy         TEXT    NOT NULL,
+    created_at      INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_autopsies_repo ON autopsies(repo_id);
+`;
+
 export function migrate(sqlite: Database.Database): void {
   sqlite.exec(LLM_ROUTER_SCHEMA);
+  sqlite.exec(WRECK_SCHEMA);
 }
