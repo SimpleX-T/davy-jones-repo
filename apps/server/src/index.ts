@@ -1,9 +1,11 @@
 import { buildApp } from './app';
 import { loadEnv } from './env';
 import { openDb } from './lib/db';
+import { migrate } from './lib/migrations';
 
 const env = loadEnv();
 const db = openDb(env.DATABASE_PATH);
+migrate(db.sqlite);
 const app = await buildApp({ env, db });
 
 const shutdown = async (signal: string) => {
