@@ -285,7 +285,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - [x]* 23.7 Test: in production mode, request without `ADMIN_SECRET` returns 401; with correct token returns 200
     - _Requirements: 10.6_
 
-- [ ] 24. Final checkpoint — full test suite passes
+- [x] 24. Final checkpoint — full test suite passes
   - Run `vitest --run` across all test files and confirm zero failures
   - Ensure all tests pass, ask the user if questions arise.
 
