@@ -10,7 +10,7 @@ export const scuttled: Rule = {
     return {
       cause: 'Scuttled',
       matched,
-      evidence: matched ? [ev('Archived by its owners', 'Yes', true, repoUrl(s))] : [],
+      evidence: matched ? [ev('Archived', 'Yes', true, repoUrl(s))] : [],
     };
   },
 };

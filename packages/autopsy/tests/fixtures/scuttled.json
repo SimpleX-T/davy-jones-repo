@@ -78,12 +78,6 @@
         "value": "Yes",
         "raw": true,
         "sourceUrl": "https://github.com/tidewater/anchorage"
-      },
-      {
-        "label": "Archived by its owners",
-        "value": "Yes",
-        "raw": true,
-        "sourceUrl": "https://github.com/tidewater/anchorage"
       }
     ],
     "dates": {
