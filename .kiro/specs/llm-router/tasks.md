@@ -65,26 +65,26 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Export `getChain(task: TaskName): ModelConfig[]` after init
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 8. Implement the five provider modules
-  - [ ] 8.1 Implement `apps/server/src/services/llm/providers/gemini.ts`
+- [x] 8. Implement the five provider modules
+  - [x] 8.1 Implement `apps/server/src/services/llm/providers/gemini.ts`
     - Accept `ProviderCallParams` and a base URL + API key; call `POST /v1/chat/completions` (OpenAI-compatible endpoint)
     - Parse response into `ProviderResponse` (content, inputTokens, outputTokens, rateLimitHeaders)
     - Throw `ProviderHttpError` on non-2xx status codes, capturing `statusCode` and `retryAfterMs` from the `Retry-After` header
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 8.2 Implement `apps/server/src/services/llm/providers/groq.ts`
+  - [x] 8.2 Implement `apps/server/src/services/llm/providers/groq.ts`
     - Same structure as gemini.ts; use Groq's OpenAI-compatible base URL
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 8.3 Implement `apps/server/src/services/llm/providers/cerebras.ts`
+  - [x] 8.3 Implement `apps/server/src/services/llm/providers/cerebras.ts`
     - Same structure; use Cerebras' OpenAI-compatible base URL
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 8.4 Implement `apps/server/src/services/llm/providers/openrouter.ts`
+  - [x] 8.4 Implement `apps/server/src/services/llm/providers/openrouter.ts`
     - Same structure; use OpenRouter's base URL (`https://openrouter.ai/api/v1`)
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 8.5 Implement `apps/server/src/services/llm/providers/custom.ts`
+  - [x] 8.5 Implement `apps/server/src/services/llm/providers/custom.ts`
     - Same structure; base URL and key come from `CUSTOM_BASE_URL` and `CUSTOM_API_KEY` env vars
     - _Requirements: 1.1, 1.2, 1.7_
 
