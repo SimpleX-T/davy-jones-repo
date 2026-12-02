@@ -83,14 +83,18 @@ export const entry = (
 ): ModelConfig => ({ provider, model, contextWindow, jsonMode, speedClass: 'standard' });
 
 /** Writes a models.json where `chains` override the given tasks and every other task gets `fallback`. */
+const written = new Map<string, string>();
 export function writeConfig(
   chains: Partial<Record<TaskName, ModelConfig[]>>,
   fallback = [entry('groq')],
 ): string {
-  const dir = mkdtempSync(join(tmpdir(), 'djr-models-'));
-  const path = join(dir, 'models.json');
   const tasks = TASK_NAMES.map((task) => ({ task, chain: chains[task] ?? fallback }));
-  writeFileSync(path, JSON.stringify({ version: 1, tasks }));
+  const json = JSON.stringify({ version: 1, tasks });
+  const cached = written.get(json);
+  if (cached) return cached;
+  const path = join(mkdtempSync(join(tmpdir(), 'djr-models-')), 'models.json');
+  writeFileSync(path, json);
+  written.set(json, path);
   return path;
 }
 
@@ -120,6 +124,8 @@ const ALL_KEYS = {
 
 export function harness(opts: {
   chains?: Partial<Record<TaskName, ModelConfig[]>>;
+  /** Use this models.json instead of a generated one (e.g. the shipped config). */
+  configPath?: string;
   providers?: Partial<Record<RemoteProvider, FakeProvider>>;
   env?: RouterOptions['env'];
   sqlite?: Database.Database;
@@ -137,7 +143,7 @@ export function harness(opts: {
     providers[k as RemoteProvider] = v.module;
   const router = new LlmRouter(sqlite, {
     env: opts.env ?? ALL_KEYS,
-    configPath: writeConfig(opts.chains ?? {}),
+    configPath: opts.configPath ?? writeConfig(opts.chains ?? {}),
     providers,
     now: () => clock.now,
     random: () => 0.5,

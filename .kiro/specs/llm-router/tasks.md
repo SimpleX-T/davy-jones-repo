@@ -206,35 +206,35 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
 - [x] 20. Checkpoint — all unit tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 21. Write property-based tests (`apps/server/tests/llm-router.properties.test.ts`)
-  - [ ] 21.1 Property 1 — Chain always terminates: for any finite fallback chain with all providers mocked to fail, `call()` returns `ExhaustedError` after at most N attempts (N = chain length) and never throws
+- [x] 21. Write property-based tests (`apps/server/tests/llm-router.properties.test.ts`)
+  - [x] 21.1 Property 1 — Chain always terminates: for any finite fallback chain with all providers mocked to fail, `call()` returns `ExhaustedError` after at most N attempts (N = chain length) and never throws
     - **Property 1: Fallback chain always terminates**
     - **Validates: Requirements 3.4, 3.5**
-  - [ ] 21.2 Property 2 — Disabled providers never attempted: for any subset of env vars present/absent, disabled providers never appear in `triedProviders` on `ExhaustedError`
+  - [x] 21.2 Property 2 — Disabled providers never attempted: for any subset of env vars present/absent, disabled providers never appear in `triedProviders` on `ExhaustedError`
     - **Property 2: Disabled providers never appear in attempted chain**
     - **Validates: Requirements 1.3, 1.4, 1.5, 1.6, 2.6**
-  - [ ] 21.3 Property 3 — Budget exhaustion returns `ExhaustedError`, never throws: for any task + prompt with all provider budgets at 0, result is `ExhaustedError` with `reason = 'budget_exceeded'`
+  - [x] 21.3 Property 3 — Budget exhaustion returns `ExhaustedError`, never throws: for any task + prompt with all provider budgets at 0, result is `ExhaustedError` with `reason = 'budget_exceeded'`
     - **Property 3: Budget exhaustion produces ExhaustedError, never an exception**
     - **Validates: Requirements 9.3, 9.4, 9.5**
-  - [ ] 21.4 Property 4 — Round-trip cache consistency: calling `call(i)` twice with identical arguments returns structurally equal results
+  - [x] 21.4 Property 4 — Round-trip cache consistency: calling `call(i)` twice with identical arguments returns structurally equal results
     - **Property 4: Round-trip cache consistency**
     - **Validates: Requirements 8.2, 8.7, 12.8**
-  - [ ] 21.5 Property 5 — Jittered backoff stays within [500, 8000] ms: for any attempt number `n ≥ 0`, `computeBackoff(500, 8000, n)` is in `[500, 8000]`
+  - [x] 21.5 Property 5 — Jittered backoff stays within [500, 8000] ms: for any attempt number `n ≥ 0`, `computeBackoff(500, 8000, n)` is in `[500, 8000]`
     - **Property 5: Jittered backoff stays within declared bounds**
     - **Validates: Requirements 3.3**
-  - [ ] 21.6 Property 6 — Rate-limit skip consistency: when `remainingRequests < 5` or `remainingTokens < 500`, the provider is skipped; when both are null, it is not skipped on rate-limit grounds
+  - [x] 21.6 Property 6 — Rate-limit skip consistency: when `remainingRequests < 5` or `remainingTokens < 500`, the provider is skipped; when both are null, it is not skipped on rate-limit grounds
     - **Property 6: Pre-emptive rate-limit skip is consistent**
     - **Validates: Requirements 5.2, 5.4**
-  - [ ] 21.7 Property 7 — Context window never exceeded: for any prompt text, the measured token count of the prompt sent to any provider is ≤ that provider's declared `contextWindow`
+  - [x] 21.7 Property 7 — Context window never exceeded: for any prompt text, the measured token count of the prompt sent to any provider is ≤ that provider's declared `contextWindow`
     - **Property 7: Context window is never exceeded**
     - **Validates: Requirements 6.2, 6.6**
-  - [ ] 21.8 Property 8 — Schema calls never expose raw strings: for any `call()` with a `schema` option that returns a non-`ExhaustedError`, the result satisfies `schema.safeParse(result).success === true`
+  - [x] 21.8 Property 8 — Schema calls never expose raw strings: for any `call()` with a `schema` option that returns a non-`ExhaustedError`, the result satisfies `schema.safeParse(result).success === true`
     - **Property 8: Schema calls never expose raw strings**
     - **Validates: Requirements 7.1, 7.2, 7.5**
-  - [ ] 21.9 Property 9 — Usage log completeness: for any call scenario with N provider attempts, exactly N `UsageLogRow` entries are inserted
+  - [x] 21.9 Property 9 — Usage log completeness: for any call scenario with N provider attempts, exactly N `UsageLogRow` entries are inserted
     - **Property 9: Usage log completeness**
     - **Validates: Requirements 10.1, 10.2, 10.3**
-  - [ ] 21.10 Property 10 — Embedding dimensionality consistent per model: for any batch of texts routed through the same provider + model, all returned float arrays have identical length
+  - [x] 21.10 Property 10 — Embedding dimensionality consistent per model: for any batch of texts routed through the same provider + model, all returned float arrays have identical length
     - **Property 10: Embedding dimensionality is consistent per model**
     - **Validates: Requirements 11.4**
 
