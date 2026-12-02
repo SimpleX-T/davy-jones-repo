@@ -1006,3 +1006,24 @@ All Playwright tests run against showcase seed content with no live LLM or GitHu
 - `DiagnosisSchema` keeps the lowercase keys (`face`, `brain`, …) exactly as designed. `DIAGNOSIS_KEY: Record<Organ, DiagnosisOrganKey>` maps between the two.
 - `DonorAssignmentSchema` lives in `packages/shared/src/donor.ts`, as this design's Data Models section says. tasks.md § 1 says `fusion.ts`; both are re-exported from `index.ts`, so the import path is the same.
 - `AwakeningSessionSchema`, referenced by `CreatureDataSchema`, is defined in `fusion.ts` (see the awakening-loop implementation notes).
+
+### 2026-12-02 — art direction change: 2.5D cut-out puppets
+
+Decided by the product owner: the project moves from 3D models to **2.5D**, with layered sprite planes, cut-out puppets on a 2D bone hierarchy, and GSAP. The requirements are unchanged; the design is reinterpreted as follows.
+
+- **LabEnvironment.** `models/environments/lab.glb` is replaced by sprite layers at depth: back wall, skylight with storm, rigging, coils, jars, slab, harness and lever. The lights are unchanged and light normal-mapped sprites. Missing props render as coloured placeholder shapes, not `BoxGeometry`, and log `[MISSING ASSET <id>]`. Fog and spark particles are unchanged.
+- **SkeletonHarness / DonorSlab.**
+  - The skeleton and donors are puppets from the shared 2D rig (see the voyage-and-characters notes).
+  - "Hiding a body-part mesh" means hiding that bone's part sprites.
+  - The ghost material is the sprite ghost shader. The `#808878` cold grey-green transition is a tint on the same shader.
+  - Missing puppets use placeholder shapes, not `CapsuleGeometry`.
+- **use-drag-attach.**
+  - The limb dragged is the donor's part sprite group for that organ's bone, moved on the puppet's plane.
+  - Snap detection measures to the target bone's pivot. The 1.5-unit radius, the 300 ms snap, the keyboard alternative and the stitch effect are unchanged.
+- **Creature = skeleton puppet + donor limb sprites.** Attaching a limb swaps the donor's limb sprites (outfit and skin tone kept, no colour correction) onto the skeleton's bone, and adds a **suture overlay sprite** at the join.
+- **StitchProgressOverlay.** Sutures are overlay sprites or thin quads along each join, driven by the same `uSutureState`/`uTime` shader states: travelling pulse, dim-green nodes `#406040`, electric blue `#00aaff`. This replaces the `TubeGeometry`.
+- **RevealScene.**
+  - The "orbit" becomes a slow Theatre.js arc-and-push-in around the creature puppet (≤ ±35° plus a dolly), with parallax layers behind. A full 360° orbit would expose that the sprites are flat.
+  - The 12–18 s duration, the spotlight, depth of field, the 1 Hz suture pulse, scar overlays and the skip control are unchanged.
+  - `CurtainMesh` becomes curtain sprite panels that part over 1.5 s via GSAP. The reduced-motion path is unchanged.
+- **Performance (Req 1.6).** "< 300 000 triangles" is read as the 2.5D budget: under 150 draw calls and no more than about 8 full-screen transparent layers.

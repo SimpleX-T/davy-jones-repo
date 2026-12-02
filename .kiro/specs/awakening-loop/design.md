@@ -1033,3 +1033,17 @@ Covered by the existing Act IV smoke test in `tests/e2e/`: connects to `POST /ap
 - `MILESTONE_ORDER` and the pure `transitionMilestone()` live in `packages/shared/src/fusion.ts` (option allowed by the tasks.md notes), so server and client import one implementation. Property 2 is already covered by a fast-check test in `packages/shared/tests`.
 - `AwakeningFailureReasonSchema` is a named export of the `awakening_failed.reason` enum. `sandbox_booted.runtime` uses the shared `RuntimeSchema`.
 - `AwakeningSessionSchema` and `RepairHistoryEntrySchema` (the zod mirror of `awakening_sessions` + `repair_history`, with `repairHistory` inlined) were added because lab-and-reveal's `CreatureDataSchema` references `AwakeningSessionSchema` and no spec defined it.
+
+### 2026-12-02 — art direction change: 2.5D cut-out puppets
+
+Decided by the product owner: characters are cut-out puppets (separate PNG body parts on a 2D bone hierarchy, animated with GSAP). The requirements are unchanged.
+
+- **CreatureAnimator.** Each milestone is a **puppet pose sequence**, a GSAP timeline over the creature puppet's bone rotations and offsets, instead of an R3F animation clip on a mesh:
+  - `convulsing`: rapid jittered limb rotations;
+  - `twitching`: sparse single-limb jerks;
+  - `sitting_up`: torso rises from horizontal;
+  - `standing`: legs straighten, hips lift;
+  - `walking`: alternating leg and arm cycle;
+  - `speaking`: idle sway with the jaw driven by audio amplitude.
+- Ascending-only transitions (`transitionMilestone`) and the `data-milestone` attribute are unchanged. A new timeline starts only when the milestone advances.
+- **Jaw (Req 7.8).** Lip-sync rotates the puppet's `jaw` bone from the analyser output, with the text-timed fallback.

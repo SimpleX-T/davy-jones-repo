@@ -1427,3 +1427,36 @@ Tag format for E2E: `Feature: voyage-and-characters, E2E: act2 traversal`
 - **`z.number().int().nonneg()` → `.nonnegative()`.** zod has no `nonneg()`; the narration SSE schema uses `nonnegative()` with the same meaning.
 - **`NarrationRequestSchema` added** to `narration.ts` for the `POST /api/narration` body (`repoId`, `lastCommitSha`, `promptVersion`, `autopsy`), so client and server share it.
 - **`apps/web/src/state/journey.ts`** holds only the `JourneyStateId` / `WreckTarget` / `JourneyState` types from this design and a store that starts in `harbor`. The reducer, events and URL sync remain task 8.
+
+### 2026-12-02 — art direction change: 2.5D cut-out puppets
+
+Decided by the product owner: the project moves from 3D models to **2.5D**. The requirements are unchanged. The design sections below are reinterpreted as follows; anything not listed still applies as written.
+
+- **Rendering stack.** React Three Fiber, Theatre.js camera paths and the post-processing stack stay. Every scene is built from **layered sprite planes at different depths** (parallax), plus a shader water plane, fog and particles.
+- **§2 Sea.** The Gerstner and normal-map shaders still drive one water plane. Sky, moon, cloud banks, distant islands, wrecks and debris become sprite layers at fixed depths. Wrecks are sprite planes tilted on the water with an emissive mask. Spray, mist and spectral motes are GPU particles.
+- **§3 Camera_Director.** The shot types are unchanged, but paths favour dollies, trucks and shallow arcs (≤ ±35°) that reveal parallax. Full 360° orbits are not used.
+- **§4 Shared_Rig → shared 2D puppet rig.**
+  - Bones are `THREE.Group`s in the character's plane. The hierarchy is `root → hips → torso → neck → head → jaw`, `torso → upperArmL/R → lowerArmL/R` (hands are part of the lower-arm sprite) and `hips → legL/R`.
+  - Each body part is a separate PNG whose **anchor (pivot)** in the sprite manifest sits on its bone's origin, so any part can be swapped without re-rigging.
+  - The part files are `sprites/characters/{partType}/{variant}.png`, not `head-{variant}.glb` etc.
+  - `jaw` is its own part so lip-sync still drives a bone.
+- **§5 Character_Renderer.**
+  - Same props and the same asset-loading flow, but against `sprites/manifest.json`. Trait mapping selects **paper-doll layers**:
+    - `skinTone` selects the base body-part set;
+    - then `outfit`, `hairStyle` (tinted towards grey by `greyRatio`), `facialHair`, `accessory`, `rankDecoration` and the condition overlay are stacked in a fixed z-order per bone.
+  - `BodyPartOverride.part` maps onto the 2D parts: `arm-l` = `upperArmL` + `lowerArmL`, `leg-l` = `legL`, and so on.
+  - Animation states (`idle`, `rising`, `hovering`) are **GSAP** timelines on bone rotations and offsets.
+  - Missing sprites render as coloured placeholder shapes with the part's size and pivot, and log `[MISSING ASSET <id>]`.
+- **§6 Ghost_Material → sprite ghost shader.**
+  - Same uniforms (`u_time`, `u_driftFrequency`, `u_driftAmplitude`, `u_opacity` 0.65, rim colour `#4dffd2`).
+  - The Fresnel rim becomes an **alpha-edge rim**: sample alpha at UV offsets and glow where it falls off.
+  - The vertex drift becomes a sinusoidal wobble of the plane's vertices, which needs a subdivided plane.
+  - No skinning chunks.
+- **§7 Crew silhouettes** are dark sprite cut-outs behind the voyager. **§8 Autopsy_Tag billboards** are unchanged.
+- **Trait mapping § Cause → Condition Mesh.**
+  - The `CharacterTraits.conditionMesh` field and its values (`condition-drowned`, …) are kept so that the shared schema and the trait-mapping steering do not change.
+  - The value now names a **condition overlay sprite set**, not a mesh.
+  - `vertexDriftFrequency` drives the sprite wobble.
+- **Lip-sync.** The analyser output drives the `jaw` bone's rotation and offset instead of a skinned jaw joint. The text-timed fallback is unchanged.
+- **Performance.** The triangle budget no longer applies. The budgets are now under 150 draw calls, no more than about 8 full-screen transparent layers of overdraw, and texture memory under 256 MB.
+- **Assets.** Sprites go under `apps/web/public/assets/sprites/` with `sprites/manifest.json`. Each entry has `id`, `file`, `partType`, `anchor {x,y}` (0–1 from the top-left), `size {w,h}` (world units), `source`, `license`, `attribution` and `lastChecked`.

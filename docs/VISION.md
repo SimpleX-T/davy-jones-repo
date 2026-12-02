@@ -214,21 +214,29 @@ All LLM calls go through one `LLMRouter` in `apps/server`. No feature code talks
 
 ---
 
-## 9. 3D, art direction and performance
+## 9. 2.5D, art direction and performance
 
-- **Look:** stylised low-poly made cinematic through lighting, not detail. Moonlit, dense volumetric-looking fog, a cold palette at sea, a warm sodium/arc-light palette in the lab, green spectral accents for the dead, electric blue for life.
-- **Sea:** Three.js `Water` and `Sky` (or a custom Gerstner-wave shader), an HDRI night sky, floating debris, wrecks partly sunk at angles with an emissive glow.
+- **Look:** 2.5D, layered cut-paper staged in real 3D space, and made cinematic through lighting, depth and camera rather than detail. It stays moonlit, with dense volumetric-looking fog, a cold palette at sea, a warm sodium/arc-light palette in the lab, green spectral accents for the dead and electric blue for life.
+- **Rendering:** React Three Fiber stays the renderer. Every scene is built from **layered sprite planes at different depths**, so camera moves produce real parallax. Each scene adds:
+  - a **shader water plane**: a Gerstner-wave or scrolling-normal shader on a single plane;
+  - **fog**;
+  - **particles**: spray, embers, dust, sparks and spectral motes.
+
+  Lights still matter: sprite planes may carry normal maps so lamps, Tesla coils and lightning light them.
+- **Characters:** cut-out **puppets**. Each body part is a separate PNG (head, jaw, torso, upper arms, lower arms, legs), parented on a 2D bone hierarchy with a defined pivot per part, and animated with **GSAP** timelines.
+  - Trait mapping selects **paper-doll layers**: the body part for skin tone, then outfit, hair, facial hair, accessory, rank decoration and condition overlays.
+  - The ghost look is a sprite shader: translucency, an alpha-edge rim glow and a gentle wobble.
+- **Creature:** built by swapping each donor's limb sprites onto the skeleton's puppet, keeping their outfit and skin tone, with **suture overlay sprites** at the joins.
+- **Awakening:** milestones are puppet **pose sequences** (convulse, twitch, sit up, stand, walk, speak), each a GSAP timeline.
 - **Post-processing:** bloom, vignette, film grain, chromatic aberration on supernatural moments, depth of field in dialogue shots, letterbox bars during cinematics, colour grading per act.
-- **Camera:** every move is authored in Theatre.js, with shot types (establishing, over-the-shoulder, close-up on faces, the lever push-in). Cuts and transitions are timed to narration.
-- **Assets** (all CC0 unless noted; keep a manifest at `apps/web/public/assets/manifest.json` with source, license and attribution):
-  - ships, props, islands: Kenney Pirate Kit / Watercraft Kit
-  - humans: Quaternius Universal Base Characters + Modular Character Outfits + Universal Animation Library (shared humanoid rig)
-  - HDRIs and textures: Poly Haven
-  - one-off hero props (Tesla coils, harness, specimen jars, lever, operating slab): AI-generated glTF, cleaned and compressed
-  - audio: licensed SFX/music with attribution recorded
-- **Missing assets:** until a real asset sits at its manifest path, render a clearly styled placeholder (primitive geometry with the correct scale and pivot) so every scene stays runnable. List missing assets in the console and the README.
-- **Pipeline:** all glTF processed with gltf-transform (meshopt / Draco, KTX2 textures, deduplication). Lazy-load each act. Show a themed loading screen with real progress.
-- **Performance budget:** 60 fps on a mid-range laptop with integrated graphics, under 300k triangles visible, under 150 draw calls, initial load under 8 MB before Act II. Adaptive quality tiers. Reduced-motion mode. Mobile gets a simplified render path that still works.
+- **Camera:** every move is authored in Theatre.js, with shot types (establishing, over-the-shoulder, close-up on faces, the lever push-in). Cuts and transitions are timed to narration. Moves are designed around the layer stack: dollies, trucks and shallow arcs that show off the parallax. Full 360° orbits are avoided because they expose that the sprites are flat.
+- **Assets** (all CC0 unless noted):
+  - Sprites live under `apps/web/public/assets/sprites/` with a manifest, `sprites/manifest.json`. Each entry records part type, anchor/pivot point, world size, source, license and attribution.
+  - Other assets (audio, textures) stay in `apps/web/public/assets/manifest.json`.
+  - Sources: CC0 2D packs (e.g. Kenney), commissioned or AI-assisted cut-out art cleaned by hand, Poly Haven textures for water normals and paper grain, and licensed SFX/music with attribution recorded.
+- **Missing assets:** until a real sprite sits at its manifest path, render a clearly styled **coloured placeholder shape** with the part's correct size and pivot, so every scene and puppet stays runnable. List missing assets in the console (`[MISSING ASSET <id>]`) and the README.
+- **Pipeline:** sprites are PNG with straight alpha, trimmed and power-of-two-friendly. `pnpm assets:optimize` validates the sprite manifest (files exist, anchors in range, licence present) and still processes any glTF that appears. Lazy-load each act. Show a themed loading screen with real progress.
+- **Performance budget:** 60 fps on a mid-range laptop with integrated graphics, under 150 draw calls, layered-alpha overdraw kept in check (no more than about 8 full-screen transparent layers), texture memory under 256 MB, initial load under 8 MB before Act II. Adaptive quality tiers. Reduced-motion mode (no wobble, grain or chromatic aberration, and parallax reduced). Mobile gets a simplified render path that still works.
 
 ---
 
