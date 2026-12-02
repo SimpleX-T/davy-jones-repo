@@ -138,7 +138,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - In production: require `Authorization: Bearer <ADMIN_SECRET>` header; return 401 if missing or wrong
   - _Requirements: 10.5, 10.6_
 
-- [ ] 15. Checkpoint — wire router into server and verify startup
+- [x] 15. Checkpoint — wire router into server and verify startup
   - Import and call `initRouter(db)` in `apps/server/src/index.ts` before the server starts accepting requests
   - Register `admin.ts` route on the Fastify app
   - Confirm the server starts cleanly with a valid `config/models.json` and with all provider env vars absent (all providers disabled; no startup error expected — `ExhaustedError` only surfaces at call time)

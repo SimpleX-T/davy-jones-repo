@@ -4,6 +4,8 @@ import cors from '@fastify/cors';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { webOrigins, type Env } from './env';
 import type { DbHandle } from './lib/db';
+import { migrate } from './lib/migrations';
+import { adminRoutes } from './routes/admin';
 import { healthRoutes } from './routes/health';
 
 export interface AppDeps {
@@ -12,6 +14,8 @@ export interface AppDeps {
 }
 
 export async function buildApp({ env, db }: AppDeps): Promise<FastifyInstance> {
+  migrate(db.sqlite); // idempotent; also covers in-memory test databases
+
   const app = Fastify({
     logger:
       env.NODE_ENV === 'test'
@@ -33,6 +37,7 @@ export async function buildApp({ env, db }: AppDeps): Promise<FastifyInstance> {
   app.addHook('onClose', async () => db.close());
 
   await app.register(healthRoutes, { db });
+  await app.register(adminRoutes, { db, env });
 
   return app;
 }
