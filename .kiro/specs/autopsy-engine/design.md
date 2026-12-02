@@ -622,3 +622,20 @@ Fixtures use a fixed `referenceDate` so threshold calculations are stable across
   - The pure signal maths also lives in `packages/autopsy` so the server and the tests share it: README/description signal detection (2000-char window), `unanswered_issues_ratio`, `top_contributor_pct`, `dep_outdated_ratio` and manifest parsing, and commit-frequency decay. Properties 8–10 test these helpers directly.
   - `runAutopsy(repoId)`, the network entry point in the design's Public API, is **not** exported by the package. The server composes `collectSignals()` (server) and `runAutopsyFromSignals()` (package).
   - Tasks 3.1–3.8 and 15 (collector and msw integration tests) are implemented in `apps/server` against the same requirements, with the server's tests.
+
+### 2026-12-02 — milestone 3, package implementation
+
+- **`RepoSignals` additions.** Three fields not in the design's interface:
+  - `reference_date: Date` is "now" for every age comparison. The design says "now" is the last commit's date, but that makes `days_since(last_push)` almost always ≈ 0, and the dead gate could then never fire on silence. The collector stamps the observation day here instead. Determinism is kept the same way the design intends: the server caches the verdict per `repoId + last_commit_sha`, and the package never reads the clock.
+  - `description_signals: string[]`: TheNavy searches README *or description* (Requirement 3.4). The README window and the description are detected separately so evidence can say which one matched.
+  - `estimatedFields: string[]` drives `medium` confidence (Requirement 6). Confidence is computed from the signals the **primary** rule declares in `requires`: one of them missing → `low`, one estimated → `medium`, otherwise `high`. `rateLimitHit` always forces `low`.
+- **Thresholds.** Every threshold is applied exactly as in `death-taxonomy.md`. LoneSailor decay uses `stats/contributors` weekly totals: the 26 weeks ending at the last non-empty week, with the last 13 weeks under 10% of the first 13. Under 26 weeks of history it never fires.
+- **Evidence.** Every repo autopsy starts with six baseline items (Last commit, Last push, Launched, Total commits, Contributors, Archived), then rule evidence de-duplicated by label. Values are human-readable ("14 Mar 2019", "72%", "640 days (1 year 9 months)") and `sourceUrl` points at the relevant GitHub page. A fallback verdict adds a "Verdict" item.
+- **Zero commits.** `lastCommitSha` is `"no-commits"`, and the hash uses it.
+- **Startups.**
+  - `repoId` is `startup/<slug of name>`, `lastCommitSha` is `"none"`, and the hash is `sha256(name:years)`.
+  - `created` is 1 January of the first year.
+  - `lastPush` and `diedAt` are the failure date.
+  - Cause enum names (e.g. `"LoneSailor"`) are also accepted as dataset causes.
+- **Deprecated-package list.** It is deliberately conservative: only packages declared dead upstream. Entries can pin a major (`uuid@3`) or a prefix (`react-addons-*`). See `packages/autopsy/src/manifests.ts`.
+- **Fixtures.** Golden fixtures (`tests/fixtures/*.json`) were produced by the engine from hand-built signals and then reviewed. They pin the whole output, so any rule or evidence change shows up as a fixture diff.

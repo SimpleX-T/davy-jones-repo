@@ -1,0 +1,110 @@
+{
+  "description": "Deprecated dependencies, failing CI",
+  "signals": {
+    "repoId": "tidewater/barnacle",
+    "reference_date": "2026-01-01T00:00:00.000Z",
+    "archived": false,
+    "last_push_date": "2024-08-19T00:00:00.000Z",
+    "last_commit_date": "2024-08-19T00:00:00.000Z",
+    "last_commit_sha": "9f2c1e0a7b",
+    "commit_frequency": [
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "contributor_count": 6,
+    "top_contributor_pct": 0.5,
+    "open_issues": 3,
+    "closed_issues": 40,
+    "unanswered_issues_ratio": 0.1,
+    "open_prs": 1,
+    "stale_pr_age_days": 120,
+    "ci_last_status": "failure",
+    "dep_outdated_ratio": 0.55,
+    "fork_count": 12,
+    "forks_active_after_upstream": 0,
+    "stars": 230,
+    "created_at": "2020-07-11T00:00:00.000Z",
+    "repo_age_days": 2000,
+    "total_commits": 320,
+    "readme_signals": [],
+    "description_signals": [],
+    "license": "MIT",
+    "is_fork": false,
+    "rateLimitHit": false,
+    "missingFields": [],
+    "estimatedFields": []
+  },
+  "expected": {
+    "repoId": "tidewater/barnacle",
+    "lastCommitSha": "9f2c1e0a7b",
+    "cause": "HullRot",
+    "contributingFactors": [],
+    "seaMetaphor": "Rotted from the inside",
+    "evidence": [
+      {
+        "label": "Last commit",
+        "value": "19 Aug 2024",
+        "raw": "2024-08-19T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/barnacle/commit/9f2c1e0a7b"
+      },
+      {
+        "label": "Last push",
+        "value": "19 Aug 2024",
+        "raw": "2024-08-19T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/barnacle"
+      },
+      {
+        "label": "Launched",
+        "value": "11 Jul 2020",
+        "raw": "2020-07-11T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/barnacle"
+      },
+      {
+        "label": "Total commits",
+        "value": "320 commits",
+        "raw": 320,
+        "sourceUrl": "https://github.com/tidewater/barnacle/commits"
+      },
+      {
+        "label": "Contributors",
+        "value": "6 contributors",
+        "raw": 6,
+        "sourceUrl": "https://github.com/tidewater/barnacle/graphs/contributors"
+      },
+      {
+        "label": "Archived",
+        "value": "No",
+        "raw": false,
+        "sourceUrl": "https://github.com/tidewater/barnacle"
+      },
+      {
+        "label": "Outdated or deprecated dependencies",
+        "value": "55%",
+        "raw": 0.55,
+        "sourceUrl": "https://github.com/tidewater/barnacle"
+      },
+      {
+        "label": "Last CI run",
+        "value": "failure",
+        "raw": "failure",
+        "sourceUrl": "https://github.com/tidewater/barnacle/actions"
+      },
+      {
+        "label": "Days since last push",
+        "value": "500 days (1 year 4 months)",
+        "raw": 500,
+        "sourceUrl": "https://github.com/tidewater/barnacle/activity"
+      }
+    ],
+    "dates": {
+      "created": "2020-07-11T00:00:00.000Z",
+      "lastPush": "2024-08-19T00:00:00.000Z",
+      "lastCommit": "2024-08-19T00:00:00.000Z",
+      "diedAt": "2024-08-19T00:00:00.000Z"
+    },
+    "confidence": "high",
+    "hash": "0ce0e1a1ae80b721"
+  }
+}

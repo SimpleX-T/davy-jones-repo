@@ -1,0 +1,111 @@
+{
+  "description": "Tiny young repo that talks about funding",
+  "signals": {
+    "repoId": "tidewater/squall",
+    "reference_date": "2026-01-01T00:00:00.000Z",
+    "archived": false,
+    "last_push_date": "2025-06-17T00:00:00.000Z",
+    "last_commit_date": "2025-06-17T00:00:00.000Z",
+    "last_commit_sha": "9f2c1e0a7b",
+    "commit_frequency": [2, 1],
+    "contributor_count": 1,
+    "top_contributor_pct": 0.5,
+    "open_issues": 0,
+    "closed_issues": 40,
+    "unanswered_issues_ratio": 0.1,
+    "open_prs": 1,
+    "stale_pr_age_days": 120,
+    "ci_last_status": "success",
+    "dep_outdated_ratio": 0,
+    "fork_count": 12,
+    "forks_active_after_upstream": 0,
+    "stars": 230,
+    "created_at": "2025-06-15T00:00:00.000Z",
+    "repo_age_days": 200,
+    "total_commits": 3,
+    "readme_signals": ["funding"],
+    "description_signals": [],
+    "license": "MIT",
+    "is_fork": false,
+    "rateLimitHit": false,
+    "missingFields": [],
+    "estimatedFields": []
+  },
+  "expected": {
+    "repoId": "tidewater/squall",
+    "lastCommitSha": "9f2c1e0a7b",
+    "cause": "Storm",
+    "contributingFactors": ["NeverLeftPort"],
+    "seaMetaphor": "Sunk in a storm before landfall",
+    "evidence": [
+      {
+        "label": "Last commit",
+        "value": "17 Jun 2025",
+        "raw": "2025-06-17T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/squall/commit/9f2c1e0a7b"
+      },
+      {
+        "label": "Last push",
+        "value": "17 Jun 2025",
+        "raw": "2025-06-17T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/squall"
+      },
+      {
+        "label": "Launched",
+        "value": "15 Jun 2025",
+        "raw": "2025-06-15T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/squall"
+      },
+      {
+        "label": "Total commits",
+        "value": "3 commits",
+        "raw": 3,
+        "sourceUrl": "https://github.com/tidewater/squall/commits"
+      },
+      {
+        "label": "Contributors",
+        "value": "1 contributor",
+        "raw": 1,
+        "sourceUrl": "https://github.com/tidewater/squall/graphs/contributors"
+      },
+      {
+        "label": "Archived",
+        "value": "No",
+        "raw": false,
+        "sourceUrl": "https://github.com/tidewater/squall"
+      },
+      {
+        "label": "README talks about money",
+        "value": "\"funding\"",
+        "raw": ["funding"],
+        "sourceUrl": "https://github.com/tidewater/squall#readme"
+      },
+      {
+        "label": "Commits before the storm",
+        "value": "3 commits",
+        "raw": 3,
+        "sourceUrl": "https://github.com/tidewater/squall/commits"
+      },
+      {
+        "label": "Commits ever made",
+        "value": "3 commits",
+        "raw": 3,
+        "sourceUrl": "https://github.com/tidewater/squall/commits"
+      },
+      {
+        "label": "Days between launch and last push",
+        "value": "2 days",
+        "raw": 2,
+        "sourceUrl": "https://github.com/tidewater/squall"
+      }
+    ],
+    "dates": {
+      "created": "2025-06-15T00:00:00.000Z",
+      "lastPush": "2025-06-17T00:00:00.000Z",
+      "lastCommit": "2025-06-17T00:00:00.000Z",
+      "diedAt": "2025-06-17T00:00:00.000Z"
+    },
+    "confidence": "high",
+    "hash": "d28e118c54aa9b50"
+  }
+}

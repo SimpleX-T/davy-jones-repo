@@ -1,0 +1,110 @@
+{
+  "description": "One sailor, two years of silence, activity faded",
+  "signals": {
+    "repoId": "tidewater/solo",
+    "reference_date": "2026-01-01T00:00:00.000Z",
+    "archived": false,
+    "last_push_date": "2023-12-03T00:00:00.000Z",
+    "last_commit_date": "2023-12-03T00:00:00.000Z",
+    "last_commit_sha": "9f2c1e0a7b",
+    "commit_frequency": [
+      8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    ],
+    "contributor_count": 2,
+    "top_contributor_pct": 0.97,
+    "open_issues": 3,
+    "closed_issues": 40,
+    "unanswered_issues_ratio": 0.1,
+    "open_prs": 1,
+    "stale_pr_age_days": 120,
+    "ci_last_status": "success",
+    "dep_outdated_ratio": 0,
+    "fork_count": 12,
+    "forks_active_after_upstream": 0,
+    "stars": 230,
+    "created_at": "2020-07-11T00:00:00.000Z",
+    "repo_age_days": 2000,
+    "total_commits": 320,
+    "readme_signals": [],
+    "description_signals": [],
+    "license": "MIT",
+    "is_fork": false,
+    "rateLimitHit": false,
+    "missingFields": [],
+    "estimatedFields": []
+  },
+  "expected": {
+    "repoId": "tidewater/solo",
+    "lastCommitSha": "9f2c1e0a7b",
+    "cause": "LoneSailor",
+    "contributingFactors": [],
+    "seaMetaphor": "Starved alone at the wheel",
+    "evidence": [
+      {
+        "label": "Last commit",
+        "value": "3 Dec 2023",
+        "raw": "2023-12-03T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/solo/commit/9f2c1e0a7b"
+      },
+      {
+        "label": "Last push",
+        "value": "3 Dec 2023",
+        "raw": "2023-12-03T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/solo"
+      },
+      {
+        "label": "Launched",
+        "value": "11 Jul 2020",
+        "raw": "2020-07-11T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/solo"
+      },
+      {
+        "label": "Total commits",
+        "value": "320 commits",
+        "raw": 320,
+        "sourceUrl": "https://github.com/tidewater/solo/commits"
+      },
+      {
+        "label": "Contributors",
+        "value": "2 contributors",
+        "raw": 2,
+        "sourceUrl": "https://github.com/tidewater/solo/graphs/contributors"
+      },
+      {
+        "label": "Archived",
+        "value": "No",
+        "raw": false,
+        "sourceUrl": "https://github.com/tidewater/solo"
+      },
+      {
+        "label": "Commits by the top contributor",
+        "value": "97%",
+        "raw": 0.97,
+        "sourceUrl": "https://github.com/tidewater/solo/graphs/contributors"
+      },
+      {
+        "label": "Days since last push",
+        "value": "760 days (2 years 1 month)",
+        "raw": 760,
+        "sourceUrl": "https://github.com/tidewater/solo/activity"
+      },
+      {
+        "label": "Commit activity at the end",
+        "value": "Last 3 active months had under 10% of the 3 months before",
+        "raw": true,
+        "sourceUrl": "https://github.com/tidewater/solo/graphs/commit-activity"
+      }
+    ],
+    "dates": {
+      "created": "2020-07-11T00:00:00.000Z",
+      "lastPush": "2023-12-03T00:00:00.000Z",
+      "lastCommit": "2023-12-03T00:00:00.000Z",
+      "diedAt": "2023-12-03T00:00:00.000Z"
+    },
+    "confidence": "high",
+    "hash": "2ffce5f419f26eb6"
+  }
+}

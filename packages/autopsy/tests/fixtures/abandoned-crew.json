@@ -1,0 +1,110 @@
+{
+  "description": "Issues piled up unanswered",
+  "signals": {
+    "repoId": "tidewater/fogbound",
+    "reference_date": "2026-01-01T00:00:00.000Z",
+    "archived": false,
+    "last_push_date": "2024-04-01T00:00:00.000Z",
+    "last_commit_date": "2024-04-01T00:00:00.000Z",
+    "last_commit_sha": "9f2c1e0a7b",
+    "commit_frequency": [
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "contributor_count": 6,
+    "top_contributor_pct": 0.5,
+    "open_issues": 31,
+    "closed_issues": 40,
+    "unanswered_issues_ratio": 0.72,
+    "open_prs": 1,
+    "stale_pr_age_days": 120,
+    "ci_last_status": "success",
+    "dep_outdated_ratio": 0,
+    "fork_count": 12,
+    "forks_active_after_upstream": 0,
+    "stars": 230,
+    "created_at": "2020-07-11T00:00:00.000Z",
+    "repo_age_days": 2000,
+    "total_commits": 320,
+    "readme_signals": [],
+    "description_signals": [],
+    "license": "MIT",
+    "is_fork": false,
+    "rateLimitHit": false,
+    "missingFields": [],
+    "estimatedFields": []
+  },
+  "expected": {
+    "repoId": "tidewater/fogbound",
+    "lastCommitSha": "9f2c1e0a7b",
+    "cause": "AbandonedCrew",
+    "contributingFactors": [],
+    "seaMetaphor": "Lost in fog while the crew called for help",
+    "evidence": [
+      {
+        "label": "Last commit",
+        "value": "1 Apr 2024",
+        "raw": "2024-04-01T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/fogbound/commit/9f2c1e0a7b"
+      },
+      {
+        "label": "Last push",
+        "value": "1 Apr 2024",
+        "raw": "2024-04-01T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/fogbound"
+      },
+      {
+        "label": "Launched",
+        "value": "11 Jul 2020",
+        "raw": "2020-07-11T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/fogbound"
+      },
+      {
+        "label": "Total commits",
+        "value": "320 commits",
+        "raw": 320,
+        "sourceUrl": "https://github.com/tidewater/fogbound/commits"
+      },
+      {
+        "label": "Contributors",
+        "value": "6 contributors",
+        "raw": 6,
+        "sourceUrl": "https://github.com/tidewater/fogbound/graphs/contributors"
+      },
+      {
+        "label": "Archived",
+        "value": "No",
+        "raw": false,
+        "sourceUrl": "https://github.com/tidewater/fogbound"
+      },
+      {
+        "label": "Open issues nobody answered",
+        "value": "72%",
+        "raw": 0.72,
+        "sourceUrl": "https://github.com/tidewater/fogbound/issues"
+      },
+      {
+        "label": "Open issues",
+        "value": "31 issues",
+        "raw": 31,
+        "sourceUrl": "https://github.com/tidewater/fogbound/issues"
+      },
+      {
+        "label": "Days since last push",
+        "value": "640 days (1 year 9 months)",
+        "raw": 640,
+        "sourceUrl": "https://github.com/tidewater/fogbound/activity"
+      }
+    ],
+    "dates": {
+      "created": "2020-07-11T00:00:00.000Z",
+      "lastPush": "2024-04-01T00:00:00.000Z",
+      "lastCommit": "2024-04-01T00:00:00.000Z",
+      "diedAt": "2024-04-01T00:00:00.000Z"
+    },
+    "confidence": "high",
+    "hash": "ecdaf36bf29ad184"
+  }
+}

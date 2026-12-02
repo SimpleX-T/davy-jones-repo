@@ -1,0 +1,116 @@
+{
+  "description": "Forks kept sailing; issues unanswered",
+  "signals": {
+    "repoId": "tidewater/bounty",
+    "reference_date": "2026-01-01T00:00:00.000Z",
+    "archived": false,
+    "last_push_date": "2023-10-04T00:00:00.000Z",
+    "last_commit_date": "2023-10-04T00:00:00.000Z",
+    "last_commit_sha": "9f2c1e0a7b",
+    "commit_frequency": [
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+    ],
+    "contributor_count": 6,
+    "top_contributor_pct": 0.5,
+    "open_issues": 22,
+    "closed_issues": 40,
+    "unanswered_issues_ratio": 0.8,
+    "open_prs": 1,
+    "stale_pr_age_days": 120,
+    "ci_last_status": "success",
+    "dep_outdated_ratio": 0,
+    "fork_count": 12,
+    "forks_active_after_upstream": 4,
+    "stars": 230,
+    "created_at": "2020-07-11T00:00:00.000Z",
+    "repo_age_days": 2000,
+    "total_commits": 320,
+    "readme_signals": [],
+    "description_signals": [],
+    "license": "MIT",
+    "is_fork": false,
+    "rateLimitHit": false,
+    "missingFields": [],
+    "estimatedFields": []
+  },
+  "expected": {
+    "repoId": "tidewater/bounty",
+    "lastCommitSha": "9f2c1e0a7b",
+    "cause": "Mutiny",
+    "contributingFactors": ["AbandonedCrew"],
+    "seaMetaphor": "The crew took the ship and sailed on without them",
+    "evidence": [
+      {
+        "label": "Last commit",
+        "value": "4 Oct 2023",
+        "raw": "2023-10-04T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/bounty/commit/9f2c1e0a7b"
+      },
+      {
+        "label": "Last push",
+        "value": "4 Oct 2023",
+        "raw": "2023-10-04T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/bounty"
+      },
+      {
+        "label": "Launched",
+        "value": "11 Jul 2020",
+        "raw": "2020-07-11T00:00:00.000Z",
+        "sourceUrl": "https://github.com/tidewater/bounty"
+      },
+      {
+        "label": "Total commits",
+        "value": "320 commits",
+        "raw": 320,
+        "sourceUrl": "https://github.com/tidewater/bounty/commits"
+      },
+      {
+        "label": "Contributors",
+        "value": "6 contributors",
+        "raw": 6,
+        "sourceUrl": "https://github.com/tidewater/bounty/graphs/contributors"
+      },
+      {
+        "label": "Archived",
+        "value": "No",
+        "raw": false,
+        "sourceUrl": "https://github.com/tidewater/bounty"
+      },
+      {
+        "label": "Forks still sailing after upstream stopped",
+        "value": "4 forks",
+        "raw": 4,
+        "sourceUrl": "https://github.com/tidewater/bounty/forks"
+      },
+      {
+        "label": "Days since last push",
+        "value": "820 days (2 years 3 months)",
+        "raw": 820,
+        "sourceUrl": "https://github.com/tidewater/bounty/activity"
+      },
+      {
+        "label": "Open issues nobody answered",
+        "value": "80%",
+        "raw": 0.8,
+        "sourceUrl": "https://github.com/tidewater/bounty/issues"
+      },
+      {
+        "label": "Open issues",
+        "value": "22 issues",
+        "raw": 22,
+        "sourceUrl": "https://github.com/tidewater/bounty/issues"
+      }
+    ],
+    "dates": {
+      "created": "2020-07-11T00:00:00.000Z",
+      "lastPush": "2023-10-04T00:00:00.000Z",
+      "lastCommit": "2023-10-04T00:00:00.000Z",
+      "diedAt": "2023-10-04T00:00:00.000Z"
+    },
+    "confidence": "high",
+    "hash": "20c5c51770bc3ecc"
+  }
+}

@@ -75,14 +75,14 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
 - [ ] 4. Checkpoint - Ensure signal collection tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Implement dead gate check
+- [x] 5. Implement dead gate check
   - [x] 5.1 Create `packages/autopsy/src/dead-gate.ts` with `checkDeadGate()` function
     - Implement three dead conditions (365 days since push, archived, <10 commits + >90 days old)
     - Return `{ dead: true }` or `{ dead: false, reason: string }`
     - Use `referenceDate` parameter for all date comparisons
     - _Requirements: 2.1, 2.2, 2.3, 2.4_
   
-  - [ ]* 5.2 Write property test for dead gate predicate
+  - [x]* 5.2 Write property test for dead gate predicate
     - **Property 2: Dead gate is a pure predicate**
     - **Validates: Requirements 2.2, 2.3**
   
@@ -145,7 +145,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
 - [x] 7. Checkpoint - Ensure rule tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Implement rule evaluator engine
+- [x] 8. Implement rule evaluator engine
   - [x] 8.1 Create `packages/autopsy/src/engine.ts` with `evaluateRules()` function
     - Iterate rules in priority order (0-8)
     - Assign first match as primary cause
@@ -154,15 +154,15 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Merge evidence from all matching rules
     - _Requirements: 3.1, 3.11, 3.12_
   
-  - [ ]* 8.2 Write property test for single primary cause
+  - [x]* 8.2 Write property test for single primary cause
     - **Property 3: Exactly one primary cause**
     - **Validates: Requirements 3.1, 10.4**
   
-  - [ ]* 8.3 Write property test for contributing factors exclusion
+  - [x]* 8.3 Write property test for contributing factors exclusion
     - **Property 4: Contributing factors never contain the primary cause**
     - **Validates: Requirements 3.12, 10.5**
   
-  - [ ]* 8.4 Write property test for priority ordering
+  - [x]* 8.4 Write property test for priority ordering
     - **Property 12: Priority ordering holds for multi-rule matches**
     - **Validates: Requirements 3.1, 3.2-3.10**
 
@@ -176,7 +176,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Set confidence based on `rateLimitHit` and signal estimation flags
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7_
   
-  - [ ]* 9.2 Write property tests for output builder
+  - [x]* 9.2 Write property tests for output builder
     - **Property 5: Evidence traceability** - all evidence items have label, value, raw
     - **Property 6: All Autopsy fields populated** - no undefined/null required fields
     - **Property 7: Hash is 16-char hex** - format validation
@@ -195,7 +195,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Test unknown cause defaults to Storm
     - Test evidence generation from startup fields
 
-- [ ] 11. Wire together public API and add validation
+- [x] 11. Wire together public API and add validation
   - [x] 11.1 Create `packages/autopsy/src/index.ts` with `runAutopsy()` function
     - Call `collectSignals()` → `checkDeadGate()` → `evaluateRules()` → `buildAutopsy()`
     - Validate output with `AutopsySchema.safeParse()`
@@ -217,19 +217,19 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Export `Cause`, `Autopsy`, `Evidence`, `NotDead`, `AutopsyResult`, `RepoSignals`, `StartupRecord`
     - Re-export schemas from `@djr/shared`
   
-  - [ ]* 11.5 Write property test for schema compliance
+  - [x]* 11.5 Write property test for schema compliance
     - **Property 11: Schema validation always passes for engine output**
     - **Validates: Requirements 9.1**
   
-  - [ ]* 11.6 Write property test for determinism
+  - [x]* 11.6 Write property test for determinism
     - **Property 1: Determinism** - same input produces deeply equal output
     - **Validates: Requirements 5.1, 5.2, 5.3**
 
-- [ ] 12. Checkpoint - Ensure API and validation tests pass
+- [x] 12. Checkpoint - Ensure API and validation tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Create test fixtures
-  - [ ] 13.1 Create fixture files for all 9 causes
+- [x] 13. Create test fixtures
+  - [x] 13.1 Create fixture files for all 9 causes
     - `tests/fixtures/scuttled.json` with input signals and expected autopsy
     - `tests/fixtures/abandoned-for-new-vessel.json`
     - `tests/fixtures/the-navy.json`
@@ -242,19 +242,19 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Each fixture includes full `RepoSignals` input and complete expected `Autopsy` output with all evidence labels
     - _Requirements: 10.2_
   
-  - [ ]* 13.2 Write fixture tests
+  - [x]* 13.2 Write fixture tests
     - Load each fixture, call `runAutopsyFromSignals()`, assert exact match on output
     - Assert all evidence labels and values match expected
     - _Requirements: 10.2_
 
-- [ ] 14. Add property-based test infrastructure
-  - [ ] 14.1 Create `packages/autopsy/tests/arbitraries.ts` with fast-check generators
+- [x] 14. Add property-based test infrastructure
+  - [x] 14.1 Create `packages/autopsy/tests/arbitraries.ts` with fast-check generators
     - `arbitraryRepoSignals` - generates valid signals with all fields in proper ranges
     - `arbitraryDeadRepoSignals` - filters to only signals that pass dead gate
     - `arbitraryStartupRecord` - generates valid startup records
     - _Requirements: 10.3_
   
-  - [ ]* 14.2 Write remaining property tests in `tests/properties.test.ts`
+  - [x]* 14.2 Write remaining property tests in `tests/properties.test.ts`
     - **Property 8: dep_outdated_ratio is valid** - ratio calculation correctness
     - **Property 9: unanswered_issues_ratio is valid** - ratio calculation correctness
     - **Property 10: README 2000-char window** - signal detection boundaries
