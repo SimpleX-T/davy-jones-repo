@@ -823,3 +823,10 @@ Covered by the existing Act III smoke test: connects to `POST /api/stitch` with 
 ### 2026-12-02 — owner decision: donor pool location
 
 - The donor pool lives at `apps/server/src/services/fusion/donors/pool.json`, next to the selector and `cosine-distance.ts`. This applies to task 4.2 and `structure.md`'s `services/donors/pool.json`. Its path is a **single exported constant**, `DONOR_POOL_PATH`, in `services/fusion/donors/index.ts`. Every reader (the selector, `pnpm seed:donors`, tests) imports that constant, and none spells out the path itself.
+
+### 2026-12-02 — task 2.1 and production bundling (owner decision)
+
+- `apps/server/src/lib/db.ts` exports the app-wide instances: `db` (Drizzle), `sqlite` (raw better-sqlite3, used by the synchronous LLMRouter) and `dbHandle`. They open `DATABASE_PATH` (default `./data/djr.db`) on first import, or `:memory:` under vitest. `openDb(path)` remains for isolated test databases. Migrations (`lib/migrations.ts`) run whenever a connection opens. Task 2.2's tables are added there, still as `CREATE TABLE IF NOT EXISTS`.
+- The server is bundled for production with **tsup**: `pnpm --filter @djr/server build` typechecks, then emits `apps/server/dist/index.js` (ESM, Node 22, source maps). Workspace packages (`@djr/*`) are bundled in, and npm dependencies stay external (native modules, wasm, ONNX). `start` runs `node dist/index.js`, and `tsx` is used only for `dev` and scripts.
+  - `render.yaml` installs with `NODE_ENV=development` during the build, so devDependencies (tsup, typescript) are present even though the service runs with `NODE_ENV=production`.
+  - `config/models.json` is located by walking up from the module, so it is found from `dist/` too. `MODELS_CONFIG_PATH` overrides this.

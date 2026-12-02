@@ -17,7 +17,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
   - **Affects: packages/shared**
 
 - [ ] 2. Set up SQLite database schema with Drizzle ORM
-  - [ ] 2.1 Create `apps/server/src/lib/db.ts` — initialise the `better-sqlite3` database, wire Drizzle ORM, and export the `db` instance
+  - [x] 2.1 Create `apps/server/src/lib/db.ts` — initialise the `better-sqlite3` database, wire Drizzle ORM, and export the `db` instance
     - Persist to the path set by the `DATABASE_PATH` env variable (default `./data/djr.db`)
     - _Requirements: 8.3_
 

@@ -2,6 +2,8 @@
 // Spec: .kiro/specs/llm-router/design.md § Call Flow. `call()` never throws: every failure
 // path ends in an ExhaustedError that callers turn into an in-world degradation line.
 import { EventEmitter } from 'node:events';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';
 import {
@@ -37,9 +39,22 @@ export const BACKOFF_BASE_MS = 500;
 export const BACKOFF_MAX_MS = 8_000;
 export const DEFAULT_PROMPT_VERSION = 'v1';
 export const DEFAULT_LOCAL_MODEL = 'Xenova/all-MiniLM-L6-v2';
-export const DEFAULT_MODELS_CONFIG = fileURLToPath(
-  new URL('../../../../../config/models.json', import.meta.url),
-);
+/**
+ * config/models.json: MODELS_CONFIG_PATH if set, else the nearest `config/models.json` walking up
+ * from this module — works from src/ under tsx and from the bundled dist/ alike.
+ */
+export const DEFAULT_MODELS_CONFIG = process.env.MODELS_CONFIG_PATH || findUp('config/models.json');
+
+function findUp(relative: string): string {
+  let dir = dirname(fileURLToPath(import.meta.url));
+  for (;;) {
+    const candidate = join(dir, relative);
+    if (existsSync(candidate)) return candidate;
+    const parent = dirname(dir);
+    if (parent === dir) return join(process.cwd(), relative); // reported by the startup error
+    dir = parent;
+  }
+}
 
 export const schemaCorrection = (message: string) =>
   `Your response did not match the required schema. Validation error: ${message}. Please correct your response.`;
