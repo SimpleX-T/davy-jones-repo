@@ -53,7 +53,7 @@ export const EnvSchema = z.object({
   /** Local embeddings fallback model (in-process). */
   XENOVA_MODEL: z.string().default('Xenova/all-MiniLM-L6-v2'),
 
-  /** Bearer secret for /api/admin/*. Admin routes are disabled when unset. */
+  /** Bearer secret for /admin/usage in production (dev needs no auth). Unset in production = 401. */
   ADMIN_SECRET: optionalString,
 
   // GitHub

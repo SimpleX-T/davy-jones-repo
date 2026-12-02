@@ -122,7 +122,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - Return `ExhaustedError` (never throw) when all providers are exhausted
   - _Requirements: 1.1–1.8, 2.6, 3.1–3.6, 4.1–4.6, 5.1–5.4, 6.1–6.6, 7.1–7.5, 8.1–8.7, 9.1–9.6, 10.1–10.4, 11.1–11.5_
 
-- [ ] 13. Add `.env.example` entries for all new LLMRouter environment variables
+- [x] 13. Add `.env.example` entries for all new LLMRouter environment variables
   - Add `GEMINI_API_KEY`, `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `OPENROUTER_API_KEY`, `CUSTOM_BASE_URL`, `CUSTOM_API_KEY` with comments if not already present
   - Add all ten budget ceiling variables: `GEMINI_DAILY_TOKEN_LIMIT`, `GEMINI_DAILY_REQUEST_LIMIT`, `GROQ_DAILY_TOKEN_LIMIT`, `GROQ_DAILY_REQUEST_LIMIT`, `CEREBRAS_DAILY_TOKEN_LIMIT`, `CEREBRAS_DAILY_REQUEST_LIMIT`, `OPENROUTER_DAILY_TOKEN_LIMIT`, `OPENROUTER_DAILY_REQUEST_LIMIT`, `CUSTOM_DAILY_TOKEN_LIMIT`, `CUSTOM_DAILY_REQUEST_LIMIT`
   - Add `ADMIN_SECRET` with a comment explaining dev-mode bypass
