@@ -1460,3 +1460,12 @@ Decided by the product owner: the project moves from 3D models to **2.5D**. The 
 - **Lip-sync.** The analyser output drives the `jaw` bone's rotation and offset instead of a skinned jaw joint. The text-timed fallback is unchanged.
 - **Performance.** The triangle budget no longer applies. The budgets are now under 150 draw calls, no more than about 8 full-screen transparent layers of overdraw, and texture memory under 256 MB.
 - **Assets.** Sprites go under `apps/web/public/assets/sprites/` with `sprites/manifest.json`. Each entry has `id`, `file`, `partType`, `anchor {x,y}` (0–1 from the top-left), `size {w,h}` (world units), `source`, `license`, `attribution` and `lastChecked`.
+
+### 2026-12-02 — owner decisions: narration length and grounding
+
+- **Length caps.** Wreck narration stays capped at **120 words** (Requirement 5.7, `truncateTo120Words`). The longer **175-word** cap in `captain-voice.md` applies only to the **harbor introduction** and to **postmortems**. `captain-voice.md` now states both caps.
+- **Grounding failure policy.** This replaces "if a claim has no supporting evidence, regenerate":
+  1. `groundingCheck` drops each sentence that fails.
+  2. If **more than one** sentence was dropped, **or** less than **60%** of the original length (in words) remains, the narration is regenerated **once**, with the same prompt and cache key, bypassing the cache.
+  3. If the regenerated narration fails the same test, the service falls back to the **deterministic template narration** built from the `Autopsy` (the same path as Requirement 5.6, the exhausted-providers fallback). No further LLM calls are made.
+  4. Only the final text is cached. A template fallback is cached under the same key as an LLM result would be, so a later cold call does not burn quota re-trying a wreck that is known to fail grounding.
