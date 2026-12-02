@@ -258,9 +258,9 @@
       "task": "embeddings",
       "chain": [
         {
-          "provider": "gemini",
-          "model": "text-embedding-004",
-          "contextWindow": 2048,
+          "provider": "local",
+          "model": "Xenova/all-MiniLM-L6-v2",
+          "contextWindow": 256,
           "jsonMode": false,
           "speedClass": "fast"
         }

@@ -2,10 +2,11 @@
 // Spec: .kiro/specs/llm-router/design.md § config/models.json Schema, requirements § 2.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
-import { CONFIGURABLE_PROVIDERS, TASK_NAMES, type ModelConfig, type TaskName } from '@djr/shared';
+import { PROVIDER_NAMES, TASK_NAMES, type ModelConfig, type TaskName } from '@djr/shared';
 
 export const ModelConfigSchema = z.object({
-  provider: z.enum(CONFIGURABLE_PROVIDERS),
+  // `local` (the in-process embeddings model) is allowed only in the `embeddings` chain.
+  provider: z.enum(PROVIDER_NAMES),
   model: z.string().min(1),
   contextWindow: z.number().int().positive(),
   jsonMode: z.boolean(),
@@ -42,8 +43,13 @@ export function loadModelsConfig(configPath: string): Map<TaskName, ModelConfig[
       if (!Array.isArray(t?.chain)) continue;
       for (const m of t.chain as { provider?: unknown }[]) {
         const p = m?.provider;
-        if (typeof p === 'string' && !(CONFIGURABLE_PROVIDERS as readonly string[]).includes(p)) {
+        if (typeof p === 'string' && !(PROVIDER_NAMES as readonly string[]).includes(p)) {
           fail(`unknown provider "${p}" in task "${String(t.task)}"`);
+        }
+        if (p === 'local' && t.task !== 'embeddings') {
+          fail(
+            `provider "local" is only allowed in the "embeddings" task, not "${String(t.task)}"`,
+          );
         }
       }
     }

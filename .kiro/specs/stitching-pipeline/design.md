@@ -813,3 +813,9 @@ Covered by the existing Act III smoke test: connects to `POST /api/stitch` with 
 - **`DonorSelectionSchema` was not defined** in this design, though `StitchEvent` and the `POST /api/stitch` body reference it. Implemented as `{ organ, repoId, cosineDistance (0–2), license, embedding }`.
 - **`StitchSessionSchema`** is the zod mirror of the `stitch_sessions` table: `donorIds` is a parsed `string[]`, `stage` is the enum of the seven stage names from task 11.1, and dates are coerced. `StitchRequestSchema` (exactly 7 donors) was added for task 13.1.
 - `DonorPoolEntrySchema` lives in `packages/shared/src/donor.ts`.
+
+### 2026-12-02 — owner decision: one 384-d embedding space
+
+- Every embedding comes from the **local** `Xenova/all-MiniLM-L6-v2` model, which produces **384** dimensions. There is a single vector space, and no remote embeddings provider is configured. This supersedes the 768 figure in Requirements 2.2 and 2.5 and in this design (§ Data Models, § Embeddings and Property 8). The requirements text is left as written.
+- `EMBEDDING_DIMENSIONS` in `packages/shared/src/embedding.ts` is now `384`. `SkeletonSpec.embedding`, `DonorSpec.embedding` and `DonorPoolEntry.embedding` follow it through `EmbeddingSchema`.
+- **Property 8** now reads: *for any text submitted to the `embeddings` task, the returned vector has exactly 384 elements.* The router enforces this. A vector of any other length is discarded (and logged as `provider_error`), so the space cannot mix. The task 4.2 placeholder embeddings and the task 18 `seed:donors` vectors are therefore 384-d.
