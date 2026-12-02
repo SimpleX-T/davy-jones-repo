@@ -1,0 +1,93 @@
+{
+  "name": "repair — provider 1 opens its circuit, is skipped, then a half-open probe at +121 s closes it",
+  "covers": ["Req 4.2", "Req 4.3", "Req 4.4", "Req 4.5"],
+  "env": { "GEMINI_API_KEY": "fake", "OPENROUTER_API_KEY": "fake" },
+  "chains": {
+    "repair": [
+      {
+        "provider": "gemini",
+        "model": "gemini-1.5-pro",
+        "contextWindow": 2097152,
+        "jsonMode": true,
+        "speedClass": "strong"
+      },
+      {
+        "provider": "openrouter",
+        "model": "deepseek/deepseek-coder-v2-instruct:free",
+        "contextWindow": 131072,
+        "jsonMode": true,
+        "speedClass": "strong"
+      }
+    ]
+  },
+  "providers": {
+    "gemini": {
+      "replies": [
+        { "status": 503 },
+        { "status": 503 },
+        { "status": 503 },
+        { "status": 503 },
+        { "status": 503 },
+        "patched by gemini"
+      ]
+    },
+    "openrouter": { "replies": ["patched by openrouter"] }
+  },
+  "steps": [
+    {
+      "call": { "task": "repair", "prompt": "repair attempt 1" },
+      "expect": {
+        "result": "patched by openrouter",
+        "circuit": { "gemini": "closed" },
+        "newLogRows": [
+          { "provider": "gemini", "outcome": "provider_error" },
+          { "provider": "openrouter", "outcome": "success" }
+        ]
+      }
+    },
+    {
+      "call": { "task": "repair", "prompt": "repair attempt 2" },
+      "expect": { "result": "patched by openrouter", "circuit": { "gemini": "closed" } }
+    },
+    {
+      "call": { "task": "repair", "prompt": "repair attempt 3" },
+      "expect": { "result": "patched by openrouter", "circuit": { "gemini": "closed" } }
+    },
+    {
+      "call": { "task": "repair", "prompt": "repair attempt 4" },
+      "expect": { "result": "patched by openrouter", "circuit": { "gemini": "closed" } }
+    },
+    {
+      "call": { "task": "repair", "prompt": "repair attempt 5" },
+      "expect": {
+        "result": "patched by openrouter",
+        "circuit": { "gemini": "open" },
+        "providerCalls": { "gemini": 5, "openrouter": 5 }
+      }
+    },
+    {
+      "advanceMs": 1000,
+      "call": { "task": "repair", "prompt": "repair attempt 6" },
+      "expect": {
+        "result": "patched by openrouter",
+        "circuit": { "gemini": "open" },
+        "newLogRows": [
+          { "provider": "gemini", "outcome": "circuit_open" },
+          { "provider": "openrouter", "outcome": "success" }
+        ],
+        "providerCalls": { "gemini": 5, "openrouter": 6 }
+      }
+    },
+    {
+      "advanceMs": 121000,
+      "circuitBefore": { "gemini": "half-open" },
+      "call": { "task": "repair", "prompt": "repair attempt 7" },
+      "expect": {
+        "result": "patched by gemini",
+        "circuit": { "gemini": "closed" },
+        "newLogRows": [{ "provider": "gemini", "outcome": "success" }],
+        "providerCalls": { "gemini": 6, "openrouter": 6 }
+      }
+    }
+  ]
+}

@@ -238,33 +238,33 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
     - **Property 10: Embedding dimensionality is consistent per model**
     - **Validates: Requirements 11.4**
 
-- [ ] 22. Create the five integration test fixtures and integration test suite
-  - [ ] 22.1 Create `apps/server/tests/fixtures/llm-router/fixture-01-narration-cache.json`
+- [x] 22. Create the five integration test fixtures and integration test suite
+  - [x] 22.1 Create `apps/server/tests/fixtures/llm-router/fixture-01-narration-cache.json`
     - Scenario: `narration.captain` task; first call hits provider mock returning a string; second call hits cache
     - Fixture must include: task name, prompt, mock provider response, expected cache key derivation inputs (`repoId`, `lastCommitSha`), expected result, expected usage log entries (2 rows: one `success` provider call, one `cache_hit = true`)
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 10.1, 10.4_
 
-  - [ ] 22.2 Create `apps/server/tests/fixtures/llm-router/fixture-02-schema-retry.json`
+  - [x] 22.2 Create `apps/server/tests/fixtures/llm-router/fixture-02-schema-retry.json`
     - Scenario: `diagnosis` task with a zod schema; provider returns invalid JSON on attempt 1, valid JSON on attempt 2 (retry)
     - Fixture must include: task, schema shape, first mock response (invalid), second mock response (valid), expected result, expected log entries (2 rows for the two attempts at the same provider, final outcome `success`)
     - _Requirements: 7.3, 7.4_
 
-  - [ ] 22.3 Create `apps/server/tests/fixtures/llm-router/fixture-03-fallback-chain.json`
+  - [x] 22.3 Create `apps/server/tests/fixtures/llm-router/fixture-03-fallback-chain.json`
     - Scenario: `codegen` task; provider 1 returns HTTP 500, provider 2 returns HTTP 429, provider 3 returns HTTP 200 with valid JSON
     - Fixture must include: three mock providers with their responses, expected `triedProviders` order, expected backoff invocations, final result
     - _Requirements: 3.1, 3.3, 5.2_
 
-  - [ ] 22.4 Create `apps/server/tests/fixtures/llm-router/fixture-04-budget-exhausted.json`
+  - [x] 22.4 Create `apps/server/tests/fixtures/llm-router/fixture-04-budget-exhausted.json`
     - Scenario: `fusion.plan` task; all providers have `tokensUsed = dailyTokenLimit` for today
     - Fixture must include: budget state for each provider, expected `ExhaustedError('budget_exceeded')`, expected log entries (one `budget_exceeded` row per provider)
     - _Requirements: 9.3, 9.4, 9.5, 10.3_
 
-  - [ ] 22.5 Create `apps/server/tests/fixtures/llm-router/fixture-05-circuit-breaker.json`
+  - [x] 22.5 Create `apps/server/tests/fixtures/llm-router/fixture-05-circuit-breaker.json`
     - Scenario: `repair` task; provider 1 accumulates 5 consecutive failures (circuit opens); next call skips provider 1; at t+121s the half-open probe succeeds and circuit closes
     - Fixture must include: failure sequence, timing offsets for the half-open transition, expected circuit state at each step, expected log entries
     - _Requirements: 4.2, 4.3, 4.4, 4.5_
 
-  - [ ] 22.6 Write the integration test suite consuming all five fixtures (`apps/server/tests/llm-router.integration.test.ts`)
+  - [x] 22.6 Write the integration test suite consuming all five fixtures (`apps/server/tests/llm-router.integration.test.ts`)
     - Load each fixture, set up mocked providers and an in-memory SQLite DB, run the full `call()` pipeline, assert expected results and log entries
     - All five fixtures must pass with zero real HTTP calls
     - _Requirements: 12.7_
