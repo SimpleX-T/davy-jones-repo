@@ -1,12 +1,14 @@
 {
   "version": "v1",
-  "hooks": [{
-    "name": "Eval narration grounding on script or voice changes",
-    "trigger": "PostFileSave",
-    "matcher": "apps/server/src/narration/|\\.kiro/steering/captain-voice\\.md",
-    "action": {
-      "type": "command",
-      "command": "cd /home/devtochukwu/Documents/C.O.D.E/djr && pnpm eval:grounding 2>&1"
+  "hooks": [
+    {
+      "name": "Eval narration grounding on script or voice changes",
+      "trigger": "PostFileSave",
+      "matcher": "apps/server/src/(.*/)?narration/|\\.kiro/steering/captain-voice\\.md",
+      "action": {
+        "type": "command",
+        "command": "cd /home/devtochukwu/Documents/C.O.D.E/djr && pnpm eval:grounding 2>&1"
+      }
     }
-  }]
+  ]
 }
