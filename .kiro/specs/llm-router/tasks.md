@@ -175,20 +175,20 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - [x]* 17.7 Test: no rate-limit headers means provider is not pre-emptively skipped
     - _Requirements: 5.4_
 
-- [ ] 18. Write unit tests for schema validation and caching
-  - [ ] 18.1 Test: schema failure on first attempt triggers exactly one retry with the validation error message appended to the prompt
+- [x] 18. Write unit tests for schema validation and caching
+  - [x] 18.1 Test: schema failure on first attempt triggers exactly one retry with the validation error message appended to the prompt
     - _Requirements: 7.3_
-  - [ ]* 18.2 Test: second schema failure logs `schema_failure` outcome and falls through to the next provider
+  - [x]* 18.2 Test: second schema failure logs `schema_failure` outcome and falls through to the next provider
     - _Requirements: 7.4_
-  - [ ]* 18.3 Test: cache hit returns stored result without calling any provider
+  - [x]* 18.3 Test: cache hit returns stored result without calling any provider
     - _Requirements: 8.2_
-  - [ ]* 18.4 Test: `bypassCache = true` calls the provider even when a cache entry exists; overwrites the entry with the new result
+  - [x]* 18.4 Test: `bypassCache = true` calls the provider even when a cache entry exists; overwrites the entry with the new result
     - _Requirements: 8.6_
-  - [ ]* 18.5 Test: budget ceiling exceeded causes the provider to be skipped
+  - [x]* 18.5 Test: budget ceiling exceeded causes the provider to be skipped
     - _Requirements: 9.3_
-  - [ ]* 18.6 Test: all providers budget-exhausted returns `ExhaustedError('budget_exceeded')`
+  - [x]* 18.6 Test: all providers budget-exhausted returns `ExhaustedError('budget_exceeded')`
     - _Requirements: 9.5_
-  - [ ]* 18.7 Test: a cache-hit call logs one `UsageLogRow` with `cache_hit = true`, `latency_ms = 0`, `outcome = 'success'`
+  - [x]* 18.7 Test: a cache-hit call logs one `UsageLogRow` with `cache_hit = true`, `latency_ms = 0`, `outcome = 'success'`
     - _Requirements: 10.4_
 
 - [ ] 19. Write unit tests for startup validation and embeddings
