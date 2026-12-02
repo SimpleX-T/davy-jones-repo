@@ -1,19 +1,54 @@
 // pnpm assets:optimize — called by .kiro/hooks/asset-optimize.json whenever a .glb/.gltf lands
-// under apps/web/public/assets/. Pipeline per .kiro/steering/art-direction.md § Asset Pipeline:
-//   dedup → prune → resample → meshopt (geometry). KTX2 needs `toktx` on PATH and is skipped
-//   (with a warning) when it is absent. Then every model is checked against manifest.json.
-// Idempotent: files already carrying EXT_meshopt_compression are re-read and re-written safely.
+// under apps/web/public/assets/.
+//
+// 1. Sprites (2.5D art direction, 2026-12-02 — see docs/VISION.md § 9): validate
+//    sprites/manifest.json against the shared schema, check every listed file exists, and report
+//    sprite files that are not in the manifest and body parts that still use placeholders.
+// 2. glTF (any that still appear): dedup → prune → resample → meshopt. KTX2 needs `toktx` on PATH
+//    and is skipped with a warning when absent. Every model is checked against manifest.json.
+// Idempotent: re-running changes nothing that is already processed.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, meshopt, prune, resample } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+import { BODY_PARTS, SpriteManifestSchema } from '../apps/web/src/lib/sprite-manifest';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ASSETS = join(ROOT, 'apps/web/public/assets');
 const MANIFEST = join(ASSETS, 'manifest.json');
+const SPRITES = join(ASSETS, 'sprites');
+const SPRITE_MANIFEST = join(SPRITES, 'manifest.json');
+
+/** Returns false when the sprite manifest is invalid or points at missing files. */
+function checkSprites(): boolean {
+  const parsed = SpriteManifestSchema.safeParse(JSON.parse(readFileSync(SPRITE_MANIFEST, 'utf8')));
+  if (!parsed.success) {
+    for (const i of parsed.error.issues)
+      console.error(`[sprites] manifest: ${i.path.join('.')}: ${i.message}`);
+    return false;
+  }
+  let ok = true;
+  const listed = new Set(parsed.data.map((e) => e.file));
+  for (const e of parsed.data) {
+    if (!existsSync(join(SPRITES, e.file))) {
+      console.error(`[sprites] ${e.id}: file not found: ${e.file}`);
+      ok = false;
+    }
+  }
+  const files = walk(SPRITES)
+    .filter((p) => /\.(png|webp)$/i.test(p))
+    .map((p) => relative(SPRITES, p).split('\\').join('/'));
+  for (const f of files)
+    if (!listed.has(f)) console.warn(`[sprites] not in manifest (no credits): ${f}`);
+  const covered = new Set(parsed.data.map((e) => e.partType));
+  const bare = BODY_PARTS.filter((p) => !covered.has(p));
+  if (bare.length) console.log(`[sprites] placeholders in use for body parts: ${bare.join(', ')}`);
+  console.log(`[sprites] ${parsed.data.length} manifest entr(ies), ${files.length} sprite file(s)`);
+  return ok;
+}
 
 interface ManifestEntry {
   id: string;
@@ -41,6 +76,7 @@ function hasToktx(): boolean {
 }
 
 async function main() {
+  const spritesOk = checkSprites();
   const models = walk(ASSETS).filter((p) => /\.(glb|gltf)$/i.test(p));
   const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8')) as ManifestEntry[];
 
@@ -99,6 +135,7 @@ async function main() {
   console.log(
     `[assets] ${models.length} model(s), ${manifest.length} manifest entr(ies), ${added} added`,
   );
+  if (!spritesOk) process.exit(1);
 }
 
 main().catch((err: unknown) => {

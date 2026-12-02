@@ -46,9 +46,18 @@ render.yaml       Render Blueprint (API with persistent disk + static site)
 
 ## Assets
 
-Every asset is credited in `apps/web/public/assets/manifest.json`. Missing assets render as
-placeholders with correct scale and pivot. **Currently missing: all of them** (milestone 1 has no
-models yet).
+The art direction is 2.5D (`docs/VISION.md` § 9): parallax sprite layers, a shader water plane, fog,
+particles, and cut-out puppets on a shared 2D bone rig animated with GSAP.
+
+- Sprites live in `apps/web/public/assets/sprites/`. They are credited in `sprites/manifest.json`, one entry each with `id`, `file`, `partType`, `bone` (for paper-doll layers), `anchor` (pivot, 0–1 from the top-left), `size` (world units), `source`, `license`, `attribution` and `lastChecked`.
+- Other assets (audio, textures) are credited in `apps/web/public/assets/manifest.json`.
+- `pnpm assets:optimize` validates both manifests and lists placeholders still in use.
+
+Any sprite not in the manifest renders as a coloured placeholder shape with the correct size and
+pivot, and is logged as `[MISSING ASSET <id>]`.
+
+**Currently missing: all of them.** Every puppet part (`head/base`, `torso/base`, …) and every
+harbour layer is a placeholder.
 
 ## Deployment
 
