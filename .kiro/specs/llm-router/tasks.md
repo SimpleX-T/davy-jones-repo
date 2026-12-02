@@ -88,7 +88,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
     - Same structure; base URL and key come from `CUSTOM_BASE_URL` and `CUSTOM_API_KEY` env vars
     - _Requirements: 1.1, 1.2, 1.7_
 
-- [ ] 9. Implement budget guard helpers in `apps/server/src/services/llm/budget.ts`
+- [x] 9. Implement budget guard helpers in `apps/server/src/services/llm/budget.ts`
   - Export `BudgetGuard` class taking a `BetterSqlite3.Database`
   - Implement `isExhausted(provider: ProviderName, estimatedTokens: number): boolean` — reads today's UTC row from `llm_budget_state`; returns `true` if `tokensUsed + estimatedTokens > dailyTokenLimit` (when limit is set) or `requestsUsed + 1 > dailyRequestLimit` (when limit is set)
   - Implement `record(provider: ProviderName, inputTokens: number, outputTokens: number): void` — upserts today's row, incrementing both counters
