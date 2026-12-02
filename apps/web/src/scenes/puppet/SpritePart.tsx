@@ -1,7 +1,8 @@
-import { useMemo } from 'react';
-import { DoubleSide } from 'three';
+import { useEffect, useMemo } from 'react';
+import { DoubleSide, PlaneGeometry, type ShaderMaterial } from 'three';
 import { anchorOffset } from '@/lib/sprite-manifest';
 import { useSprite } from '@/lib/sprites';
+import { createGhostMaterial, type GhostUniforms } from '@/scenes/characters/ghost-material';
 import { placeholderGeometry } from './placeholder';
 import type { PlaceholderShape } from './rig';
 
@@ -16,6 +17,21 @@ export interface SpritePartProps {
   lit?: boolean;
   fog?: boolean;
   opacity?: number;
+  /** Render with the sprite ghost shader, driven by the puppet's shared uniforms. */
+  ghost?: GhostUniforms;
+  rotation?: number;
+}
+
+const ghostPlanes = new Map<string, PlaneGeometry>();
+function ghostPlane(w: number, h: number): PlaneGeometry {
+  const key = `${w.toFixed(3)}:${h.toFixed(3)}`;
+  let g = ghostPlanes.get(key);
+  if (!g) {
+    // Subdivided so the wobble has vertices to move.
+    g = new PlaneGeometry(w, h, 4, 8);
+    ghostPlanes.set(key, g);
+  }
+  return g;
 }
 
 /**
@@ -31,10 +47,13 @@ export function SpritePart({
   lit = true,
   fog = true,
   opacity = 1,
+  ghost,
+  rotation = 0,
 }: SpritePartProps) {
   const sprite = useSprite(id);
-  const finalSize = sprite.status === 'ready' ? sprite.entry.size : size;
-  const finalAnchor = sprite.status === 'ready' ? sprite.entry.anchor : anchor;
+  const ready = sprite.status === 'ready';
+  const finalSize = ready ? sprite.entry.size : size;
+  const finalAnchor = ready ? sprite.entry.anchor : anchor;
   const [ox, oy] = anchorOffset(finalAnchor, finalSize);
 
   const placeholderGeo = useMemo(
@@ -42,7 +61,35 @@ export function SpritePart({
     [placeholder.shape, placeholder.seed, size.w, size.h],
   );
 
-  if (sprite.status === 'ready') {
+  const texture = ready ? sprite.texture : null;
+  const ghostMat = useMemo<ShaderMaterial | null>(
+    () =>
+      ghost
+        ? createGhostMaterial(ghost, {
+            map: texture,
+            color: texture ? '#ffffff' : placeholder.color,
+            halfSize: [finalSize.w / 2, finalSize.h / 2],
+          })
+        : null,
+    [ghost, texture, placeholder.color, finalSize.w, finalSize.h],
+  );
+  useEffect(() => () => ghostMat?.dispose(), [ghostMat]);
+  if (ghostMat) ghostMat.uniforms.u_partOpacity!.value = opacity;
+
+  if (ghostMat) {
+    return (
+      <mesh
+        position={[ox, oy, 0]}
+        rotation-z={rotation}
+        renderOrder={renderOrder}
+        geometry={ready ? ghostPlane(finalSize.w, finalSize.h) : placeholderGeo}
+        material={ghostMat}
+        userData={ready ? undefined : { placeholder: id ?? true }}
+      />
+    );
+  }
+
+  if (ready) {
     const common = {
       map: sprite.texture,
       transparent: true,
@@ -53,7 +100,7 @@ export function SpritePart({
       opacity,
     } as const;
     return (
-      <mesh position={[ox, oy, 0]} renderOrder={renderOrder}>
+      <mesh position={[ox, oy, 0]} rotation-z={rotation} renderOrder={renderOrder}>
         <planeGeometry args={[finalSize.w, finalSize.h]} />
         {lit ? (
           <meshStandardMaterial {...common} roughness={0.9} />
@@ -68,6 +115,7 @@ export function SpritePart({
   return (
     <mesh
       position={[ox, oy, 0]}
+      rotation-z={rotation}
       renderOrder={renderOrder}
       geometry={placeholderGeo}
       userData={{ placeholder: id ?? true }}

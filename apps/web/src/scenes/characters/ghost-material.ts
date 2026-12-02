@@ -72,6 +72,8 @@ export interface GhostPartOptions {
   map: Texture | null;
   color: string;
   halfSize: [number, number];
+  /** Per-layer opacity on top of the puppet's shared opacity. */
+  opacity?: number;
 }
 
 /** One sprite-plane material bound to the puppet's shared uniforms. */
@@ -91,6 +93,7 @@ export function createGhostMaterial(shared: GhostUniforms, part: GhostPartOption
       u_color: { value: new Color(part.color) },
       u_halfSize: { value: new Vector2(...part.halfSize) },
       u_rimWidth: { value: 0.012 },
+      u_partOpacity: { value: part.opacity ?? 1 },
     },
   });
 }

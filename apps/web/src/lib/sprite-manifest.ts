@@ -36,11 +36,13 @@ export type BodyPart = (typeof BODY_PARTS)[number];
 /** Paper-doll layers stacked on a body part, in draw order (back → front). */
 export const LAYER_KINDS = [
   'outfit',
+  'face',
   'hair',
   'facialHair',
   'accessory',
   'rank',
   'condition',
+  'graft',
   'suture',
 ] as const;
 export type LayerKind = (typeof LAYER_KINDS)[number];

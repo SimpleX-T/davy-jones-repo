@@ -15,6 +15,7 @@ uniform vec3 u_tintColor;      // desaturated cold blue-green
 uniform float u_tintStrength;  // how far outfit colours are pulled to the tint
 uniform float u_darken;        // crew silhouettes: 1 = flat dark cut-out
 uniform float u_rimWidth;      // UV offset for the alpha-edge samples
+uniform float u_partOpacity;   // per-layer opacity
 
 varying vec2 v_uv;
 varying vec2 v_local;
@@ -42,7 +43,7 @@ void main() {
   vec3 tinted = mix(base.rgb, lum * u_tintColor * 1.6, u_tintStrength);
   tinted = mix(tinted, vec3(0.02, 0.05, 0.06), u_darken);
   vec3 colour = tinted + u_rimColor * rim * (u_rimIntensity * 4.0);
-  float alpha = base.a * u_opacity * mix(1.0, 0.85 + 0.15 * rim, 1.0 - u_darken);
+  float alpha = base.a * u_opacity * u_partOpacity * mix(1.0, 0.85 + 0.15 * rim, 1.0 - u_darken);
 
   gl_FragColor = vec4(colour, alpha);
   #include <tonemapping_fragment>

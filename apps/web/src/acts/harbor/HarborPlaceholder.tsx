@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { ParallaxLayer } from '@/scenes/environments/ParallaxLayer';
 import { Motes } from '@/scenes/environments/Motes';
 import { WaterPlane } from '@/scenes/environments/WaterPlane';
-import { Puppet } from '@/scenes/puppet/Puppet';
+import { Captain } from '@/scenes/characters/Captain';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 // Placeholder 2.5D harbour: Act I is not specced yet (milestone 6). It exercises the sprite
@@ -67,7 +67,7 @@ export function HarborPlaceholder() {
         lit
         renderOrder={0}
       />
-      <Puppet position={[0.4, -0.02, 2.5]} scale={0.95} reducedMotion={reducedMotion} />
+      <Captain position={[0.4, -0.02, 2.5]} scale={0.95} reducedMotion={reducedMotion} />
 
       <Motes reducedMotion={reducedMotion} />
     </>

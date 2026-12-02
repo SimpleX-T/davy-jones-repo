@@ -94,37 +94,37 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
     - When `prefers-reduced-motion` is active, set `u_driftAmplitude` to `0.0` before first render
     - _Requirements: 8.2, 8.4, 8.6_
 
-- [ ] 5. Shared_Rig skeleton and body-part conventions
+- [x] 5. Shared_Rig skeleton and body-part conventions
   - Create the skeleton placeholder file at `apps/web/public/assets/models/characters/skeleton-base.glb` (BoxGeometry stub documented in manifest with correct pivot)
   - Add the `skeleton-base` and body-part naming convention (`head-{variant}.glb`, `torso-{variant}.glb`, `arm-l-{variant}.glb`, `arm-r-{variant}.glb`, `leg-l-{variant}.glb`, `leg-r-{variant}.glb`) to `apps/web/public/assets/manifest.json`
   - Log any missing entries to the console following the `[MISSING ASSET <variant-id>]` pattern
   - _Requirements: 6.1, 6.2_
 
-- [ ] 6. Character_Renderer component
-  - [ ] 6.1 Implement asset manifest lookup and fallback in `apps/web/src/scenes/characters/Character.tsx`
+- [x] 6. Character_Renderer component
+  - [x] 6.1 Implement asset manifest lookup and fallback in `apps/web/src/scenes/characters/Character.tsx`
     - Import `manifest.json` and implement `resolveVariant(variantId)` that returns the file path or triggers the Wanderer/Deckhand/no-condition fallback
     - Call `onMissingAsset(variantId)` and log `[MISSING ASSET <variantId>]` for any missing entry
     - _Requirements: 6.4, 6.5_
 
-  - [ ] 6.2 Implement shared rig body-part loading and skinned mesh binding
+  - [x] 6.2 Implement shared rig body-part loading and skinned mesh binding
     - Use `useGLTF` to load each body-part GLB; share the skeleton across all parts by matching bone names
     - Render head, torso, left arm, right arm, left leg, right leg as separate `SkinnedMesh` objects bound to the shared skeleton
     - Accept `bodyPartOverrides?: BodyPartOverride[]` and load the donor's mesh for any overridden part
     - _Requirements: 6.2, 6.3_
 
-  - [ ] 6.3 Apply Ghost_Material, rank decoration, and condition mesh
+  - [x] 6.3 Apply Ghost_Material, rank decoration, and condition mesh
     - Apply `createGhostMaterial(traits.vertexDriftFrequency)` to all body-part meshes when `isVoyager` is true
     - Tick ghost material every frame with `tickGhostMaterial` inside a `useFrame` callback
     - Load and position the rank decoration mesh and optional condition mesh from the manifest
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
-  - [ ] 6.4 Implement crew silhouettes
+  - [x] 6.4 Implement crew silhouettes
     - Render `traits.crewSilhouettes` ghost mesh instances using `THREE.InstancedMesh` positioned at the five `SILHOUETTE_OFFSETS`
     - Set opacity to 0.25 for counts 1–4 and 0.35 for count 5
     - For count 5, apply the hip-bone sway animation in a `useFrame` callback (`Math.sin(t * 0.4 + i * 1.1) * 0.04` on `Hips.rotation.z`)
     - _Requirements: 9.1, 9.2, 9.3, 9.4_
 
-- [ ] 7. Captain component
+- [x] 7. Captain component
   - Implement `apps/web/src/scenes/characters/Captain.tsx`
   - Load Captain's fixed hero meshes onto the shared rig; wire idle, gesture (pointing, shrugging, waving), talking, and laugh AnimationClips
   - Implement `useLipSync(audioBuffer)` using `AudioContext` + `AnalyserNode` (fftSize 256, RMS from bins 2–20, clamped 0–1)
