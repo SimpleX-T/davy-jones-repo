@@ -196,24 +196,24 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Test evidence generation from startup fields
 
 - [ ] 11. Wire together public API and add validation
-  - [ ] 11.1 Create `packages/autopsy/src/index.ts` with `runAutopsy()` function
+  - [x] 11.1 Create `packages/autopsy/src/index.ts` with `runAutopsy()` function
     - Call `collectSignals()` → `checkDeadGate()` → `evaluateRules()` → `buildAutopsy()`
     - Validate output with `AutopsySchema.safeParse()`
     - Throw `AutopsyValidationError` on schema failure
     - Return `NotDead` result if dead gate fails
     - _Requirements: 9.1, 9.2_
   
-  - [ ] 11.2 Add `runAutopsyFromStartup()` function
+  - [x] 11.2 Add `runAutopsyFromStartup()` function
     - Call `adaptStartupRecord()` → `buildAutopsy()`
     - Validate with schema
     - _Requirements: 7.1_
   
-  - [ ] 11.3 Add `runAutopsyFromSignals()` pure function for testing
+  - [x] 11.3 Add `runAutopsyFromSignals()` pure function for testing
     - Accept pre-built `RepoSignals` → `checkDeadGate()` → `evaluateRules()` → `buildAutopsy()`
     - Skip network layer entirely
     - _Requirements: 5.1_
   
-  - [ ] 11.4 Export all public types and schemas
+  - [x] 11.4 Export all public types and schemas
     - Export `Cause`, `Autopsy`, `Evidence`, `NotDead`, `AutopsyResult`, `RepoSignals`, `StartupRecord`
     - Re-export schemas from `@djr/shared`
   
