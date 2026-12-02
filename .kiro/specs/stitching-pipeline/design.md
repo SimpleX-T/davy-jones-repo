@@ -819,3 +819,7 @@ Covered by the existing Act III smoke test: connects to `POST /api/stitch` with 
 - Every embedding comes from the **local** `Xenova/all-MiniLM-L6-v2` model, which produces **384** dimensions. There is a single vector space, and no remote embeddings provider is configured. This supersedes the 768 figure in Requirements 2.2 and 2.5 and in this design (§ Data Models, § Embeddings and Property 8). The requirements text is left as written.
 - `EMBEDDING_DIMENSIONS` in `packages/shared/src/embedding.ts` is now `384`. `SkeletonSpec.embedding`, `DonorSpec.embedding` and `DonorPoolEntry.embedding` follow it through `EmbeddingSchema`.
 - **Property 8** now reads: *for any text submitted to the `embeddings` task, the returned vector has exactly 384 elements.* The router enforces this. A vector of any other length is discarded (and logged as `provider_error`), so the space cannot mix. The task 4.2 placeholder embeddings and the task 18 `seed:donors` vectors are therefore 384-d.
+
+### 2026-12-02 — owner decision: donor pool location
+
+- The donor pool lives at `apps/server/src/services/fusion/donors/pool.json`, next to the selector and `cosine-distance.ts`. This applies to task 4.2 and `structure.md`'s `services/donors/pool.json`. Its path is a **single exported constant**, `DONOR_POOL_PATH`, in `services/fusion/donors/index.ts`. Every reader (the selector, `pnpm seed:donors`, tests) imports that constant, and none spells out the path itself.
