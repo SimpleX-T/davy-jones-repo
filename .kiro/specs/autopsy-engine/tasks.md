@@ -146,7 +146,7 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. Implement rule evaluator engine
-  - [ ] 8.1 Create `packages/autopsy/src/engine.ts` with `evaluateRules()` function
+  - [x] 8.1 Create `packages/autopsy/src/engine.ts` with `evaluateRules()` function
     - Iterate rules in priority order (0-8)
     - Assign first match as primary cause
     - Collect all subsequent matches as contributing factors
