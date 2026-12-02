@@ -182,15 +182,15 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - **Property 7: Hash is 16-char hex** - format validation
     - **Validates: Requirements 4.3, 4.4, 10.6, 4.1, 10.3, 4.6, 7.5**
 
-- [ ] 10. Implement startup adapter
-  - [ ] 10.1 Create `packages/autopsy/src/startup-adapter.ts` with `adaptStartupRecord()` function
+- [x] 10. Implement startup adapter
+  - [x] 10.1 Create `packages/autopsy/src/startup-adapter.ts` with `adaptStartupRecord()` function
     - Map known cause strings to `Cause` enum values
     - Default to `Storm` with `confidence: 'low'` for unknown causes
     - Build evidence from name, pitch, years, notes, sources
     - Compute hash as `sha256(name + ":" + years).slice(0, 16)`
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
   
-  - [ ]* 10.2 Write unit tests for startup adapter
+  - [x]* 10.2 Write unit tests for startup adapter
     - Test each known cause string maps correctly
     - Test unknown cause defaults to Storm
     - Test evidence generation from startup fields
