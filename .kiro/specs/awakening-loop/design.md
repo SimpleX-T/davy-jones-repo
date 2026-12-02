@@ -1047,3 +1047,21 @@ Decided by the product owner: characters are cut-out puppets (separate PNG body 
   - `speaking`: idle sway with the jaw driven by audio amplitude.
 - Ascending-only transitions (`transitionMilestone`) and the `data-milestone` attribute are unchanged. A new timeline starts only when the milestone advances.
 - **Jaw (Req 7.8).** Lip-sync rotates the puppet's `jaw` bone from the analyser output, with the text-timed fallback.
+
+### 2026-12-03 — web client: Act IV (tasks 10.1, 11, 13–16)
+
+- **Sandbox runner (task 10).**
+  - `SandpackRunner` uses `@codesandbox/sandpack-client` in a hidden iframe instead of `sandpack-react`'s `useSandpack`, so it can run without rendering a visible preview.
+    - Bundler errors, uncaught exceptions and console errors come from Sandpack's message channel.
+    - The preview is cross-origin, so the DOM cannot be inspected. The smoke check is "compiled and running with no crash", and the **interaction check is reported in `captureUnavailable`** (`interactionCheck`) rather than faked. That is why task 10.2 stays unticked.
+    - The first-words fallback to the DOM title is therefore not available with Sandpack.
+  - **WebContainers (10.3) is not built.** `createSandboxRunner('webcontainers')` returns a runner that reports every category as unavailable and logs `[NOT BUILT]`.
+- **Mock mode.** The fixture awakening is scripted, so the client does not run the sandbox each round. It logs that it skipped the runs; add `?sandbox` to run them anyway. Against the real server (`VITE_MOCK_API=false`), every `round_started` runs the sandbox and POSTs the `ErrorBundle` to `/api/awaken/errors`.
+- **Lost connection.** When the stream drops and five reconnects fail, the consumer reports `lost`. The act treats that as a failure with a captain line; it does not invent an `awakening_failed` event, whose reasons are a closed enum.
+- **Creature data.** Traits, donors and runtime come from `GET /api/creature/:id`, which the act calls on entry, so `/lab/:sessionId/awakening/:creatureId` links work directly.
+- **Staging.**
+  - The awakening reuses the lab environment, with the creature lying on the operating slab.
+  - `data-milestone` (and `data-status`) sit on the act's root `<div>`, because R3F objects cannot carry DOM attributes.
+  - The grade warms from cold to warm as milestones advance (`fxLive.warmth`), with a chromatic-aberration baseline of 0.003.
+- **Creature voice.** The creature's voice is higher and slower than the captain's (pitch 1.35, rate 0.72), following `creature-voice.md`. Task 15 says "lower pitch"; the steering file wins.
+

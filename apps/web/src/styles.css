@@ -600,3 +600,62 @@ kbd {
     animation: none;
   }
 }
+
+/* ── Awakening HUD ────────────────────────────────────────────────────── */
+.awaken-hud {
+  position: fixed;
+  top: calc(7vh + 0.8rem);
+  left: 1.2rem;
+  display: grid;
+  gap: 0.15rem;
+  z-index: 8;
+  font-family: ui-monospace, monospace;
+  text-shadow: 0 1px 4px #000;
+}
+.awaken-hud__round {
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+.awaken-hud__milestone {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+.awaken-hud__conn {
+  color: #ffb080;
+  font-size: 0.8rem;
+}
+.first-words {
+  position: fixed;
+  top: calc(7vh + 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: min(40rem, 90vw);
+  text-align: center;
+  font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+  color: #fff6e8;
+  text-shadow:
+    0 0 24px rgba(255, 220, 160, 0.55),
+    0 2px 8px #000;
+  z-index: 8;
+  animation: first-words 1.6s ease-out both;
+}
+.first-words small {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e0c090;
+}
+@keyframes first-words {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .first-words {
+    animation: none;
+  }
+}

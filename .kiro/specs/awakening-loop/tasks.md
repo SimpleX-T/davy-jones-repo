@@ -133,7 +133,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
     - _Requirements: 9.2, 9.4_
 
 - [ ] 10. Implement the client `SandboxRunner` abstraction
-  - [ ] 10.1 Create `apps/web/src/acts/awakening/SandboxRunner.ts`
+  - [x] 10.1 Create `apps/web/src/acts/awakening/SandboxRunner.ts`
     - Define `BundlerError`, `RuntimeException`, `ConsoleEntry`, `SmokeCheckResult`, `InteractionCheckResult`, `SandboxRunResult` interfaces matching the design
     - Define `SandboxRunner` interface with `load`, `boot`, `runSmokeCheck`, `runInteractionCheck`, `collectResult`, and `dispose` methods
     - Implement `createSandboxRunner(runtime: 'sandpack' | 'webcontainers'): SandboxRunner` factory — imports and instantiates the correct concrete class
@@ -155,14 +155,14 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
     - `collectResult()` — subscribes to WebContainers stdout/stderr for bundler and runtime errors; also monitors the preview frame for client-side errors
     - _Requirements: 1.2, 1.3, 2.1–2.7_
 
-- [ ] 11. Implement `ErrorCapturePipeline` and `FirstWordsExtractor`
-  - [ ] 11.1 Create `apps/web/src/acts/awakening/ErrorCapturePipeline.ts`
+- [x] 11. Implement `ErrorCapturePipeline` and `FirstWordsExtractor`
+  - [x] 11.1 Create `apps/web/src/acts/awakening/ErrorCapturePipeline.ts`
     - Implement `collect(runResult: SandboxRunResult, round: number): ErrorBundle` — maps `SandboxRunResult` fields into an `ErrorBundle` matching the shared schema
     - If a capture category was unavailable (reported in `runResult.captureUnavailable`), include the category name in `errorBundle.captureUnavailable` rather than silently omitting it
     - Produce an empty-arrays `ErrorBundle` (not null) when the sandbox run is clean
     - _Requirements: 2.1–2.7_
 
-  - [ ] 11.2 Create `apps/web/src/acts/awakening/FirstWordsExtractor.ts`
+  - [x] 11.2 Create `apps/web/src/acts/awakening/FirstWordsExtractor.ts`
     - Implement `extractFirstWords(runResult: SandboxRunResult): string`
     - Primary: return the first non-empty line of `runResult.firstOutput`
     - Fallback (after 10-second wait with no output): return the page `<title>` text or the `innerText` of the first visible DOM text node
@@ -170,7 +170,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
     - Never pass the string through the LLM or any transformation that could alter content
     - _Requirements: 8.1–8.5_
 
-  - [ ]* 11.3 Write unit tests for `FirstWordsExtractor`
+  - [x]* 11.3 Write unit tests for `FirstWordsExtractor`
     - Multi-line string with leading blank lines — returns the first non-empty line
     - Single-line string — returns it verbatim (up to 200 chars)
     - String longer than 200 characters — truncated at word boundary, no mid-word cut
@@ -181,7 +181,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
 - [ ] 12. Checkpoint — run `vitest --run` and confirm all current tests pass
   - Ensure all tests pass. Ask the user if questions arise.
 
-- [ ] 13. Implement `AwakeningEventConsumer` and client SSE connection
+- [x] 13. Implement `AwakeningEventConsumer` and client SSE connection
   - Create `apps/web/src/acts/awakening/AwakeningEventConsumer.ts`
   - Open an SSE connection to `POST /api/awaken` with `{ creatureId, sessionId }` and track the `Last-Event-ID` from each received event
   - Parse each incoming `data:` line through `AwakeningEventSchema.parse()` — log and skip events that fail validation
@@ -190,7 +190,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
   - After each `SandboxRunResult` is ready, POST the error bundle to `POST /api/awaken/errors` via the shared API client
   - _Requirements: 9.1, 9.2, 9.4, 10.8_
 
-- [ ] 14. Implement `CreatureAnimator` R3F milestone state machine
+- [x] 14. Implement `CreatureAnimator` R3F milestone state machine
   - Create `apps/web/src/acts/awakening/components/CreatureAnimator.tsx`
   - Maintain `currentMilestone: AwakeningMilestone | null` in component state
   - Use the imported `MILESTONE_ORDER` constant and `transitionMilestone` function from the server-side `milestone.ts` (or a re-exported copy in `packages/shared`) to enforce ascending-only transitions
@@ -199,7 +199,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
   - On `speaking` milestone, drive the creature's jaw via the TTS audio analyser node; fall back to text-timed jaw animation when amplitude data is unavailable
   - _Requirements: 6.7, 6.8, 7.7, 7.8_
 
-- [ ] 15. Implement `AwakeningHUD`
+- [x] 15. Implement `AwakeningHUD`
   - Create `apps/web/src/acts/awakening/components/AwakeningHUD.tsx`
   - Display current round counter (`Round X / Y`) and current milestone label
   - Render creature narration subtitles when a `creature_narration` event arrives — suppress display when `text` is empty
@@ -207,7 +207,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
   - Show a "Retry with different donors" prompt when `awakening_capped` event is received
   - _Requirements: 5.4, 7.6, 7.7_
 
-- [ ] 16. Compose `Awakening.tsx` top-level act component
+- [x] 16. Compose `Awakening.tsx` top-level act component
   - Create `apps/web/src/acts/awakening/Awakening.tsx`
   - Accept `creatureId` and `sessionId` props; instantiate `AwakeningEventConsumer`, `createSandboxRunner`, and pass the sandbox runner to the sandbox component
   - Wire `round_started` events: load new file set into the sandbox via `runner.load()`, boot/reload, run smoke and interaction checks, collect results, POST error bundle

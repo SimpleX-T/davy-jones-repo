@@ -8,11 +8,13 @@ const Harbor = lazy(() => import('@/acts/harbor/Harbor'));
 const Voyage = lazy(() => import('@/acts/voyage/Voyage'));
 const RestScreen = lazy(() => import('@/acts/voyage/RestScreen'));
 const Lab = lazy(() => import('@/acts/lab/Lab'));
+const Awakening = lazy(() => import('@/acts/awakening/Awakening'));
 
 export function App() {
   useUrlSync();
   const current = useJourney((s) => s.current);
   const sessionId = useJourney((s) => s.lab.sessionId);
+  const creatureId = useJourney((s) => s.reveal.creatureId);
 
   let act;
   switch (current) {
@@ -28,6 +30,9 @@ export function App() {
       break;
     case 'lab':
       act = <Lab key={sessionId} />;
+      break;
+    case 'awakening':
+      act = <Awakening key={creatureId} />;
       break;
     default:
       act = (

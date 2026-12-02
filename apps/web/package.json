@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@codesandbox/sandpack-client": "2.19.8",
     "@codesandbox/sandpack-react": "^2.20.0",
     "@djr/shared": "workspace:*",
     "@monaco-editor/react": "^4.7.0",
