@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import type { Object3D } from 'three';
 import { buildCaptainDoll } from './paper-doll';
 import { MAX_JAW_DROP, MAX_JAW_ROT, SILENT_JAW, type JawDriver } from './lip-sync';
 import { gesture as playGesture, type Gesture } from '@/scenes/puppet/poses';
@@ -14,6 +15,13 @@ export interface CaptainProps {
   /** Change `nonce` to replay the gesture. */
   gesture?: { name: Gesture; nonce: number } | null;
   reducedMotion?: boolean;
+}
+
+/** Open the jaw bone from its rest pose (0 = closed, 1 = fully open). */
+export function applyJaw(j: Object3D, open: number): void {
+  const rest = j.userData.rest as { y: number; rot: number };
+  j.position.y = rest.y - open * MAX_JAW_DROP;
+  j.rotation.z = rest.rot + open * MAX_JAW_ROT * 0.2;
 }
 
 /** The persistent hero: fixed look on the shared rig, idle sway, gestures and jaw lip-sync. */
@@ -40,10 +48,7 @@ export function Captain({
   useFrame(() => {
     const j = ref.current?.bones.jaw;
     if (!j) return;
-    const open = jaw.value(performance.now());
-    const rest = j.userData.rest as { y: number; rot: number };
-    j.position.y = rest.y - open * MAX_JAW_DROP;
-    j.rotation.z = rest.rot + open * MAX_JAW_ROT * 0.2;
+    applyJaw(j, jaw.value(performance.now()));
   });
 
   return (

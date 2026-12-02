@@ -127,9 +127,10 @@ export function Puppet({
   const bones = useRef<Partial<PuppetBones>>({});
   const root = useRef<Group>(null);
   const ghostKey = JSON.stringify(ghost);
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the serialised options
   const uniforms = useMemo(
     () => uniformsFor(look, ghost, reducedMotion),
+    // keyed on the serialised ghost options, not the object identity
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [look, ghostKey, reducedMotion],
   );
 

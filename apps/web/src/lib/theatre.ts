@@ -3,8 +3,9 @@
 // reviewable in diffs. Open the studio with `?studio` in dev to tweak, then copy the values back.
 import theatreCore from '@theatre/core';
 import type { IProject, ISheet, ISheetObject } from '@theatre/core';
+import type * as TheatreCore from '@theatre/core';
 
-const { getProject, types } = theatreCore as unknown as typeof import('@theatre/core');
+const { getProject, types } = theatreCore as unknown as typeof TheatreCore;
 
 export type Vec3 = [number, number, number];
 

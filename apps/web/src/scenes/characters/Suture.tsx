@@ -4,9 +4,9 @@
 //   dim-green     — glowing nodes in #406040 (file_written)
 //   electric-blue — glowing #00aaff seam (organ_attached)
 //   resting       — soft #0080cc, pulsing at 1 Hz (Act V)
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, Color, ShaderMaterial } from 'three';
+import { AdditiveBlending, Color, NormalBlending, ShaderMaterial, type Mesh } from 'three';
 
 export type SutureState = 'idle' | 'pulsing' | 'dim-green' | 'electric-blue' | 'resting';
 
@@ -103,18 +103,21 @@ export function Suture({
       }),
     [],
   );
-  material.uniforms.uState!.value = STATE_INDEX[state];
-  material.uniforms.uLength!.value = length;
-  material.uniforms.uNodes!.value = nodes;
-  // Idle stitches are dark thread: draw them normally rather than additively.
-  material.blending = state === 'idle' ? 1 : AdditiveBlending;
-
+  const mesh = useRef<Mesh>(null);
   useFrame((_, dt) => {
-    material.uniforms.uTime!.value += dt;
+    const m = mesh.current?.material as ShaderMaterial | undefined;
+    if (!m) return;
+    m.uniforms.uTime!.value += dt;
+    m.uniforms.uState!.value = STATE_INDEX[state];
+    m.uniforms.uLength!.value = length;
+    m.uniforms.uNodes!.value = nodes;
+    // Idle stitches are dark thread: draw them normally rather than additively.
+    m.blending = state === 'idle' ? NormalBlending : AdditiveBlending;
   });
 
   return (
     <mesh
+      ref={mesh}
       position={[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, 0.002]}
       rotation-z={Math.atan2(dy, dx)}
       renderOrder={renderOrder}

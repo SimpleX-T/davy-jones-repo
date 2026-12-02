@@ -1469,3 +1469,35 @@ Decided by the product owner: the project moves from 3D models to **2.5D**. The 
   2. If **more than one** sentence was dropped, **or** less than **60%** of the original length (in words) remains, the narration is regenerated **once**, with the same prompt and cache key, bypassing the cache.
   3. If the regenerated narration fails the same test, the service falls back to the **deterministic template narration** built from the `Autopsy` (the same path as Requirement 5.6, the exhausted-providers fallback). No further LLM calls are made.
   4. Only the final text is cached. A template fallback is cached under the same key as an LLM result would be, so a later cold call does not burn quota re-trying a wreck that is known to fail grounding.
+
+### 2026-12-02 — web client: 2.5D scene system, puppets and Act II (tasks 4–12, 15 client part, 17, 18)
+
+The server endpoints are owned by another session and did not exist yet, so the client runs against **fixtures** behind the same typed interface (`apps/web/src/lib/api.ts`). Mocks are on unless `VITE_MOCK_API=false`. Every mocked response and SSE event is validated against the `@djr/shared` schemas, both at runtime and in `lib/mock/fixtures.test.ts`. The fixture wrecks (`drowned-fleet/*`) are fictional.
+
+- **File locations.**
+  - The camera director is `scenes/stage/camera-director.ts`, not `acts/voyage/CameraDirector.ts`, because all five acts share it.
+  - Act II shots are `acts/voyage/shots.ts`.
+  - The sea is `scenes/environments/WaterPlane.tsx`, not `Sea.tsx`.
+- **Camera paths (task 11).** Keyframes are authored in code (`ShotSpec`) and compiled into Theatre project state (`lib/theatre.ts`), so they load without the studio and diff cleanly. Open the studio with `?studio` in dev.
+  - Narration-timed shots (over-the-shoulder, close-up, insert) are positioned from the narration line clock (`NarrationPlayer.lineTime()` plus the earlier lines' time in the same shot). This applies to Web Speech and to the text-timed fallback.
+  - A pre-rendered AudioBuffer clock is not wired, because no showcase audio exists yet.
+  - Cuts happen only at sentence boundaries.
+- **Water (task 9).**
+  - High tier: Gerstner waves (4 directions) in a custom shader.
+  - Medium and low tiers: two scrolling procedural normal layers in the same shader, not three.js `Water`. This needs no normal-map texture and gives one material for every tier.
+  - Reduced motion: a static surface.
+- **Sky (task 10).** A painted gradient sky plane, not `THREE.Sky`, which reads as photographic next to sprite art. Stars and clouds are as specified.
+- **Ghost drift.** The wobble amplitude is 0.012, not 0.003, because 0.003 is invisible on a flat sprite plane at voyage distances.
+- **Paper-doll layers.** `LAYER_KINDS` gains `face` (eyes, brows and mouth as their own layer) and `graft` (lab organ overlays). Missing traits no longer use a Wanderer mesh. The voyager renders with fallback Wanderer traits made of per-layer placeholders, and logs `[MISSING ASSET voyager-traits …]` (Req 5.10).
+- **Quality tiers.** The tier thresholds follow Requirement 14.1 (low below 45 fps), not task 17.1's 40 fps. The tier settles during the first 10 s and after that can only drop.
+- **Lights.** The scene uses physically-based light units, so point-light intensities from the art direction are multiplied by `LIGHT_SCALE` (8) to read as intended.
+- **Narration pacing.** Each subtitle line holds for at least its reading time (15 chars/s), even when a speech engine finishes early or has no voices.
+- **Asset budget (18.3).** The 8 MB warning counts only art, audio, model and JSON resources, because in dev Vite serves JS unbundled.
+- **Journey store (task 8).**
+  - `LabSlice.donors` and `attachedOrgans` are a Record and an array, not a Map and a Set, so the slice stays serialisable.
+  - Extra events cover the lab and reveal acts and URL restores.
+  - The awakening URL is `/lab/:sessionId/awakening/:creatureId`.
+- **Put to rest.** The burial, burning and wreath ceremony is not part of this work order. `acts/voyage/RestScreen.tsx` is a visible stand-in: it says the ceremony is not built and logs `[NOT BUILT]`.
+- **Act I.** `acts/harbor/Harbor.tsx` keeps the placeholder harbour and adds only a "Set sail" form (showcase wrecks, or a typed `owner/repo`) so that a voyage can start.
+- **Lint.** The React Compiler lint rules forbid mutating hook-returned objects. Per-frame three.js updates therefore go through element refs (`mesh.current.material`) rather than `useMemo` values.
+

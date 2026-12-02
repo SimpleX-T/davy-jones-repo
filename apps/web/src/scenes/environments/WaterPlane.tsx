@@ -159,7 +159,9 @@ export function WaterPlane({
 
   const mesh = useRef<Mesh>(null);
   useFrame((_, delta) => {
-    const u = material.uniforms;
+    const m = mesh.current?.material as ShaderMaterial | undefined;
+    if (!m) return;
+    const u = m.uniforms;
     u.uTime!.value += delta;
     u.uScroll!.value = reducedMotion ? 0 : 1;
   });

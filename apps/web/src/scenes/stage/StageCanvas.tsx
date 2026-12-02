@@ -8,15 +8,13 @@ import { QualitySampler } from './QualitySampler';
 
 export interface StageCanvasProps {
   children: ReactNode;
-  /** World-space DoF focus distance. */
-  focusDistance?: number;
   /** Fired once the first frame is drawn (loading screens gate on this). */
   onReady?: () => void;
   label: string;
 }
 
 /** One act's canvas: tiered DPR, tone mapping, the post stack and the FPS sampler. */
-export function StageCanvas({ children, focusDistance, onReady, label }: StageCanvasProps) {
+export function StageCanvas({ children, onReady, label }: StageCanvasProps) {
   const tier = useQuality();
   useEffect(() => {
     void maybeLoadStudio();
@@ -38,7 +36,7 @@ export function StageCanvas({ children, focusDistance, onReady, label }: StageCa
     >
       <Suspense fallback={null}>
         {children}
-        <PostFX focusDistance={focusDistance} />
+        <PostFX />
       </Suspense>
       <QualitySampler />
     </Canvas>

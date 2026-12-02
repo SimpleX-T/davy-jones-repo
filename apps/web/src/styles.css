@@ -27,3 +27,324 @@ body,
   font-family: ui-monospace, monospace;
   font-size: 0.75rem;
 }
+
+/* ── Shared ───────────────────────────────────────────────────────────── */
+:root {
+  --ink: #e8eaf0;
+  --ink-dim: #a0b0c0;
+  --panel: rgba(8, 12, 20, 0.82);
+  --gold: #b8960a;
+  --life: #00aaff;
+  --danger: #ff3020;
+  --focus: #ffd060;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.act {
+  position: fixed;
+  inset: 0;
+}
+.act--pending,
+.act--rest {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  background: radial-gradient(circle at 50% 40%, #101a2a, #05070c 70%);
+}
+.stage {
+  position: absolute !important;
+  inset: 0;
+}
+.btn {
+  font: inherit;
+  color: var(--ink);
+  background: rgba(20, 28, 44, 0.9);
+  border: 1px solid #3a4660;
+  border-radius: 6px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 100ms ease;
+}
+.btn:hover {
+  background: rgba(32, 44, 66, 0.95);
+  border-color: #5a6a8a;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.btn--life {
+  border-color: var(--life);
+}
+.btn--danger {
+  border-color: var(--danger);
+}
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-dim);
+}
+.btn small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  margin-top: 0.15rem;
+}
+kbd {
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  border: 1px solid #4a5670;
+  border-radius: 3px;
+  padding: 0 0.3rem;
+  margin-left: 0.4rem;
+}
+
+/* ── Letterbox (7vh, 300 ms fades via framer-motion) ─────────────────── */
+.letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 7vh;
+  background: #000;
+  pointer-events: none;
+  z-index: 5;
+}
+.letterbox--top {
+  top: 0;
+}
+.letterbox--bottom {
+  bottom: 0;
+}
+
+/* ── Subtitles ────────────────────────────────────────────────────────── */
+.subtitles {
+  position: fixed;
+  left: 50%;
+  bottom: calc(7vh + 1.2rem);
+  transform: translateX(-50%);
+  width: min(52rem, 92vw);
+  text-align: center;
+  z-index: 8;
+  pointer-events: none;
+}
+.subtitles__line {
+  display: inline-block;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: rgba(5, 7, 12, 0.78);
+  color: #f2f4f8;
+  border-radius: 4px;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.4;
+}
+.subtitles__speaker {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5a830;
+}
+.subtitles__line--creature .subtitles__speaker {
+  color: #4dffd2;
+}
+
+/* ── Choices, skip, captions ──────────────────────────────────────────── */
+.choices {
+  position: fixed;
+  left: 50%;
+  bottom: 6vh;
+  transform: translateX(-50%);
+  z-index: 9;
+  text-align: center;
+  width: min(44rem, 94vw);
+}
+.act--rest .choices {
+  position: static;
+  transform: none;
+}
+.choices__title {
+  margin: 0 0 0.8rem;
+  text-shadow: 0 1px 6px #000;
+  font-size: 1.15rem;
+}
+.choices__row {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn--choice {
+  min-width: 9rem;
+}
+.skip {
+  position: fixed;
+  right: 1.2rem;
+  top: calc(7vh + 0.8rem);
+  z-index: 9;
+}
+.caption {
+  position: fixed;
+  top: calc(7vh + 1rem);
+  left: 1.2rem;
+  margin: 0;
+  color: var(--ink-dim);
+  font-style: italic;
+  z-index: 6;
+}
+
+/* ── Autopsy tags ─────────────────────────────────────────────────────── */
+.autopsy-tag {
+  min-width: 8rem;
+  max-width: 13rem;
+  padding: 0.35rem 0.6rem;
+  background: rgba(10, 32, 40, 0.9);
+  color: #a0d8d0;
+  border: 1px solid rgba(160, 216, 208, 0.25);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+.autopsy-tag--lit {
+  border-color: #4dffd2;
+  box-shadow: 0 0 12px rgba(77, 255, 210, 0.35);
+}
+.autopsy-tag__label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.autopsy-tag__value {
+  font-family: ui-monospace, monospace;
+}
+
+/* ── Loading screen ───────────────────────────────────────────────────── */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.6rem;
+  background: #05070c;
+}
+.loading__ship {
+  width: 12rem;
+}
+.loading__ship--bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+.loading__sea {
+  width: 22rem;
+  margin-top: -1.6rem;
+}
+.loading__sea--roll {
+  animation: roll 3s linear infinite;
+}
+.loading__label {
+  margin: 0.6rem 0 0;
+  color: var(--ink-dim);
+}
+.loading__bar {
+  width: 16rem;
+  height: 3px;
+  background: #1a2230;
+}
+.loading__fill {
+  height: 100%;
+  background: #f5a830;
+  transition: width 200ms ease-out;
+}
+.loading__pct {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+}
+@keyframes bob {
+  50% {
+    transform: translateY(5px) rotate(-2deg);
+  }
+}
+@keyframes roll {
+  to {
+    transform: translateX(-50px);
+  }
+}
+
+/* ── Harbour, rest ────────────────────────────────────────────────────── */
+.harbor-panel {
+  position: fixed;
+  left: 50%;
+  bottom: 8vh;
+  transform: translateX(-50%);
+  width: min(34rem, 92vw);
+  display: grid;
+  gap: 0.6rem;
+  text-align: center;
+  z-index: 5;
+}
+.harbor-panel h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  text-shadow: 0 2px 10px #000;
+}
+.harbor-panel p {
+  margin: 0;
+  color: var(--ink-dim);
+  text-shadow: 0 1px 4px #000;
+}
+.harbor-panel input,
+.field {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: rgba(10, 14, 22, 0.88);
+  border: 1px solid #3a4660;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+}
+.harbor-panel input:focus-visible,
+.field:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.harbor-panel__error {
+  color: #ff9080 !important;
+}
+.rest-card {
+  max-width: 32rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading__ship--bob,
+  .loading__sea--roll {
+    animation: none;
+  }
+}
+
+/* While the choice prompt is up, narration that is still playing sits above it. */
+.act--voyage[data-phase='choosing'] .subtitles {
+  bottom: calc(6vh + 8.5rem);
+}

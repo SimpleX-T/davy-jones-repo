@@ -18,6 +18,15 @@ export interface SparksProps {
   duration?: number;
 }
 
+/** Seeded generator in [-1, 1). */
+function lcg(seed: number): () => number {
+  const state = { s: Math.abs(Math.floor(seed)) % 2147483647 || 1 };
+  return () => {
+    state.s = (state.s * 16807) % 2147483647;
+    return (state.s / 2147483647) * 2 - 1;
+  };
+}
+
 export function Sparks({
   position,
   nonce,
@@ -30,42 +39,43 @@ export function Sparks({
   const age = useRef(duration);
   const lastNonce = useRef(nonce);
 
-  const { geometry, velocity } = useMemo(() => {
+  const geometry = useMemo(() => {
     const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3));
-    const v = new Float32Array(count * 3);
-    return { geometry: g, velocity: v };
+    return g;
   }, [count]);
+  const velocity = useRef(new Float32Array(0));
 
   useFrame((_, dt) => {
+    const pts = points.current;
+    if (!pts) return;
+    const pos = pts.geometry.getAttribute('position') as BufferAttribute;
+    const arr = pos.array as Float32Array;
+    if (velocity.current.length !== count * 3) velocity.current = new Float32Array(count * 3);
+    const v = velocity.current;
     if (nonce !== lastNonce.current) {
       lastNonce.current = nonce;
       age.current = 0;
-      const pos = geometry.getAttribute('position') as BufferAttribute;
-      let s = nonce * 7919 + 13;
-      const r = () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1;
+      const r = lcg(nonce * 7919 + 13);
       for (let i = 0; i < count; i++) {
-        pos.setXYZ(i, 0, 0, 0);
+        arr[i * 3] = arr[i * 3 + 1] = arr[i * 3 + 2] = 0;
         const a = r() * Math.PI;
         const speed = 0.6 + Math.abs(r()) * 1.6;
-        velocity[i * 3] = Math.cos(a) * speed;
-        velocity[i * 3 + 1] = Math.abs(Math.sin(a)) * speed + 0.3;
-        velocity[i * 3 + 2] = r() * 0.3;
+        v[i * 3] = Math.cos(a) * speed;
+        v[i * 3 + 1] = Math.abs(Math.sin(a)) * speed + 0.3;
+        v[i * 3 + 2] = r() * 0.3;
       }
-      pos.needsUpdate = true;
     }
     if (age.current >= duration) {
       if (mat.current) mat.current.opacity = 0;
       return;
     }
     age.current += dt;
-    const pos = geometry.getAttribute('position') as BufferAttribute;
-    const arr = pos.array as Float32Array;
     for (let i = 0; i < count; i++) {
-      velocity[i * 3 + 1] = (velocity[i * 3 + 1] ?? 0) - 3.5 * dt;
-      arr[i * 3] = (arr[i * 3] ?? 0) + (velocity[i * 3] ?? 0) * dt;
-      arr[i * 3 + 1] = (arr[i * 3 + 1] ?? 0) + (velocity[i * 3 + 1] ?? 0) * dt;
-      arr[i * 3 + 2] = (arr[i * 3 + 2] ?? 0) + (velocity[i * 3 + 2] ?? 0) * dt;
+      v[i * 3 + 1] = (v[i * 3 + 1] ?? 0) - 3.5 * dt;
+      arr[i * 3] = (arr[i * 3] ?? 0) + (v[i * 3] ?? 0) * dt;
+      arr[i * 3 + 1] = (arr[i * 3 + 1] ?? 0) + (v[i * 3 + 1] ?? 0) * dt;
+      arr[i * 3 + 2] = (arr[i * 3 + 2] ?? 0) + (v[i * 3 + 2] ?? 0) * dt;
     }
     pos.needsUpdate = true;
     if (mat.current) mat.current.opacity = Math.max(0, 1 - age.current / duration);

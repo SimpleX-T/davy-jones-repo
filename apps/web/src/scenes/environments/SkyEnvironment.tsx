@@ -9,6 +9,7 @@ import {
   Color,
   ShaderMaterial,
   type Group,
+  type Points,
 } from 'three';
 import { ParallaxLayer } from './ParallaxLayer';
 
@@ -114,9 +115,13 @@ export function SkyEnvironment({
   }, [starCount, distance]);
 
   const cloudGroup = useRef<Group>(null);
+  const stars = useRef<Points>(null);
   useFrame((_, dt) => {
-    starMat.uniforms.uTime!.value += dt;
-    starMat.uniforms.uTwinkle!.value = reducedMotion ? 0 : 1;
+    const sm = stars.current?.material as ShaderMaterial | undefined;
+    if (sm) {
+      sm.uniforms.uTime!.value += dt;
+      sm.uniforms.uTwinkle!.value = reducedMotion ? 0 : 1;
+    }
     if (!reducedMotion && cloudGroup.current) {
       cloudGroup.current.children.forEach((c, i) => {
         c.position.x += dt * (0.25 + i * 0.08);
@@ -147,7 +152,13 @@ export function SkyEnvironment({
       >
         <planeGeometry args={[distance * 3.2, distance * 1.2]} />
       </mesh>
-      <points geometry={starGeo} material={starMat} renderOrder={-90} frustumCulled={false} />
+      <points
+        ref={stars}
+        geometry={starGeo}
+        material={starMat}
+        renderOrder={-90}
+        frustumCulled={false}
+      />
       <ParallaxLayer
         id="environments/moon"
         z={-distance * 0.85}

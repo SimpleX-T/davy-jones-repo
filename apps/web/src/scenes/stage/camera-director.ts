@@ -42,6 +42,10 @@ export class CameraDirector {
     }
   }
 
+  setReducedMotion(on: boolean): void {
+    this.reducedMotion = on;
+  }
+
   onSequenceFailed(handler: (sequenceId: string) => void): () => void {
     this.failedHandlers.push(handler);
     return () => (this.failedHandlers = this.failedHandlers.filter((h) => h !== handler));

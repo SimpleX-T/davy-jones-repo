@@ -1,9 +1,72 @@
-// Thin API client. In dev, Vite proxies /api to the server; in production VITE_API_URL points
-// at the Render web service.
+// Typed API client. Every response is validated against the @djr/shared schemas.
+// Until the server endpoints exist, VITE_MOCK_API (default on) serves the fixtures in ./mock
+// through the same interface, including SSE streams with realistic pacing.
+import {
+  AwakeningEventSchema,
+  CreatureDataSchema,
+  DiagnosisSchema,
+  DonorAssignmentSchema,
+  NarrationEventSchema,
+  OrganSchema,
+  StitchEventSchema,
+  AutopsySchema,
+  CharacterTraitsSchema,
+  type Autopsy,
+  type AwakeningEvent,
+  type CharacterTraits,
+  type CreatureData,
+  type Diagnosis,
+  type DonorAssignment,
+  type ErrorBundlePost,
+  type NarrationEvent,
+  type NarrationRequest,
+  type Organ,
+  type StitchEvent,
+} from '@djr/shared';
+import { z, type ZodType, type ZodTypeDef } from 'zod';
+import { mockApi } from './mock/mock-api';
+import { parseSSE } from './sse';
+
 const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+
+export const USE_MOCKS = import.meta.env.VITE_MOCK_API !== 'false';
 
 export function apiUrl(path: string): string {
   return `${API_BASE}${path}`;
+}
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+    readonly body: unknown = null,
+  ) {
+    super(message);
+  }
+}
+
+async function request<T>(
+  path: string,
+  schema: ZodType<T, ZodTypeDef, unknown>,
+  init?: RequestInit,
+): Promise<T> {
+  const res = await fetch(apiUrl(path), {
+    credentials: 'include',
+    ...init,
+    headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+  });
+  const body: unknown = await res.json().catch(() => null);
+  if (!res.ok) {
+    const b = (body ?? {}) as { error?: string; message?: string };
+    throw new ApiError(
+      res.status,
+      b.error ?? `HTTP_${res.status}`,
+      b.message ?? `${init?.method ?? 'GET'} ${path} → ${res.status}`,
+      body,
+    );
+  }
+  return schema.parse(body);
 }
 
 export async function getJson<T>(path: string, init?: RequestInit): Promise<T> {
@@ -11,3 +74,193 @@ export async function getJson<T>(path: string, init?: RequestInit): Promise<T> {
   if (!res.ok) throw new Error(`${init?.method ?? 'GET'} ${path} → ${res.status}`);
   return (await res.json()) as T;
 }
+
+/** POST an SSE endpoint and yield schema-validated events (invalid events are logged and skipped). */
+async function* postStream<T>(
+  path: string,
+  body: unknown,
+  schema: ZodType<T, ZodTypeDef, unknown>,
+  signal?: AbortSignal,
+  lastEventId?: string,
+): AsyncGenerator<{ event: T; id: string | null }> {
+  const res = await fetch(apiUrl(path), {
+    method: 'POST',
+    credentials: 'include',
+    signal,
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream',
+      ...(lastEventId ? { 'Last-Event-ID': lastEventId } : {}),
+    },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok || !res.body)
+    throw new ApiError(res.status, `HTTP_${res.status}`, `POST ${path} → ${res.status}`);
+  for await (const msg of parseSSE(res.body, signal)) {
+    let json: unknown;
+    try {
+      json = JSON.parse(msg.data);
+    } catch {
+      console.warn(`[api] ${path}: non-JSON SSE data skipped`);
+      continue;
+    }
+    const parsed = schema.safeParse(json);
+    if (!parsed.success) {
+      console.warn(`[api] ${path}: invalid event skipped`, parsed.error.issues);
+      continue;
+    }
+    yield { event: parsed.data, id: msg.id };
+  }
+}
+
+// ─── Contracts ───────────────────────────────────────────────────────────────
+
+export type WreckResult =
+  | {
+      kind: 'dead';
+      autopsy: Autopsy;
+      traits: CharacterTraits | null;
+      audioPath?: string;
+      owned?: boolean;
+    }
+  | { kind: 'not-dead'; message: string };
+
+const WreckOkSchema = z.object({
+  autopsy: AutopsySchema,
+  traits: CharacterTraitsSchema.nullable(),
+  isDead: z.boolean().optional(),
+  audioPath: z.string().optional(),
+  owned: z.boolean().optional(),
+});
+
+export const LabSessionSchema = z.object({
+  sessionId: z.string(),
+  donors: z.array(DonorAssignmentSchema),
+  attachments: z.array(OrganSchema).default([]),
+});
+export type LabSession = z.infer<typeof LabSessionSchema>;
+
+export type RerollResult = { kind: 'ok'; donor: DonorAssignment } | { kind: 'exhausted' };
+
+export interface PushRequest {
+  repoName: string;
+  description: string;
+  isPrivate: boolean;
+}
+
+export interface Api {
+  showcase(): Promise<{ owner: string; repo: string }[]>;
+  wreck(owner: string, repo: string): Promise<WreckResult>;
+  narration(req: NarrationRequest, signal?: AbortSignal): AsyncIterable<NarrationEvent>;
+  diagnosis(req: { sessionId: string; repoId: string; lastCommitSha: string }): Promise<Diagnosis>;
+  labSession(sessionId: string, init?: { repoId: string; missing: Organ[] }): Promise<LabSession>;
+  reroll(sessionId: string, organ: Organ): Promise<RerollResult>;
+  stitch(
+    req: { sessionId: string; skeletonRepo: string; attachments: Organ[] },
+    signal?: AbortSignal,
+    lastEventId?: string,
+  ): AsyncIterable<{ event: StitchEvent; id: string | null }>;
+  awaken(
+    req: { sessionId: string; creatureId: string },
+    signal?: AbortSignal,
+    lastEventId?: string,
+  ): AsyncIterable<{ event: AwakeningEvent; id: string | null }>;
+  postErrors(body: ErrorBundlePost): Promise<void>;
+  creature(creatureId: string): Promise<CreatureData>;
+  creatureZip(creatureId: string): Promise<Blob>;
+  push(creatureId: string, req: PushRequest): Promise<{ repoUrl: string }>;
+}
+
+const realApi: Api = {
+  showcase: () =>
+    request('/api/showcase/wrecks', z.array(z.object({ owner: z.string(), repo: z.string() }))),
+
+  async wreck(owner, repo) {
+    try {
+      const r = await request(
+        `/api/wreck/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+        WreckOkSchema,
+      );
+      return {
+        kind: 'dead',
+        autopsy: r.autopsy,
+        traits: r.traits,
+        audioPath: r.audioPath,
+        owned: r.owned,
+      };
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'NOT_DEAD')
+        return { kind: 'not-dead', message: err.message };
+      if (err instanceof ApiError && err.code === 'PARTIAL') {
+        const p = WreckOkSchema.safeParse(err.body);
+        if (p.success) return { kind: 'dead', autopsy: p.data.autopsy, traits: null };
+      }
+      throw err;
+    }
+  },
+
+  async *narration(req, signal) {
+    for await (const { event } of postStream('/api/narration', req, NarrationEventSchema, signal))
+      yield event;
+  },
+
+  diagnosis: (req) =>
+    request('/api/diagnosis', DiagnosisSchema, { method: 'POST', body: JSON.stringify(req) }),
+
+  labSession: (sessionId) =>
+    request(`/api/session/${encodeURIComponent(sessionId)}`, LabSessionSchema),
+
+  async reroll(sessionId, organ) {
+    try {
+      const r = await request('/api/stitch/reroll', z.object({ donor: DonorAssignmentSchema }), {
+        method: 'POST',
+        body: JSON.stringify({ sessionId, organ }),
+      });
+      return { kind: 'ok', donor: r.donor };
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) return { kind: 'exhausted' };
+      throw err;
+    }
+  },
+
+  stitch: (req, signal, lastEventId) =>
+    postStream('/api/stitch', req, StitchEventSchema, signal, lastEventId),
+  awaken: (req, signal, lastEventId) =>
+    postStream('/api/awaken', req, AwakeningEventSchema, signal, lastEventId),
+
+  async postErrors(body) {
+    await request('/api/awaken/errors', z.unknown(), {
+      method: 'POST',
+      body: JSON.stringify(body),
+    });
+  },
+
+  creature: (id) => request(`/api/creature/${encodeURIComponent(id)}`, CreatureDataSchema),
+
+  async creatureZip(id) {
+    const res = await fetch(apiUrl(`/api/creature/${encodeURIComponent(id)}/zip`), {
+      credentials: 'include',
+    });
+    if (!res.ok) {
+      const b = (await res.json().catch(() => ({}))) as { message?: string };
+      throw new ApiError(
+        res.status,
+        `HTTP_${res.status}`,
+        b.message ?? `ZIP export failed (${res.status})`,
+      );
+    }
+    return res.blob();
+  },
+
+  push: (id, req) =>
+    request(
+      `/api/creature/${encodeURIComponent(id)}/push`,
+      z.object({ repoUrl: z.string().url() }),
+      {
+        method: 'POST',
+        body: JSON.stringify(req),
+      },
+    ),
+};
+
+export const api: Api = USE_MOCKS ? mockApi : realApi;

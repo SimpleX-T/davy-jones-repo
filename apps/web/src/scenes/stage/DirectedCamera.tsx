@@ -1,4 +1,4 @@
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { PerspectiveCamera, Vector3 } from 'three';
 import type { CameraDirector } from './camera-director';
 
@@ -6,8 +6,7 @@ const target = new Vector3();
 
 /** Applies the director's Theatre values to the R3F camera every frame. */
 export function DirectedCamera({ director }: { director: CameraDirector }) {
-  const camera = useThree((s) => s.camera);
-  useFrame(() => {
+  useFrame(({ camera }) => {
     const v = director.values();
     if (!v) return;
     camera.position.set(v.px, v.py, v.pz);

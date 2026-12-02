@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from 'react';
-import { DoubleSide, PlaneGeometry, type ShaderMaterial } from 'three';
+import { useEffect, useMemo, useRef } from 'react';
+import { DoubleSide, PlaneGeometry, type Mesh, type ShaderMaterial } from 'three';
 import { anchorOffset } from '@/lib/sprite-manifest';
 import { useSprite } from '@/lib/sprites';
 import { createGhostMaterial, type GhostUniforms } from '@/scenes/characters/ghost-material';
@@ -74,11 +74,16 @@ export function SpritePart({
     [ghost, texture, placeholder.color, finalSize.w, finalSize.h],
   );
   useEffect(() => () => ghostMat?.dispose(), [ghostMat]);
-  if (ghostMat) ghostMat.uniforms.u_partOpacity!.value = opacity;
+  const ghostMesh = useRef<Mesh>(null);
+  useEffect(() => {
+    const m = ghostMesh.current?.material as ShaderMaterial | undefined;
+    if (m?.uniforms.u_partOpacity) m.uniforms.u_partOpacity.value = opacity;
+  }, [opacity, ghostMat]);
 
   if (ghostMat) {
     return (
       <mesh
+        ref={ghostMesh}
         position={[ox, oy, 0]}
         rotation-z={rotation}
         renderOrder={renderOrder}

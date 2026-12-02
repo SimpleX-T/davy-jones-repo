@@ -132,21 +132,21 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
   - Drive `Jaw.rotation.x = -jawOpen * MAX_JAW_OPEN_RAD` each frame
   - _Requirements: 6.6, 11.5, 11.6_
 
-- [ ] 8. Journey_Store state machine
+- [x] 8. Journey_Store state machine
   - Implement `apps/web/src/state/journey.ts` as a zustand store
   - Define `JourneyStateId`, `WreckTarget`, `JourneyState`, and `JourneyEvent` types
   - Implement all state transitions: `harbor → voyage`, `voyage → wreck`, `wreck → (rest | lab | next-wreck | harbor)`, `rest → harbor`, `lab → awakening → reveal`
   - Implement `URL_FOR_STATE` and the direct-URL restore path: when navigating to `/wreck/:owner/:repo`, restore voyage state to that wreck without restarting from harbor
   - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7_
 
-- [ ] 9. Sea environment
-  - [ ] 9.1 Implement the Gerstner-wave vertex shader (high tier) in `apps/web/src/scenes/environments/Sea.tsx`
+- [x] 9. Sea environment
+  - [x] 9.1 Implement the Gerstner-wave vertex shader (high tier) in `apps/web/src/scenes/environments/Sea.tsx`
     - Implement the `GerstnerWave` struct and the wave offset calculation with steepness 0.1–0.3, wavelengths 8–40, speed 0.5–1.5, 4 directions varied to prevent grid artefacts
     - Apply `THREE.FogExp2` with colour `#1e2a3a` and density 0.03
     - Add an additive foam texture layer at wave peaks at opacity 0.3
     - _Requirements: 1.1, 1.2, 1.3, 1.5_
 
-  - [ ] 9.2 Implement the medium/low scrolling normal-map fallback
+  - [x] 9.2 Implement the medium/low scrolling normal-map fallback
     - Use Three.js `Water` with two normal-map layers scrolling in different directions
     - When `reducedMotion` is true, disable vertex animation and render a static surface
     - _Requirements: 1.1, 1.10_
@@ -157,7 +157,7 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
   - Add 2–4 drifting cloud billboard planes with low-opacity grey textures
   - _Requirements: 1.4_
 
-- [ ] 11. CameraDirector
+- [x] 11. CameraDirector
   - Implement `apps/web/src/acts/voyage/CameraDirector.ts`
   - Define the `SHOT_DEFINITIONS` record for all 7 shot types (`establishing`, `travel`, `rise`, `over-the-shoulder`, `close-up`, `insert`, `push-in`) with `sequenceId`, `defaultDuration`, and `letterboxed`
   - Implement `transitionTo(shot)`, `advanceToTime(seconds)`, `skipToInteraction()`, and `onSequenceFailed(handler)`
@@ -165,7 +165,7 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
   - Implement `loadSequence` with try/catch; fall back to the static establishing shot and log the failure on any error
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7_
 
-- [ ] 12. AutopsyTag billboards
+- [x] 12. AutopsyTag billboards
   - Implement `apps/web/src/acts/voyage/AutopsyTag.tsx`
   - Render each evidence item as a `<Html>` drei component anchored to the computed 3D position beside the voyager
   - Style the tag card with background `#0a2028` at 90% opacity and text `#a0d8d0`
@@ -211,42 +211,42 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
     - Delegate to `NarrationService.generate(request)`
     - _Requirements: 10.4_
 
-- [ ] 17. Voyage.tsx — Act II root scene
-  - [ ] 17.1 Implement quality tier detection and scene scaffolding in `apps/web/src/acts/voyage/Voyage.tsx`
+- [x] 17. Voyage.tsx — Act II root scene
+  - [x] 17.1 Implement quality tier detection and scene scaffolding in `apps/web/src/acts/voyage/Voyage.tsx`
     - Implement `useQualityTier()` hook: sample FPS via `requestAnimationFrame` over 2-second windows; set `high` above 55 fps, `medium` 40–55, `low` below 40; log tier changes
     - Compose the R3F `<Canvas>` with `Sea`, `SkyEnvironment`, boat group, wreck group, `Captain`, voyager group, and all overlays
     - Mount `LetterboxBars` (CSS, `height: 7vh`), `SubtitleOverlay`, and `ChoicePrompt` as DOM overlays over the canvas
     - _Requirements: 1.9, 14.1, 14.2_
 
-  - [ ] 17.2 Wire post-processing stack
+  - [x] 17.2 Wire post-processing stack
     - Add `Bloom` (threshold 0.8, intensity 0.4, radius 0.4), `Vignette` (offset 0.5, darkness 0.6), `FilmNoise` (intensity 0.03) via `@react-three/postprocessing`
     - Add `DepthOfField` (bokeh 0.006) active only during close-up shots
     - Implement the chromatic aberration spike on voyager rise: 0 → 0.008 over 400 ms, back to 0 over 800 ms using an animated uniform
     - Apply reduced-motion overrides: disable CA, raise bloom threshold to 0.95, disable DoF
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
 
-  - [ ] 17.3 Implement letterbox bar transitions and the Skip cinematic control
+  - [x] 17.3 Implement letterbox bar transitions and the Skip cinematic control
     - Fade letterbox bars in over 300 ms at the start of cinematic sequences; fade out over 300 ms when the choice prompt appears (Framer Motion)
     - Render a **Skip cinematic** button that calls `cameraDirector.skipToInteraction()` and shows the choice prompt
     - Implement keyboard navigation (Tab focus, Enter/Space activation) for all three choice buttons with visible WCAG-AA focus rings
     - _Requirements: 3.1, 3.2, 3.3, 14.3, 14.4_
 
-- [ ] 18. Wreck stop orchestration
-  - [ ] 18.1 Implement voyager rise animation and wreck dressing
+- [x] 18. Wreck stop orchestration
+  - [x] 18.1 Implement voyager rise animation and wreck dressing
     - Animate the voyager's Y position from below the water surface to its final hover position over 2–3 seconds (spring or linear easing) on `WRECK_ARRIVED` event
     - Load the wreck mesh at a randomised tilt of 5–25 degrees
     - Render 5–15 debris pieces per wreck with sine-wave Y bobbing at 0.3–0.5 Hz, amplitude 0.1–0.2 units
     - Place a point light at the wreck in colour `#204030`, intensity 0.3, range 6 units
     - _Requirements: 5.2, 1.6, 1.7_
 
-  - [ ] 18.2 Wire narration, TTS, and tag highlighting into the wreck stop
+  - [x] 18.2 Wire narration, TTS, and tag highlighting into the wreck stop
     - On `WRECK_ARRIVED`, call `POST /api/narration`; pipe each `sentence` SSE event to the subtitle overlay and TTS adapter
     - Subscribe the `CameraDirector` to narration progress to advance the Theatre.js timeline
     - For each sentence, parse `evidenceLabels` and set `isHighlighted` on the matching `AutopsyTag` instances
     - Show the `ChoicePrompt` when the `complete` SSE event arrives
     - _Requirements: 5.5, 5.6, 10.4, 11.5, 11.6_
 
-  - [ ] 18.3 Implement the loading screen and asset budget guard
+  - [x] 18.3 Implement the loading screen and asset budget guard
     - Show a themed loading screen (ship at sea, animated) with a real progress indicator during initial asset loading
     - Gate Act II from becoming interactive until all initial assets are loaded
     - Log a warning if initial asset payload exceeds 8 MB

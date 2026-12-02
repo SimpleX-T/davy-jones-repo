@@ -36,8 +36,10 @@ interface FxState {
   dof: number;
   /** Chromatic aberration baseline for the act (Act IV keeps 0.003). */
   chromaticBase: number;
+  /** World-space focus distance for depth of field. */
+  focus: number;
   setGrade: (g: ActGrade) => void;
-  setDof: (bokeh: number) => void;
+  setDof: (bokeh: number, focus?: number) => void;
   setChromaticBase: (v: number) => void;
 }
 
@@ -45,8 +47,9 @@ export const useFx = create<FxState>((set) => ({
   grade: 'harbor',
   dof: 0,
   chromaticBase: 0,
+  focus: 6,
   setGrade: (grade) => set({ grade }),
-  setDof: (dof) => set({ dof }),
+  setDof: (dof, focus) => set(focus === undefined ? { dof } : { dof, focus }),
   setChromaticBase: (chromaticBase) => {
     fxLive.chromatic = chromaticBase;
     set({ chromaticBase });

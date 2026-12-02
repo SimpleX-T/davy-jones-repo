@@ -1,7 +1,7 @@
 // The post-processing stack (art direction § Post-Processing Stack), shared by every act.
 // Always on: bloom, vignette, film grain. Per act: grading, DoF, chromatic aberration.
 // Quality tiers and reduced motion strip effects per the steering file.
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import {
   Bloom,
@@ -31,22 +31,18 @@ function lerp3(
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
 
-export interface PostFXProps {
-  /** World-space focus distance for depth of field (dialogue close-ups, reveal). */
-  focusDistance?: number;
-}
-
-export function PostFX({ focusDistance = 6 }: PostFXProps) {
+export function PostFX() {
   const tier = useQuality();
   const reducedMotion = useReducedMotion();
   const grade = useFx((s) => s.grade);
   const dof = useFx((s) => s.dof);
+  const focusDistance = useFx((s) => s.focus);
 
   const bloom = useRef<BloomEffect>(null);
   const ca = useRef<ChromaticAberrationEffect>(null);
   const noise = useRef<NoiseEffect>(null);
   const colour = useRef<ColorGradeEffect>(null);
-  const caOffset = useRef(new Vector2(0, 0));
+  const caOffset = useMemo(() => new Vector2(0, 0), []);
 
   const caAllowed = !reducedMotion && tier !== 'low';
   const grainAllowed = !reducedMotion && tier !== 'low';
@@ -58,8 +54,7 @@ export function PostFX({ focusDistance = 6 }: PostFXProps) {
         ? Math.min(fxLive.bloomIntensity, 0.6)
         : fxLive.bloomIntensity;
     if (ca.current) {
-      caOffset.current.set(fxLive.chromatic, fxLive.chromatic * 0.6);
-      ca.current.offset = caOffset.current;
+      ca.current.offset.set(fxLive.chromatic, fxLive.chromatic * 0.6);
     }
     if (noise.current) noise.current.blendMode.opacity.value = fxLive.grain * 6;
     const u = colour.current?.uniforms;
@@ -109,7 +104,7 @@ export function PostFX({ focusDistance = 6 }: PostFXProps) {
         {caAllowed && (
           <ChromaticAberration
             ref={ca}
-            offset={caOffset.current}
+            offset={caOffset}
             radialModulation={false}
             modulationOffset={0}
           />

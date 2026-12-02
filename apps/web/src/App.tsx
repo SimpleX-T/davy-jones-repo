@@ -1,29 +1,40 @@
-import { Canvas } from '@react-three/fiber';
-import { HarborPlaceholder } from '@/acts/harbor/HarborPlaceholder';
-import { useApiHealth } from '@/hooks/useApiHealth';
+import { lazy, Suspense } from 'react';
+import { LoadingScreen } from '@/components/ui/LoadingScreen';
 import { useJourney } from '@/state/journey';
+import { useUrlSync } from '@/state/router';
 
-// Skeleton: one canvas, one placeholder 2.5D scene, API connectivity readout.
-// Act routing arrives with voyage-and-characters task 8 (Journey_Store state machine).
+// Acts load lazily so the harbour does not pay for the lab, Monaco or Sandpack.
+const Harbor = lazy(() => import('@/acts/harbor/Harbor'));
+const Voyage = lazy(() => import('@/acts/voyage/Voyage'));
+const RestScreen = lazy(() => import('@/acts/voyage/RestScreen'));
+
 export function App() {
+  useUrlSync();
   const current = useJourney((s) => s.current);
-  const health = useApiHealth();
+
+  let act;
+  switch (current) {
+    case 'harbor':
+      act = <Harbor />;
+      break;
+    case 'voyage':
+    case 'wreck':
+      act = <Voyage />;
+      break;
+    case 'rest':
+      act = <RestScreen />;
+      break;
+    default:
+      act = (
+        <div className="act act--pending" role="status">
+          This act is still being built.
+        </div>
+      );
+  }
 
   return (
-    <>
-      <Canvas
-        dpr={[1, 2]}
-        camera={{ position: [0, 1.5, 7.5], fov: 45 }}
-        gl={{ antialias: true, powerPreference: 'high-performance' }}
-      >
-        <HarborPlaceholder />
-      </Canvas>
-      <div className="hud" role="status">
-        Davy Jones&apos; Repo
-        <small>
-          act: {current} · api: {health}
-        </small>
-      </div>
-    </>
+    <Suspense fallback={<LoadingScreen progress={0} label="Raising the curtain…" />}>
+      {act}
+    </Suspense>
   );
 }
