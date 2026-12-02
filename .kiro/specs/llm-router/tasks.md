@@ -269,20 +269,20 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
     - All five fixtures must pass with zero real HTTP calls
     - _Requirements: 12.7_
 
-- [ ] 23. Write `/admin/usage` endpoint tests (`apps/server/tests/routes/admin.test.ts`)
-  - [ ] 23.1 Test: pagination returns the correct slice for page 1 of N rows
+- [x] 23. Write `/admin/usage` endpoint tests (`apps/server/tests/routes/admin.test.ts`)
+  - [x] 23.1 Test: pagination returns the correct slice for page 1 of N rows
     - _Requirements: 10.5_
-  - [ ]* 23.2 Test: `?task=` filter returns only rows matching that task
+  - [x]* 23.2 Test: `?task=` filter returns only rows matching that task
     - _Requirements: 10.5_
-  - [ ]* 23.3 Test: `?provider=` filter returns only rows matching that provider
+  - [x]* 23.3 Test: `?provider=` filter returns only rows matching that provider
     - _Requirements: 10.5_
-  - [ ]* 23.4 Test: `?outcome=` filter returns only rows matching that outcome
+  - [x]* 23.4 Test: `?outcome=` filter returns only rows matching that outcome
     - _Requirements: 10.5_
-  - [ ]* 23.5 Test: `?from=&to=` date range filter returns only rows within range
+  - [x]* 23.5 Test: `?from=&to=` date range filter returns only rows within range
     - _Requirements: 10.5_
-  - [ ]* 23.6 Test: in development mode (`NODE_ENV=development`), request without auth header returns 200
+  - [x]* 23.6 Test: in development mode (`NODE_ENV=development`), request without auth header returns 200
     - _Requirements: 10.6_
-  - [ ]* 23.7 Test: in production mode, request without `ADMIN_SECRET` returns 401; with correct token returns 200
+  - [x]* 23.7 Test: in production mode, request without `ADMIN_SECRET` returns 401; with correct token returns 200
     - _Requirements: 10.6_
 
 - [ ] 24. Final checkpoint — full test suite passes
