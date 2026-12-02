@@ -58,7 +58,7 @@ Implement the LLMRouter as the single point of LLM inference access for Davy Jon
   - The `embeddings` chain lists only the Gemini entry; the local fallback is handled in code
   - _Requirements: 2.1, 2.2_
 
-- [ ] 7. Implement `apps/server/src/services/llm/tasks.ts`
+- [x] 7. Implement `apps/server/src/services/llm/tasks.ts`
   - Define the zod schemas: `ModelConfigSchema`, `FallbackChainSchema`, `ModelsConfigSchema` (as specified in `design.md`)
   - Export `initTasks(configPath: string): Map<TaskName, ModelConfig[]>` — reads `config/models.json`, parses with `ModelsConfigSchema.parse()`, throws a startup error with the file path and reason on any failure
   - Validate that every provider name in the file is in the known set `{gemini, groq, cerebras, openrouter, custom}`; throw a startup error naming the unknown provider and task if not
