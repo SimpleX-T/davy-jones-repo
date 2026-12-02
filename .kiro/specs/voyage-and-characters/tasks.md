@@ -72,22 +72,22 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
 - [ ] 3. Checkpoint — Trait_Mapper complete
   - Ensure all trait-mapping tests pass. Ask the user if anything needs adjusting before continuing.
 
-- [ ] 4. Ghost_Material GLSL shaders
-  - [ ] 4.1 Write the vertex shader `apps/web/src/scenes/characters/ghost-material.vert`
+- [x] 4. Ghost_Material GLSL shaders
+  - [x] 4.1 Write the vertex shader `apps/web/src/scenes/characters/ghost-material.vert`
     - Declare uniforms: `u_time`, `u_driftFrequency`, `u_driftAmplitude`
     - Include Three.js skinning chunks (`skinning_pars_vertex`, `skinbase_vertex`, `skinnormal_vertex`, `skinning_vertex`)
     - Implement sinusoidal vertex drift along the world normal using the design formula
     - Compute `v_worldNormal` and `v_viewDir` varyings for the fragment shader
     - _Requirements: 8.4_
 
-  - [ ] 4.2 Write the fragment shader `apps/web/src/scenes/characters/ghost-material.frag`
+  - [x] 4.2 Write the fragment shader `apps/web/src/scenes/characters/ghost-material.frag`
     - Declare uniforms: `u_opacity`, `u_rimColor`, `u_rimIntensity`, `u_tintColor`, `u_tintStrength`
     - Implement Fresnel rim using `dot(v_worldNormal, v_viewDir)` with `pow(fresnel, 2.5)` sharpening
     - Apply cold tint overlay and add rim glow to the final colour
     - Output with `u_opacity` in the alpha channel
     - _Requirements: 8.1, 8.2, 8.3, 8.5_
 
-  - [ ] 4.3 Implement `ghost-material.ts` — material factory and tick function
+  - [x] 4.3 Implement `ghost-material.ts` — material factory and tick function
     - Implement `createGhostMaterial(driftFrequency: number): THREE.ShaderMaterial` with all uniforms initialised to design values
     - Implement `tickGhostMaterial(mat, dt)` that increments `u_time`
     - Set `transparent: true`, `depthWrite: false`, `side: THREE.FrontSide`
@@ -151,7 +151,7 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
     - When `reducedMotion` is true, disable vertex animation and render a static surface
     - _Requirements: 1.1, 1.10_
 
-- [ ] 10. Sky, stars, and clouds
+- [x] 10. Sky, stars, and clouds
   - Add `THREE.Sky` with sun position below the horizon inside `apps/web/src/acts/voyage/Voyage.tsx` or a dedicated `SkyEnvironment` component
   - Add a 2000-point star `PointsMaterial` with cold-white colour and low-amplitude opacity twinkle at 0.5 Hz
   - Add 2–4 drifting cloud billboard planes with low-opacity grey textures

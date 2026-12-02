@@ -12,13 +12,19 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@codesandbox/sandpack-react": "^2.20.0",
     "@djr/shared": "workspace:*",
+    "@monaco-editor/react": "^4.7.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
+    "@theatre/core": "^0.7.2",
+    "@webcontainer/api": "^1.6.4",
     "framer-motion": "^14.14.0",
     "gsap": "^3.15.1",
     "immer": "^11.2.14",
+    "jszip": "^3.10.2",
+    "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",
@@ -26,10 +32,12 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@theatre/studio": "^0.7.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }

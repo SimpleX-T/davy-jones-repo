@@ -15,6 +15,7 @@ export interface ParallaxLayerProps {
   lit?: boolean;
   fog?: boolean;
   renderOrder?: number;
+  opacity?: number;
 }
 
 /** A painted sprite plane at a fixed depth, anchored bottom-centre. */
@@ -28,6 +29,7 @@ export function ParallaxLayer({
   lit = false,
   fog = true,
   renderOrder = -10,
+  opacity = 1,
 }: ParallaxLayerProps) {
   return (
     <group position={[x, y, z]}>
@@ -39,6 +41,7 @@ export function ParallaxLayer({
         lit={lit}
         fog={fog}
         renderOrder={renderOrder}
+        opacity={opacity}
       />
     </group>
   );
