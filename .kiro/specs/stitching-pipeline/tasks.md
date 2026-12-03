@@ -131,8 +131,8 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Verify that a `sandpack` plan without a Vite entry file is rejected
     - _Requirements: 5.2, 5.3_
 
-- [ ] 9. Implement `Code_Generator`
-  - [ ] 9.1 Create `apps/server/src/services/fusion/generate.ts`
+- [x] 9. Implement `Code_Generator`
+  - [x] 9.1 Create `apps/server/src/services/fusion/generate.ts`
     - Implement `generate(plan: FusionPlan, donorSpecs: DonorSpec[], emit: (event: StitchEvent) => void): Promise<FileMap>`
     - Maintain a rolling context: a `compressFileHistory` output of all previously generated file signatures
     - For each file in `plan.files` in order:
@@ -148,21 +148,21 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 6.1–6.8_
 
-  - [ ]* 9.2 Write unit tests for `Code_Generator`
+  - [x]* 9.2 Write unit tests for `Code_Generator`
     - Verify `file_started`, `file_written`, and `organ_attached` events are emitted in the correct order using a mock emit function that records all calls
     - Verify that every generated file in the returned `FileMap` begins with a valid provenance header
     - Verify that the rolling context is compressed when the assembled prompt would exceed 80% of the context window
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6_
 
-- [ ] 10. Implement `Credits_Generator`
-  - [ ] 10.1 Create `apps/server/src/services/fusion/credits.ts`
+- [x] 10. Implement `Credits_Generator`
+  - [x] 10.1 Create `apps/server/src/services/fusion/credits.ts`
     - Implement `generate(fileMap: FileMap, donorSpecs: DonorSpec[], plan: FusionPlan): string` as a pure function (no LLM calls)
     - Output must include the Origin section (skeleton repo, creature concept, generation date), the Donors table (organ, repository, license, copyright notice), and the Licenses section (full SPDX text or expression per unique license)
     - Reproduce any `DonorSpec.copyrightNotice` verbatim without modification
     - Prepend the `CREDITS.md` provenance header identifying organ `metadata`, donor `stitching-pipeline`, license `MIT`
     - _Requirements: 7.1–7.5_
 
-  - [ ]* 10.2 Write unit tests for `Credits_Generator`
+  - [x]* 10.2 Write unit tests for `Credits_Generator`
     - Verify that all 7 donors appear in the generated output
     - Verify that a non-null `copyrightNotice` is reproduced character-for-character
     - Verify that the `CREDITS.md` provenance header is present and correctly formatted
