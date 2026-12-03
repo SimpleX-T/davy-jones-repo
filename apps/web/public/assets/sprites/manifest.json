@@ -1,1 +1,4912 @@
-[]
+[
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-0",
+    "file": "characters/kenney/head-0.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-1",
+    "file": "characters/kenney/head-1.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-2",
+    "file": "characters/kenney/head-2.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-3",
+    "file": "characters/kenney/head-3.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-4",
+    "file": "characters/kenney/head-4.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-5",
+    "file": "characters/kenney/head-5.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-6",
+    "file": "characters/kenney/head-6.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "head/skin-7",
+    "file": "characters/kenney/head-7.png",
+    "partType": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.95
+    },
+    "size": {
+      "w": 0.36,
+      "h": 0.35
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-0",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-1",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-2",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-3",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-4",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-5",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-6",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "jaw/skin-7",
+    "file": "characters/kenney/mouth.png",
+    "partType": "jaw",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.075,
+      "h": 0.0125
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/brow/head",
+    "file": "characters/kenney/brow.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.085,
+      "h": 0.023
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/captain-eye-l/head",
+    "file": "characters/kenney/eye-1.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-0-l/head",
+    "file": "characters/kenney/eye-0.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-0-r/head",
+    "file": "characters/kenney/eye-0.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-1-l/head",
+    "file": "characters/kenney/eye-1.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-1-r/head",
+    "file": "characters/kenney/eye-1.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-2-l/head",
+    "file": "characters/kenney/eye-2.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-2-r/head",
+    "file": "characters/kenney/eye-2.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-3-l/head",
+    "file": "characters/kenney/eye-3.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-3-r/head",
+    "file": "characters/kenney/eye-3.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-4-l/head",
+    "file": "characters/kenney/eye-4.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/eye-4-r/head",
+    "file": "characters/kenney/eye-4.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.044,
+      "h": 0.044
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-0/head",
+    "file": "characters/kenney/nose-0.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-1/head",
+    "file": "characters/kenney/nose-1.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-2/head",
+    "file": "characters/kenney/nose-2.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-3/head",
+    "file": "characters/kenney/nose-3.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-4/head",
+    "file": "characters/kenney/nose-4.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-5/head",
+    "file": "characters/kenney/nose-5.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-6/head",
+    "file": "characters/kenney/nose-6.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/face/nose-7/head",
+    "file": "characters/kenney/nose-7.png",
+    "partType": "face",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.052,
+      "h": 0.042
+    },
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/hair/captain/head",
+    "file": "characters/kenney/hair-captain.png",
+    "partType": "hair",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.331,
+      "h": 0.593
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/hair/hair-0/head",
+    "file": "characters/kenney/hair-0.png",
+    "partType": "hair",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.331,
+      "h": 0.248
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/hair/hair-1/head",
+    "file": "characters/kenney/hair-1.png",
+    "partType": "hair",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.331,
+      "h": 0.248
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/hair/hair-2/head",
+    "file": "characters/kenney/hair-2.png",
+    "partType": "hair",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.331,
+      "h": 0.593
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/hair/hair-3/head",
+    "file": "characters/kenney/hair-3.png",
+    "partType": "hair",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.35,
+      "h": 0.443
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/hair/hair-4/head",
+    "file": "characters/kenney/hair-4.png",
+    "partType": "hair",
+    "bone": "head",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.331,
+      "h": 0.593
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist/torso",
+    "file": "characters/kenney/shirt-3.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/alchemist/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary/torso",
+    "file": "characters/kenney/shirt-3.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/apothecary/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer/torso",
+    "file": "characters/kenney/shirt-1.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/astronomer/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith/torso",
+    "file": "characters/kenney/shirt-3.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/blacksmith/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain-boots/legL",
+    "file": "characters/kenney/boot.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.21,
+      "h": 0.2
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain-boots/legR",
+    "file": "characters/kenney/boot.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.21,
+      "h": 0.2
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.19,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.19,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.14,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.14,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain/torso",
+    "file": "characters/kenney/shirt-5.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.52,
+      "h": 0.64
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.15,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/captain/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.15,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer/torso",
+    "file": "characters/kenney/shirt-4.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/cartographer/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker/torso",
+    "file": "characters/kenney/shirt-2.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/clockmaker/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier/torso",
+    "file": "characters/kenney/shirt-4.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/courier/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower/torso",
+    "file": "characters/kenney/shirt-8.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/glassblower/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller/torso",
+    "file": "characters/kenney/shirt-8.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/jeweller/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant/torso",
+    "file": "characters/kenney/shirt-1.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/merchant/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist/torso",
+    "file": "characters/kenney/shirt-2.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naturalist/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer/torso",
+    "file": "characters/kenney/shirt-6.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/naval-officer/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator/torso",
+    "file": "characters/kenney/shirt-1.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/navigator/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter/torso",
+    "file": "characters/kenney/shirt-7.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/painter/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger/torso",
+    "file": "characters/kenney/shirt-6.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/rigger/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer/torso",
+    "file": "characters/kenney/shirt-5.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/ships-engineer/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician/torso",
+    "file": "characters/kenney/shirt-2.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/street-magician/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper/torso",
+    "file": "characters/kenney/shirt-7.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/tavern-keeper/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter/torso",
+    "file": "characters/kenney/shirt-5.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/treasure-hunter/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer-trim/torso",
+    "file": "characters/kenney/belt.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.06
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer/legL",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer/legR",
+    "file": "characters/kenney/trouser-leg.png",
+    "partType": "outfit",
+    "bone": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.185,
+      "h": 0.78
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer/lowerArmL",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer/lowerArmR",
+    "file": "characters/kenney/sleeve-lower.png",
+    "partType": "outfit",
+    "bone": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.135,
+      "h": 0.22
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer/torso",
+    "file": "characters/kenney/shirt-4.png",
+    "partType": "outfit",
+    "bone": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.5,
+      "h": 0.62
+    },
+    "tint": true,
+    "source": "https://kenney.nl/assets/modular-characters",
+    "license": "CC0-1.0",
+    "attribution": "Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer/upperArmL",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "layers/outfit/wanderer/upperArmR",
+    "file": "characters/kenney/sleeve-upper.png",
+    "partType": "outfit",
+    "bone": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "size": {
+      "w": 0.145,
+      "h": 0.34
+    },
+    "tint": true,
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-0",
+    "file": "characters/kenney/leg-0.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-1",
+    "file": "characters/kenney/leg-1.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-2",
+    "file": "characters/kenney/leg-2.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-3",
+    "file": "characters/kenney/leg-3.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-4",
+    "file": "characters/kenney/leg-4.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-5",
+    "file": "characters/kenney/leg-5.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-6",
+    "file": "characters/kenney/leg-6.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legL/skin-7",
+    "file": "characters/kenney/leg-7.png",
+    "partType": "legL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-0",
+    "file": "characters/kenney/leg-0.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-1",
+    "file": "characters/kenney/leg-1.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-2",
+    "file": "characters/kenney/leg-2.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-3",
+    "file": "characters/kenney/leg-3.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-4",
+    "file": "characters/kenney/leg-4.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-5",
+    "file": "characters/kenney/leg-5.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-6",
+    "file": "characters/kenney/leg-6.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "legR/skin-7",
+    "file": "characters/kenney/leg-7.png",
+    "partType": "legR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.03
+    },
+    "size": {
+      "w": 0.2,
+      "h": 0.92
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-0",
+    "file": "characters/kenney/lower-arm-0.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-1",
+    "file": "characters/kenney/lower-arm-1.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-2",
+    "file": "characters/kenney/lower-arm-2.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-3",
+    "file": "characters/kenney/lower-arm-3.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-4",
+    "file": "characters/kenney/lower-arm-4.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-5",
+    "file": "characters/kenney/lower-arm-5.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-6",
+    "file": "characters/kenney/lower-arm-6.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmL/skin-7",
+    "file": "characters/kenney/lower-arm-7.png",
+    "partType": "lowerArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-0",
+    "file": "characters/kenney/lower-arm-0.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-1",
+    "file": "characters/kenney/lower-arm-1.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-2",
+    "file": "characters/kenney/lower-arm-2.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-3",
+    "file": "characters/kenney/lower-arm-3.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-4",
+    "file": "characters/kenney/lower-arm-4.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-5",
+    "file": "characters/kenney/lower-arm-5.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-6",
+    "file": "characters/kenney/lower-arm-6.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "lowerArmR/skin-7",
+    "file": "characters/kenney/lower-arm-7.png",
+    "partType": "lowerArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.06
+    },
+    "size": {
+      "w": 0.12,
+      "h": 0.38
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-0",
+    "file": "characters/kenney/torso-0.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-1",
+    "file": "characters/kenney/torso-1.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-2",
+    "file": "characters/kenney/torso-2.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-3",
+    "file": "characters/kenney/torso-3.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-4",
+    "file": "characters/kenney/torso-4.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-5",
+    "file": "characters/kenney/torso-5.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-6",
+    "file": "characters/kenney/torso-6.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "torso/skin-7",
+    "file": "characters/kenney/torso-7.png",
+    "partType": "torso",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.97
+    },
+    "size": {
+      "w": 0.48,
+      "h": 0.66
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-0",
+    "file": "characters/kenney/upper-arm-0.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-1",
+    "file": "characters/kenney/upper-arm-1.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-2",
+    "file": "characters/kenney/upper-arm-2.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-3",
+    "file": "characters/kenney/upper-arm-3.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-4",
+    "file": "characters/kenney/upper-arm-4.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-5",
+    "file": "characters/kenney/upper-arm-5.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-6",
+    "file": "characters/kenney/upper-arm-6.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmL/skin-7",
+    "file": "characters/kenney/upper-arm-7.png",
+    "partType": "upperArmL",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-0",
+    "file": "characters/kenney/upper-arm-0.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-1",
+    "file": "characters/kenney/upper-arm-1.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-2",
+    "file": "characters/kenney/upper-arm-2.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-3",
+    "file": "characters/kenney/upper-arm-3.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-4",
+    "file": "characters/kenney/upper-arm-4.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-5",
+    "file": "characters/kenney/upper-arm-5.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-6",
+    "file": "characters/kenney/upper-arm-6.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  },
+  {
+    "lastChecked": "2026-12-03",
+    "id": "upperArmR/skin-7",
+    "file": "characters/kenney/upper-arm-7.png",
+    "partType": "upperArmR",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.08
+    },
+    "size": {
+      "w": 0.13,
+      "h": 0.36
+    },
+    "source": "apps/web/scripts/import-kenney.mjs (limb segments drawn in Kenney style)",
+    "license": "CC0-1.0",
+    "attribution": "Davy Jones' Repo; hands, necks and shoes by Kenney (www.kenney.nl)"
+  }
+]

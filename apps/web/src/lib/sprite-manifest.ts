@@ -70,6 +70,8 @@ export const SpriteEntrySchema = z
     anchor: z.object({ x: unit, y: unit }),
     /** World-unit size of the plane. */
     size: z.object({ w: z.number().positive(), h: z.number().positive() }),
+    /** White/greyscale art multiplied by the layer's colour (hair, cloth) so one sprite serves every trait colour. */
+    tint: z.boolean().optional(),
     source: z.string().min(1),
     license: z.string().min(1),
     attribution: z.string(),

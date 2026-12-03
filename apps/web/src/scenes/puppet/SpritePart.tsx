@@ -62,16 +62,17 @@ export function SpritePart({
   );
 
   const texture = ready ? sprite.texture : null;
+  const tint = ready && sprite.entry.tint ? placeholder.color : '#ffffff';
   const ghostMat = useMemo<ShaderMaterial | null>(
     () =>
       ghost
         ? createGhostMaterial(ghost, {
             map: texture,
-            color: texture ? '#ffffff' : placeholder.color,
+            color: texture ? tint : placeholder.color,
             halfSize: [finalSize.w / 2, finalSize.h / 2],
           })
         : null,
-    [ghost, texture, placeholder.color, finalSize.w, finalSize.h],
+    [ghost, texture, tint, placeholder.color, finalSize.w, finalSize.h],
   );
   useEffect(() => () => ghostMat?.dispose(), [ghostMat]);
   const ghostMesh = useRef<Mesh>(null);
@@ -83,6 +84,7 @@ export function SpritePart({
   if (ghostMat) {
     return (
       <mesh
+        key={ready ? 'ghost-sprite' : 'ghost-placeholder'}
         ref={ghostMesh}
         position={[ox, oy, 0]}
         rotation-z={rotation}
@@ -103,12 +105,22 @@ export function SpritePart({
       side: DoubleSide,
       fog,
       opacity,
+      color: tint,
     } as const;
     return (
-      <mesh position={[ox, oy, 0]} rotation-z={rotation} renderOrder={renderOrder}>
+      // Distinct keys per branch: reusing the placeholder's <mesh> would let R3F reset the removed
+      // `geometry` prop after the child plane attaches, leaving an empty geometry (invisible sprite).
+      <mesh key="sprite" position={[ox, oy, 0]} rotation-z={rotation} renderOrder={renderOrder}>
         <planeGeometry args={[finalSize.w, finalSize.h]} />
         {lit ? (
-          <meshStandardMaterial {...common} roughness={0.9} />
+          // Same self-light as the placeholders so art and placeholders read at one brightness.
+          <meshStandardMaterial
+            {...common}
+            roughness={0.9}
+            emissiveMap={sprite.texture}
+            emissive={tint}
+            emissiveIntensity={0.35}
+          />
         ) : (
           <meshBasicMaterial {...common} />
         )}
@@ -119,6 +131,7 @@ export function SpritePart({
   // Placeholder: flat colour, slightly translucent so it reads as "not final art".
   return (
     <mesh
+      key="placeholder"
       position={[ox, oy, 0]}
       rotation-z={rotation}
       renderOrder={renderOrder}

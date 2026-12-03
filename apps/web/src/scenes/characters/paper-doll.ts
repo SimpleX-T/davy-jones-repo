@@ -165,8 +165,8 @@ function outfitLayers(trade: Trade): [BodyPart, LayerSpec][] {
 function faceLayers(eyeColour: number, age: AgeAppearance): [BodyPart, LayerSpec][] {
   const eye = EYE_COLOURS[eyeColour] ?? EYE_COLOURS[0];
   const out: [BodyPart, LayerSpec][] = [
-    layer('face', `eye-${eyeColour}-l`, 'head', [-0.07, 0.2], 0.05, 0.032, 'oval', eye),
-    layer('face', `eye-${eyeColour}-r`, 'head', [0.07, 0.2], 0.05, 0.032, 'oval', eye),
+    layer('face', `eye-${eyeColour}-l`, 'head', [-0.065, 0.175], 0.044, 0.044, 'oval', eye),
+    layer('face', `eye-${eyeColour}-r`, 'head', [0.065, 0.175], 0.044, 0.044, 'oval', eye),
   ];
   if (age === 'older' || age === 'elder') {
     out.push(
@@ -178,37 +178,53 @@ function faceLayers(eyeColour: number, age: AgeAppearance): [BodyPart, LayerSpec
   return out;
 }
 
+// Hair pieces sit over the head like the Kenney modular-character hair (one piece per style,
+// tinted by hair colour): short styles cover the crown, long styles fall to the shoulders.
+const SHORT_HAIR = { y: 0.218, w: 0.331, h: 0.248 } as const;
+const LONG_HAIR = { y: 0.046, w: 0.331, h: 0.593 } as const;
+
 function hairLayers(style: number, colour: string): [BodyPart, LayerSpec][] {
   const v = `hair-${style}`;
   switch (style) {
     case 0: // short crop
-      return [layer('hair', v, 'head', [0, 0.33], 0.36, 0.12, 'rounded', colour)];
+      return [
+        layer('hair', v, 'head', [0, SHORT_HAIR.y], SHORT_HAIR.w, SHORT_HAIR.h, 'rounded', colour),
+      ];
     case 1: // medium wavy
-      return [layer('hair', v, 'head', [0, 0.29], 0.42, 0.22, 'oval', colour)];
+      return [
+        layer('hair', v, 'head', [0, SHORT_HAIR.y], SHORT_HAIR.w, SHORT_HAIR.h, 'oval', colour),
+      ];
     case 2: // long straight
       return [
-        layer('hair', v, 'head', [0, 0.33], 0.37, 0.13, 'rounded', colour),
-        layer('hair', `${v}-back`, 'head', [0, 0.14], 0.42, 0.46, 'rounded', colour, {
-          behind: true,
-        }),
+        layer('hair', v, 'head', [0, LONG_HAIR.y], LONG_HAIR.w, LONG_HAIR.h, 'rounded', colour),
       ];
     case 3: // tied back
-      return [
-        layer('hair', v, 'head', [0, 0.33], 0.36, 0.12, 'rounded', colour),
-        layer('hair', `${v}-tail`, 'head', [-0.19, 0.23], 0.1, 0.12, 'oval', colour, {
-          behind: true,
-        }),
-      ];
+      return [layer('hair', v, 'head', [0, 0.12], 0.35, 0.443, 'rounded', colour)];
     case 4: // braided
       return [
-        layer('hair', v, 'head', [0, 0.33], 0.36, 0.12, 'rounded', colour),
-        layer('hair', `${v}-braid`, 'head', [-0.17, 0.04], 0.06, 0.34, 'rounded', colour, {
-          behind: true,
-        }),
+        layer('hair', v, 'head', [0, LONG_HAIR.y], LONG_HAIR.w, LONG_HAIR.h, 'rounded', colour),
       ];
     default: // 5: close-shaved / bald
       return [];
   }
+}
+
+/** Brows (hair colour) and nose (skin tone). */
+function featureLayers(skinTone: number, skin: string, hair: string): [BodyPart, LayerSpec][] {
+  return [
+    layer(
+      'face',
+      `nose-${skinTone}`,
+      'head',
+      [0, 0.13],
+      0.052,
+      0.042,
+      'oval',
+      mixHex(skin, '#000000', 0.15),
+    ),
+    layer('face', 'brow', 'head', [-0.065, 0.225], 0.083, 0.035, 'rounded', hair),
+    layer('face', 'brow', 'head', [0.065, 0.225], 0.083, 0.035, 'rounded', hair),
+  ];
 }
 
 function facialHairLayers(kind: number, colour: string): [BodyPart, LayerSpec][] {
@@ -405,6 +421,7 @@ export function buildPaperDoll(traits: CharacterTraits): PaperDoll {
   place(parts, outfitLayers(traits.trade));
   place(parts, faceLayers(traits.eyeColour, age));
   place(parts, hairLayers(traits.hairStyle, hair));
+  place(parts, featureLayers(traits.skinTone, skin, hair));
   if (traits.genderExpression === 1) place(parts, facialHairLayers(traits.facialHair, hair));
   place(parts, accessoryLayers(traits.accessory));
   place(parts, rankLayers(traits.rank));
@@ -439,12 +456,16 @@ export function buildCaptainDoll(): PaperDoll {
     layer('outfit', 'captain-boots', 'legL', [0, -0.78], 0.21, 0.2, 'rounded', '#0e0c0a'),
     layer('outfit', 'captain-boots', 'legR', [0, -0.78], 0.21, 0.2, 'rounded', '#0e0c0a'),
     layer('outfit', 'captain-lapel', 'torso', [0, 0.36], 0.08, 0.52, 'rect', accent),
-    layer('face', 'captain-eye-l', 'head', [-0.07, 0.2], 0.05, 0.032, 'oval', '#3a2414'),
-    layer('face', 'captain-eyepatch', 'head', [0.07, 0.2], 0.08, 0.07, 'oval', '#0a0a0a'),
+    layer('face', 'captain-eye-l', 'head', [-0.065, 0.175], 0.044, 0.044, 'oval', '#3a2414'),
+    layer('face', 'captain-eyepatch', 'head', [0.065, 0.175], 0.08, 0.07, 'oval', '#0a0a0a'),
+    layer('face', 'nose-2', 'head', [0, 0.13], 0.052, 0.042, 'oval', mixHex(skin, '#000000', 0.15)),
+    layer('face', 'brow', 'head', [-0.065, 0.225], 0.083, 0.035, 'rounded', beard),
     layer('face', 'captain-lines', 'head', [0, 0.27], 0.18, 0.012, 'rect', '#5a3a2a', {
       opacity: 0.6,
     }),
-    layer('hair', 'captain', 'head', [0, 0.14], 0.42, 0.4, 'rounded', beard, { behind: true }),
+    layer('hair', 'captain', 'head', [0, LONG_HAIR.y], LONG_HAIR.w, LONG_HAIR.h, 'rounded', beard, {
+      behind: true,
+    }),
     layer('facialHair', 'captain-beard', 'jaw', [0, -0.09], 0.34, 0.24, 'oval', beard),
     layer('rank', 'captain-tricorn', 'head', [0, 0.43], 0.62, 0.17, 'oval', '#101010'),
     layer('rank', 'captain-tricorn-band', 'head', [0, 0.38], 0.46, 0.035, 'rect', accent),

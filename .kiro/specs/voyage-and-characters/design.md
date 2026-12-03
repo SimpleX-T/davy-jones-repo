@@ -1501,3 +1501,18 @@ The server endpoints are owned by another session and did not exist yet, so the 
 - **Act I.** `acts/harbor/Harbor.tsx` keeps the placeholder harbour and adds only a "Set sail" form (showcase wrecks, or a typed `owner/repo`) so that a voyage can start.
 - **Lint.** The React Compiler lint rules forbid mutating hook-returned objects. Per-frame three.js updates therefore go through element refs (`mesh.current.material`) rather than `useMemo` values.
 
+### 2026-12-03 — character sprites from Kenney Modular Characters (CC0)
+
+- **Source.** Character art comes from Kenney's [Modular Characters](https://kenney.nl/assets/modular-characters), which is CC0 (the pack's `license.txt` was checked). `apps/web/scripts/import-kenney.mjs` imports it, and each manifest entry records source, licence and attribution.
+  - Used as they are: the heads (8 tints, mapped 1:1 to skin tones 0–7), noses (per tint), eyes (mapped to the 5 eye colours), the mouth (on the jaw bone, so lip-sync moves it), brows, hair, shirts, hands, necks and shoes.
+  - Kenney's arms and legs are single curved pieces that cannot bend at the elbow on our two-segment rig. The importer instead draws straight limb segments in Kenney's flat style at the rig's sizes and pivots, with Kenney's hands and shoes composited onto the ends.
+- **Tinting.** Hair, brows, shirts, sleeves, trousers, belts and boots are white art. A new optional manifest field, `tint: true`, multiplies the texture by the layer's trait colour, so one sprite covers every hair colour and every trade.
+- **Paper-doll changes.**
+  - Each hair style is now one piece fitted to the Kenney head: 0 short crop → `whiteMan3`, 1 wavy → `whiteMan1`, 2 long → `whiteWoman3`, 3 tied → `whiteWoman6`, 4 braided → `whiteWoman1`.
+  - The separate back, tail and braid placeholder layers are gone.
+  - Eyes are round, and brows and a nose layer were added.
+- **Still placeholders**, logged with `[MISSING ASSET]`: facial hair, accessories, rank decorations, condition overlays, the captain's tricorn, eyepatch and lapel, and all environments and props. Kenney has no CC0 side-view gothic sea or lab art; the pirate pack is top-down.
+- **Bug fixed.**
+  - `SpritePart` reused one `<mesh>` across its placeholder and sprite branches. When a sprite loaded, R3F reset the removed `geometry` prop after the child `<planeGeometry>` attached, leaving an empty geometry, so lit sprites were invisible. The branches now have distinct keys.
+  - Lit sprites also get the placeholders' 0.35 self-light (`emissiveMap`), so art and placeholders read at the same brightness.
+

@@ -28,7 +28,9 @@ export function StageCanvas({ children, onReady, label }: StageCanvasProps) {
       dpr={dpr}
       camera={{ position: [0, 2, 9], fov: 40, near: 0.1, far: 400 }}
       gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
-      onCreated={({ gl }) => {
+      onCreated={({ gl, scene }) => {
+        // Dev/e2e hook: lets Playwright inspect the scene graph.
+        if (import.meta.env.DEV) (window as unknown as { __djrScene?: unknown }).__djrScene = scene;
         gl.toneMapping = ACESFilmicToneMapping;
         gl.outputColorSpace = SRGBColorSpace;
         onReady?.();
