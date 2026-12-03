@@ -10,7 +10,8 @@
     "start": "node --enable-source-maps dist/index.js",
     "test": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "models:check": "tsx --env-file-if-exists=../../.env scripts/models-check.ts"
+    "models:check": "tsx --env-file-if-exists=../../.env scripts/models-check.ts",
+    "seed:donors": "tsx --env-file-if-exists=../../.env scripts/seed-donors.ts"
   },
   "dependencies": {
     "@djr/autopsy": "workspace:*",

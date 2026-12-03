@@ -207,7 +207,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Verify that the `Content-Type: text/event-stream` header is set
     - _Requirements: 8.2, 8.4_
 
-- [ ] 14. Seed the donor pool with real embedding vectors
+- [x] 14. Seed the donor pool with real embedding vectors
   - Create `apps/server/scripts/seed-donors.ts`
     - For each entry in `pool.json`, compute a real 768-dimensional embedding by calling `LLMRouter` task `embeddings` with the entry's `summary` as input
     - Overwrite the placeholder `[0, 0, …]` embedding vectors in `pool.json` with the computed vectors

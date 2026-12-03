@@ -19,7 +19,8 @@
     "format:check": "prettier --check .",
     "assets:optimize": "tsx scripts/assets-optimize.ts",
     "eval:grounding": "tsx scripts/eval-grounding.ts",
-    "models:check": "pnpm --filter @djr/server models:check"
+    "models:check": "pnpm --filter @djr/server models:check",
+    "seed:donors": "pnpm --filter @djr/server seed:donors"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
