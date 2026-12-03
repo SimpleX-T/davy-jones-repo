@@ -6,13 +6,18 @@ import { webOrigins, type Env } from './env';
 import type { DbHandle } from './lib/db';
 import { adminRoutes } from './routes/admin';
 import { healthRoutes } from './routes/health';
+import { wreckRoutes } from './routes/wreck';
+import { WreckService } from './services/autopsy';
+import { GitHubClient, SqliteETagCache } from './services/github/client';
 
 export interface AppDeps {
   env: Env;
   db: DbHandle;
+  /** Injected in tests; defaults to a token-authenticated client with a SQLite ETag cache. */
+  github?: GitHubClient;
 }
 
-export async function buildApp({ env, db }: AppDeps): Promise<FastifyInstance> {
+export async function buildApp({ env, db, github }: AppDeps): Promise<FastifyInstance> {
   const app = Fastify({
     logger:
       env.NODE_ENV === 'test'
@@ -35,6 +40,11 @@ export async function buildApp({ env, db }: AppDeps): Promise<FastifyInstance> {
 
   await app.register(healthRoutes, { db });
   await app.register(adminRoutes, { db, env });
+
+  const gh =
+    github ??
+    new GitHubClient({ token: env.GITHUB_TOKEN, etagCache: new SqliteETagCache(db.sqlite) });
+  await app.register(wreckRoutes, { wrecks: new WreckService(db.sqlite, gh) });
 
   return app;
 }

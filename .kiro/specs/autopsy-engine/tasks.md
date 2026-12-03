@@ -13,140 +13,140 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
   - Configure `packages/autopsy/tsconfig.json` extending root config with strict mode
   - _Requirements: 9.4_
 
-- [ ] 2. Implement core types and constants
-  - [ ] 2.1 Create `packages/autopsy/src/types.ts` with `RepoSignals` and `StartupRecord` interfaces
+- [x] 2. Implement core types and constants
+  - [x] 2.1 Create `packages/autopsy/src/types.ts` with `RepoSignals` and `StartupRecord` interfaces
     - Define all 23 signal fields with correct types (dates, ratios, counts, enums)
     - _Requirements: 1.1, 8.1, 8.2, 8.3, 8.4, 8.5_
   
-  - [ ] 2.2 Create `packages/autopsy/src/engine.ts` with `SEA_METAPHORS` constant
+  - [x] 2.2 Create `packages/autopsy/src/engine.ts` with `SEA_METAPHORS` constant
     - Map all 9 `Cause` enum values to their sea metaphor strings
     - _Requirements: 4.2_
 
-- [ ] 3. Implement signal collection layer
-  - [ ] 3.1 Create `packages/autopsy/src/signal-collector.ts` with `ETagCache` interface and in-memory implementation
+- [x] 3. Implement signal collection layer
+  - [x] 3.1 Create `packages/autopsy/src/signal-collector.ts` with `ETagCache` interface and in-memory implementation
     - Implement cache with `get(url)` and `set(url, etag, body)` methods
     - _Requirements: 1.2_
   
-  - [ ] 3.2 Implement `collectSignals()` function skeleton with retry logic
+  - [x] 3.2 Implement `collectSignals()` function skeleton with retry logic
     - Add jittered exponential backoff (base 1s, factor 2, ±20% jitter, max 3 retries)
     - Add rate-limit detection from `X-RateLimit-Remaining` header
     - Track `missingFields` array for skipped signals
     - _Requirements: 1.3, 1.4_
   
-  - [ ] 3.3 Add GitHub API calls for base repo data and commit info
+  - [x] 3.3 Add GitHub API calls for base repo data and commit info
     - `GET /repos/{owner}/{repo}` for archived, stars, forks, issues, dates, description, license, is_fork
     - `GET /repos/{owner}/{repo}/commits?per_page=1` for last commit SHA and date
     - Use ETag cache for each request
     - _Requirements: 1.1_
   
-  - [ ] 3.4 Add GitHub API calls for contributor and commit frequency data
+  - [x] 3.4 Add GitHub API calls for contributor and commit frequency data
     - `GET /repos/{owner}/{repo}/stats/contributors` for total commits, top contributor percentage
     - `GET /repos/{owner}/{repo}/stats/commit_activity` for 52-week frequency array
     - Implement commit frequency decay calculation (last 3 months < 10% of first 3 months)
     - _Requirements: 1.1, 1.10, 1.11_
   
-  - [ ] 3.5 Add GitHub API calls for issues, PRs, and CI status
+  - [x] 3.5 Add GitHub API calls for issues, PRs, and CI status
     - `GET /repos/{owner}/{repo}/issues?state=open` with comment counts for unanswered ratio
     - `GET /repos/{owner}/{repo}/pulls?state=open` for PR count and stale age
     - `GET /repos/{owner}/{repo}/commits/HEAD/check-runs` for CI status
     - _Requirements: 1.1, 1.9_
   
-  - [ ] 3.6 Add dependency manifest detection and parsing
+  - [x] 3.6 Add dependency manifest detection and parsing
     - `GET /repos/{owner}/{repo}/contents/` to find manifest files
     - Parse `package.json`, `requirements.txt`, `Cargo.toml`, `go.mod`, `pom.xml`
     - Compute `dep_outdated_ratio` against known-deprecated package list
     - Handle missing manifests by setting ratio to 0
     - _Requirements: 1.5, 1.6_
   
-  - [ ] 3.7 Add fork analysis and README signal detection
+  - [x] 3.7 Add fork analysis and README signal detection
     - `GET /repos/{owner}/{repo}/forks` to count active forks after upstream
     - `GET /repos/{owner}/{repo}/readme` and extract first 2000 characters
     - Search README for all signal strings case-insensitively
     - Search description for signal strings
     - _Requirements: 1.7, 1.8_
   
-  - [ ]* 3.8 Write unit tests for signal collector
+  - [x]* 3.8 Write unit tests for signal collector
     - Test ETag caching behavior (second call uses cached response on 304)
     - Test retry logic with 429/5xx responses
     - Test partial result on rate-limit exhaustion
     - Test dep_outdated_ratio calculation with known manifests
     - Test README signal detection with strings at positions <2000 and >2000
 
-- [ ] 4. Checkpoint - Ensure signal collection tests pass
+- [x] 4. Checkpoint - Ensure signal collection tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Implement dead gate check
-  - [ ] 5.1 Create `packages/autopsy/src/dead-gate.ts` with `checkDeadGate()` function
+- [x] 5. Implement dead gate check
+  - [x] 5.1 Create `packages/autopsy/src/dead-gate.ts` with `checkDeadGate()` function
     - Implement three dead conditions (365 days since push, archived, <10 commits + >90 days old)
     - Return `{ dead: true }` or `{ dead: false, reason: string }`
     - Use `referenceDate` parameter for all date comparisons
     - _Requirements: 2.1, 2.2, 2.3, 2.4_
   
-  - [ ]* 5.2 Write property test for dead gate predicate
+  - [x]* 5.2 Write property test for dead gate predicate
     - **Property 2: Dead gate is a pure predicate**
     - **Validates: Requirements 2.2, 2.3**
   
-  - [ ]* 5.3 Write unit tests for dead gate boundary conditions
+  - [x]* 5.3 Write unit tests for dead gate boundary conditions
     - Test 364 days returns not dead, 365 days returns dead
     - Test archived=true always returns dead
     - Test commits boundary (9 vs 10 with age > 90 days)
 
-- [ ] 6. Implement cause-of-death rules
-  - [ ] 6.1 Create `packages/autopsy/src/rules/scuttled.ts`
+- [x] 6. Implement cause-of-death rules
+  - [x] 6.1 Create `packages/autopsy/src/rules/scuttled.ts`
     - Implement `matches()` function checking `archived === true`
     - Return `RuleResult` with cause, matched flag, and evidence items
     - _Requirements: 3.2_
   
-  - [ ] 6.2 Create `packages/autopsy/src/rules/abandoned-for-new-vessel.ts`
+  - [x] 6.2 Create `packages/autopsy/src/rules/abandoned-for-new-vessel.ts`
     - Check for README signals: "moved to", "superseded by", etc.
     - _Requirements: 3.3_
   
-  - [ ] 6.3 Create `packages/autopsy/src/rules/the-navy.ts`
+  - [x] 6.3 Create `packages/autopsy/src/rules/the-navy.ts`
     - Check README and description for "acquired by", "shut down", "legal", etc.
     - Check `StartupRecord.cause` for legal/acquisition values
     - _Requirements: 3.4_
   
-  - [ ] 6.4 Create `packages/autopsy/src/rules/storm.ts`
+  - [x] 6.4 Create `packages/autopsy/src/rules/storm.ts`
     - Check `StartupRecord.cause` for funding values
     - Check code repos for funding-related signals with <5 commits
     - _Requirements: 3.5_
   
-  - [ ] 6.5 Create `packages/autopsy/src/rules/never-left-port.ts`
+  - [x] 6.5 Create `packages/autopsy/src/rules/never-left-port.ts`
     - Check `total_commits < 10 AND repo_age_days > 30 AND days_between(created, last_push) < 60`
     - _Requirements: 3.6_
   
-  - [ ] 6.6 Create `packages/autopsy/src/rules/lone-sailor.ts`
+  - [x] 6.6 Create `packages/autopsy/src/rules/lone-sailor.ts`
     - Check `top_contributor_pct >= 0.90 AND days_since(last_push) > 548`
     - Check commit frequency decay (last 3 months < 10% of first 3 months)
     - _Requirements: 3.7_
   
-  - [ ] 6.7 Create `packages/autopsy/src/rules/hull-rot.ts`
+  - [x] 6.7 Create `packages/autopsy/src/rules/hull-rot.ts`
     - Check `dep_outdated_ratio >= 0.40 AND ci_last_status in [failure, timed_out, action_required] AND days_since(last_push) > 365`
     - Skip if `ci_last_status` is null (never configured)
     - _Requirements: 3.8_
   
-  - [ ] 6.8 Create `packages/autopsy/src/rules/mutiny.ts`
+  - [x] 6.8 Create `packages/autopsy/src/rules/mutiny.ts`
     - Check `forks_active_after_upstream >= 1 AND days_since(last_push) > 548`
     - _Requirements: 3.9_
   
-  - [ ] 6.9 Create `packages/autopsy/src/rules/abandoned-crew.ts`
+  - [x] 6.9 Create `packages/autopsy/src/rules/abandoned-crew.ts`
     - Check `days_since(last_push) > 548 AND unanswered_issues_ratio > 0.60 AND open_issues >= 5`
     - _Requirements: 3.10_
   
-  - [ ] 6.10 Create `packages/autopsy/src/rules/index.ts` barrel export
+  - [x] 6.10 Create `packages/autopsy/src/rules/index.ts` barrel export
     - Export all rule matchers in priority order array
   
-  - [ ]* 6.11 Write unit tests for each rule's exact boundary values
+  - [x]* 6.11 Write unit tests for each rule's exact boundary values
     - Test minimum input that fires each rule
     - Test maximum input that doesn't fire each rule
     - Test each rule's evidence item generation
     - _Requirements: 10.1_
 
-- [ ] 7. Checkpoint - Ensure rule tests pass
+- [x] 7. Checkpoint - Ensure rule tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Implement rule evaluator engine
-  - [ ] 8.1 Create `packages/autopsy/src/engine.ts` with `evaluateRules()` function
+- [x] 8. Implement rule evaluator engine
+  - [x] 8.1 Create `packages/autopsy/src/engine.ts` with `evaluateRules()` function
     - Iterate rules in priority order (0-8)
     - Assign first match as primary cause
     - Collect all subsequent matches as contributing factors
@@ -154,20 +154,20 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Merge evidence from all matching rules
     - _Requirements: 3.1, 3.11, 3.12_
   
-  - [ ]* 8.2 Write property test for single primary cause
+  - [x]* 8.2 Write property test for single primary cause
     - **Property 3: Exactly one primary cause**
     - **Validates: Requirements 3.1, 10.4**
   
-  - [ ]* 8.3 Write property test for contributing factors exclusion
+  - [x]* 8.3 Write property test for contributing factors exclusion
     - **Property 4: Contributing factors never contain the primary cause**
     - **Validates: Requirements 3.12, 10.5**
   
-  - [ ]* 8.4 Write property test for priority ordering
+  - [x]* 8.4 Write property test for priority ordering
     - **Property 12: Priority ordering holds for multi-rule matches**
     - **Validates: Requirements 3.1, 3.2-3.10**
 
-- [ ] 9. Implement output builder
-  - [ ] 9.1 Create `packages/autopsy/src/output-builder.ts` with `buildAutopsy()` function
+- [x] 9. Implement output builder
+  - [x] 9.1 Create `packages/autopsy/src/output-builder.ts` with `buildAutopsy()` function
     - Collect baseline evidence (last commit, last push, created, total commits, contributors, archived)
     - Merge rule-specific evidence from evaluator
     - Compute hash as `sha256(repoId + ":" + lastCommitSha).slice(0, 16)`
@@ -176,60 +176,60 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Set confidence based on `rateLimitHit` and signal estimation flags
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7_
   
-  - [ ]* 9.2 Write property tests for output builder
+  - [x]* 9.2 Write property tests for output builder
     - **Property 5: Evidence traceability** - all evidence items have label, value, raw
     - **Property 6: All Autopsy fields populated** - no undefined/null required fields
     - **Property 7: Hash is 16-char hex** - format validation
     - **Validates: Requirements 4.3, 4.4, 10.6, 4.1, 10.3, 4.6, 7.5**
 
-- [ ] 10. Implement startup adapter
-  - [ ] 10.1 Create `packages/autopsy/src/startup-adapter.ts` with `adaptStartupRecord()` function
+- [x] 10. Implement startup adapter
+  - [x] 10.1 Create `packages/autopsy/src/startup-adapter.ts` with `adaptStartupRecord()` function
     - Map known cause strings to `Cause` enum values
     - Default to `Storm` with `confidence: 'low'` for unknown causes
     - Build evidence from name, pitch, years, notes, sources
     - Compute hash as `sha256(name + ":" + years).slice(0, 16)`
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
   
-  - [ ]* 10.2 Write unit tests for startup adapter
+  - [x]* 10.2 Write unit tests for startup adapter
     - Test each known cause string maps correctly
     - Test unknown cause defaults to Storm
     - Test evidence generation from startup fields
 
-- [ ] 11. Wire together public API and add validation
-  - [ ] 11.1 Create `packages/autopsy/src/index.ts` with `runAutopsy()` function
+- [x] 11. Wire together public API and add validation
+  - [x] 11.1 Create `packages/autopsy/src/index.ts` with `runAutopsy()` function
     - Call `collectSignals()` → `checkDeadGate()` → `evaluateRules()` → `buildAutopsy()`
     - Validate output with `AutopsySchema.safeParse()`
     - Throw `AutopsyValidationError` on schema failure
     - Return `NotDead` result if dead gate fails
     - _Requirements: 9.1, 9.2_
   
-  - [ ] 11.2 Add `runAutopsyFromStartup()` function
+  - [x] 11.2 Add `runAutopsyFromStartup()` function
     - Call `adaptStartupRecord()` → `buildAutopsy()`
     - Validate with schema
     - _Requirements: 7.1_
   
-  - [ ] 11.3 Add `runAutopsyFromSignals()` pure function for testing
+  - [x] 11.3 Add `runAutopsyFromSignals()` pure function for testing
     - Accept pre-built `RepoSignals` → `checkDeadGate()` → `evaluateRules()` → `buildAutopsy()`
     - Skip network layer entirely
     - _Requirements: 5.1_
   
-  - [ ] 11.4 Export all public types and schemas
+  - [x] 11.4 Export all public types and schemas
     - Export `Cause`, `Autopsy`, `Evidence`, `NotDead`, `AutopsyResult`, `RepoSignals`, `StartupRecord`
     - Re-export schemas from `@djr/shared`
   
-  - [ ]* 11.5 Write property test for schema compliance
+  - [x]* 11.5 Write property test for schema compliance
     - **Property 11: Schema validation always passes for engine output**
     - **Validates: Requirements 9.1**
   
-  - [ ]* 11.6 Write property test for determinism
+  - [x]* 11.6 Write property test for determinism
     - **Property 1: Determinism** - same input produces deeply equal output
     - **Validates: Requirements 5.1, 5.2, 5.3**
 
-- [ ] 12. Checkpoint - Ensure API and validation tests pass
+- [x] 12. Checkpoint - Ensure API and validation tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 13. Create test fixtures
-  - [ ] 13.1 Create fixture files for all 9 causes
+- [x] 13. Create test fixtures
+  - [x] 13.1 Create fixture files for all 9 causes
     - `tests/fixtures/scuttled.json` with input signals and expected autopsy
     - `tests/fixtures/abandoned-for-new-vessel.json`
     - `tests/fixtures/the-navy.json`
@@ -242,39 +242,39 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - Each fixture includes full `RepoSignals` input and complete expected `Autopsy` output with all evidence labels
     - _Requirements: 10.2_
   
-  - [ ]* 13.2 Write fixture tests
+  - [x]* 13.2 Write fixture tests
     - Load each fixture, call `runAutopsyFromSignals()`, assert exact match on output
     - Assert all evidence labels and values match expected
     - _Requirements: 10.2_
 
-- [ ] 14. Add property-based test infrastructure
-  - [ ] 14.1 Create `packages/autopsy/tests/arbitraries.ts` with fast-check generators
+- [x] 14. Add property-based test infrastructure
+  - [x] 14.1 Create `packages/autopsy/tests/arbitraries.ts` with fast-check generators
     - `arbitraryRepoSignals` - generates valid signals with all fields in proper ranges
     - `arbitraryDeadRepoSignals` - filters to only signals that pass dead gate
     - `arbitraryStartupRecord` - generates valid startup records
     - _Requirements: 10.3_
   
-  - [ ]* 14.2 Write remaining property tests in `tests/properties.test.ts`
+  - [x]* 14.2 Write remaining property tests in `tests/properties.test.ts`
     - **Property 8: dep_outdated_ratio is valid** - ratio calculation correctness
     - **Property 9: unanswered_issues_ratio is valid** - ratio calculation correctness
     - **Property 10: README 2000-char window** - signal detection boundaries
     - **Validates: Requirements 1.5, 1.6, 1.9, 1.7**
 
-- [ ] 15. Add integration tests with mocked GitHub API
-  - [ ] 15.1 Create `packages/autopsy/tests/integration.test.ts` with MSW setup
+- [x] 15. Add integration tests with mocked GitHub API
+  - [x] 15.1 Create `packages/autopsy/tests/integration.test.ts` with MSW setup
     - Mock GitHub REST API endpoints with `msw`
     - Create 5 fixture sets (one per representative cause)
     - _Requirements: 10.3_
   
-  - [ ]* 15.2 Write end-to-end integration tests
+  - [x]* 15.2 Write end-to-end integration tests
     - Test full `runAutopsy()` path including signal collection
     - Test ETag caching (second call with same repo doesn't re-fetch)
     - Test retry logic (429 on first call, success on retry)
     - Test partial output on rate-limit exhaustion
     - _Requirements: 1.2, 1.3, 1.4, 6.4_
 
-- [ ] 16. Add edge case handling and tests
-  - [ ] 16.1 Implement edge case handling throughout the codebase
+- [x] 16. Add edge case handling and tests
+  - [x] 16.1 Implement edge case handling throughout the codebase
     - Zero commits: set `total_commits = 0`, `last_commit_date = null`, allow rules to evaluate
     - No README: set `readme_signals = []`, README-dependent rules don't fire
     - Null CI: skip HullRot rule (never-configured CI ≠ failing CI)
@@ -284,12 +284,12 @@ This plan breaks down the autopsy engine implementation into discrete coding tas
     - No rule matches: fallback to `AbandonedCrew` + `confidence: 'low'`
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7_
   
-  - [ ]* 16.2 Write unit tests for all edge cases
+  - [x]* 16.2 Write unit tests for all edge cases
     - Test each edge case scenario from Requirement 8
     - Assert correct handling and output for each
     - _Requirements: 10.8_
 
-- [ ] 17. Final checkpoint - Run full test suite
+- [x] 17. Final checkpoint - Run full test suite
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

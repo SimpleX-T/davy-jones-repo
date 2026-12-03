@@ -7,3 +7,4 @@ export * from './fusion';
 export * from './llm';
 export * from './narration';
 export * from './organ';
+export * from './wreck';

@@ -72,3 +72,30 @@ describe('shared schemas', () => {
     );
   });
 });
+
+describe('Autopsy dates (owner decision 4)', () => {
+  const base = {
+    repoId: 'o/r',
+    lastCommitSha: 'abc',
+    cause: 'NeverLeftPort',
+    contributingFactors: [],
+    seaMetaphor: 'Sank in the harbour',
+    evidence: [{ label: 'Total commits', value: '0', raw: 0 }],
+    confidence: 'low',
+    hash: '0123456789abcdef',
+  };
+  const dates = { created: '2020-01-01T00:00:00.000Z', lastPush: '2020-01-05T00:00:00.000Z' };
+
+  it('accepts a null lastCommit plus diedAt, and old autopsies without diedAt', async () => {
+    const { AutopsySchema } = await import('../src/autopsy');
+    expect(
+      AutopsySchema.safeParse({
+        ...base,
+        dates: { ...dates, lastCommit: null, diedAt: dates.lastPush },
+      }).success,
+    ).toBe(true);
+    expect(
+      AutopsySchema.safeParse({ ...base, dates: { ...dates, lastCommit: dates.lastPush } }).success,
+    ).toBe(true);
+  });
+});

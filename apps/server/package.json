@@ -13,6 +13,7 @@
     "models:check": "tsx --env-file-if-exists=../../.env scripts/models-check.ts"
   },
   "dependencies": {
+    "@djr/autopsy": "workspace:*",
     "@djr/shared": "workspace:*",
     "@dqbd/tiktoken": "^1.0.22",
     "@fastify/cors": "^11.4.3",
