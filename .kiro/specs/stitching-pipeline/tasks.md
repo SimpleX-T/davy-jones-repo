@@ -270,8 +270,8 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 7.4**
 
-- [ ] 16. Create integration test fixtures and integration tests
-  - [ ] 16.1 Create the five fixture sets under `apps/server/tests/fixtures/stitching/`
+- [x] 16. Create integration test fixtures and integration tests
+  - [x] 16.1 Create the five fixture sets under `apps/server/tests/fixtures/stitching/`
     - `fixture-01/`: TypeScript skeleton, all 7 donors from pool, `sandpack` runtime — `skeleton.json`, `donors.json`, `fusion-plan.json`, `expected-files.json`
     - `fixture-02/`: Python skeleton, 2 donors require live GitHub search fallback, `webcontainers` runtime
     - `fixture-03/`: Skeleton with `incomplete: true` (< 10 files), degenerate fusion plan
@@ -280,14 +280,14 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Each `expected-files.json` must list `{ path, provenanceHeader, donorId }[]` for all expected generated files
     - _Requirements: 12.1_
 
-  - [ ]* 16.2 Write integration tests in `apps/server/tests/integration/stitching/pipeline.integration.test.ts`
+  - [x]* 16.2 Write integration tests in `apps/server/tests/integration/stitching/pipeline.integration.test.ts`
     - For each of the 5 fixture sets: mock `LLMRouter` to return fixture-specific responses; run the full pipeline; assert all expected files are present with matching provenance headers
     - Assert `CREDITS.md` lists every donor referenced in any provenance header
     - Assert no donor with a non-permissive license appears in any generated creature across all fixture sets
     - Assert no LLM call in any fixture run exceeded the declared context window of its assigned model (record calls via mock)
     - _Requirements: 12.1–12.5_
 
-- [ ] 17. Final checkpoint — run `vitest --run` and confirm all tests pass
+- [x] 17. Final checkpoint — run `vitest --run` and confirm all tests pass
   - Ensure all unit, property-based, and integration tests pass. Ask the user if questions arise.
 
 ## Notes

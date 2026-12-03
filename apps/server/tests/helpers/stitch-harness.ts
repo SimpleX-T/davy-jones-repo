@@ -1,6 +1,14 @@
 // End-to-end stitching harness: real local git repos (file://), the real donor pool and
 // selector, a real SQLite database, and a scripted LLM.
-import { ORGANS, type FusionPlan, type Organ, type TaskName } from '@djr/shared';
+import {
+  ORGANS,
+  type DonorPoolEntry,
+  type FusionPlan,
+  type Organ,
+  type TaskName,
+} from '@djr/shared';
+import type { GitHubClient } from '@/services/github/client';
+import type { LiveDonorSearch } from '@/services/fusion/donors';
 import { openDb } from '@/lib/db';
 import { createStitchService } from '@/services/fusion';
 import { makeGitRepo } from './git-repo';
@@ -39,21 +47,35 @@ function repos() {
 }
 
 /** Plan built from the donors the planner prompt names (as a real model would). */
-export function planFromPrompt(prompt: string): FusionPlan {
+export function planFromPrompt(
+  prompt: string,
+  runtime: FusionPlan['runtime'] = 'sandpack',
+): FusionPlan {
   const donorOf = (organ: Organ) =>
     new RegExp(`^- ${organ} \\(.*?\\): (\\S+) \\[`, 'm').exec(prompt)![1]!;
-  const paths: Record<Organ, string[]> = {
-    Face: ['src/App.tsx', 'src/main.tsx'],
-    Brain: ['src/brain.ts'],
-    Heart: ['src/store.ts'],
-    Arms: ['src/api.ts'],
-    Legs: ['package.json', 'index.html'],
-    Voice: ['src/voice.ts'],
-    Eyes: ['src/eyes.ts'],
-  };
+  const paths: Record<Organ, string[]> =
+    runtime === 'webcontainers'
+      ? {
+          Face: ['client/index.html', 'client/app.js'],
+          Brain: ['server/brain.js'],
+          Heart: ['server/store.js'],
+          Arms: ['server/api.js'],
+          Legs: ['package.json', 'server/index.js'],
+          Voice: ['server/voice.js'],
+          Eyes: ['client/eyes.js'],
+        }
+      : {
+          Face: ['src/App.tsx', 'src/main.tsx'],
+          Brain: ['src/brain.ts'],
+          Heart: ['src/store.ts'],
+          Arms: ['src/api.ts'],
+          Legs: ['package.json', 'index.html'],
+          Voice: ['src/voice.ts'],
+          Eyes: ['src/eyes.ts'],
+        };
   return {
     creatureConcept: 'A lantern scheduler with opinions.',
-    runtime: 'sandpack',
+    runtime,
     files: ORGANS.flatMap((organ) =>
       paths[organ].map((path) => ({
         path,
@@ -82,15 +104,32 @@ export const HAPPY: Partial<
   codegen: (p) => codeFor(p),
 };
 
-export function stitchHarness(handlers = HAPPY, now?: () => Date) {
+export interface HarnessOptions {
+  now?: () => Date;
+  pool?: DonorPoolEntry[];
+  liveSearch?: LiveDonorSearch;
+  windows?: Partial<Record<TaskName, number>>;
+  /** Clone URL per repo id; unspecified ids use the default skeleton/donor repos. */
+  cloneUrls?: Record<string, string>;
+  github?: GitHubClient;
+}
+
+export function stitchHarness(handlers = HAPPY, nowOrOpts?: (() => Date) | HarnessOptions) {
+  const opts: HarnessOptions =
+    typeof nowOrOpts === 'function' ? { now: nowOrOpts } : (nowOrOpts ?? {});
   const { skeletonUrl, donorUrl } = repos();
-  const llm = scriptedLlm(handlers);
+  const llm = scriptedLlm(handlers, opts.windows);
   const db = openDb(':memory:');
   const service = createStitchService({
     db: db.db,
     llm,
-    now,
-    fetchOptions: { cloneUrl: (id) => (id === SKELETON_REPO ? skeletonUrl : donorUrl) },
+    now: opts.now,
+    pool: opts.pool,
+    liveSearch: opts.liveSearch,
+    github: opts.github,
+    fetchOptions: {
+      cloneUrl: (id) => opts.cloneUrls?.[id] ?? (id === SKELETON_REPO ? skeletonUrl : donorUrl),
+    },
   });
   return { llm, db, service, store: service.store };
 }
