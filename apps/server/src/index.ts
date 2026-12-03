@@ -6,7 +6,7 @@ import { initRouter } from './services/llm/router';
 const env = loadEnv();
 // Throws a startup error if config/models.json is missing or invalid (llm-router Req 2.3–2.5).
 const router = initRouter(db.sqlite, { env });
-const app = await buildApp({ env, db });
+const app = await buildApp({ env, db, llm: router });
 app.log.info(
   { enabledProviders: router.enabledProviders() },
   router.enabledProviders().length

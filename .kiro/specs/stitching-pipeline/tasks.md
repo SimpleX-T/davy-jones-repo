@@ -189,8 +189,8 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
 - [x] 12. Checkpoint — run `vitest --run` and confirm all current unit tests pass
   - Ensure all tests pass. Ask the user if questions arise.
 
-- [ ] 13. Implement the `POST /api/stitch` route
-  - [ ] 13.1 Create `apps/server/src/routes/stitch.ts`
+- [x] 13. Implement the `POST /api/stitch` route
+  - [x] 13.1 Create `apps/server/src/routes/stitch.ts`
     - Accept `POST /api/stitch` with a zod-validated body: `{ sessionId: string, skeletonRepo: string, donors: DonorSelection[] }` (exactly 7 donors)
     - Upsert a `StitchSession` row in SQLite; set `expires_at` to 30 minutes from `now`
     - Set response headers: `Content-Type: text/event-stream`, `Cache-Control: no-cache`, `Connection: keep-alive`
@@ -201,7 +201,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Register the route in `apps/server/src/index.ts`
     - _Requirements: 8.1–8.6_
 
-  - [ ]* 13.2 Write unit tests for the stitch route
+  - [x]* 13.2 Write unit tests for the stitch route
     - Verify that reconnecting with `Last-Event-ID: 3` causes only events with index > 3 to be replayed
     - Verify that a session older than 30 minutes responds with `stitch_failed { reason: "session_expired" }`
     - Verify that the `Content-Type: text/event-stream` header is set
