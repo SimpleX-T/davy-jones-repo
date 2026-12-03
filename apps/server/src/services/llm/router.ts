@@ -2,9 +2,7 @@
 // Spec: .kiro/specs/llm-router/design.md § Call Flow. `call()` never throws: every failure
 // path ends in an ExhaustedError that callers turn into an in-world degradation line.
 import { EventEmitter } from 'node:events';
-import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';
 import {
   EMBEDDING_DIMENSIONS,
