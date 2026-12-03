@@ -169,8 +169,8 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Verify the origin story section includes the skeleton repo, concept, and date
     - _Requirements: 7.2, 7.4, 7.3, 7.5_
 
-- [ ] 11. Implement the pipeline orchestrator
-  - [ ] 11.1 Create `apps/server/src/services/fusion/orchestrator.ts`
+- [x] 11. Implement the pipeline orchestrator
+  - [x] 11.1 Create `apps/server/src/services/fusion/orchestrator.ts`
     - Implement `run(session: StitchSession, emit: (event: StitchEvent) => void): Promise<void>`
     - Drive the linear stage machine: `skeleton_extraction` → `donor_embedding` → `donor_selection` → `fusion_planning` → `code_generation` → `credits_generation` → `complete`
     - After each stage completes, write the new stage name and any produced state to SQLite via the Drizzle `db` instance
@@ -180,13 +180,13 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - On successful completion, persist `creatureId` and emit `stitch_complete { sessionId, creatureId }`
     - _Requirements: 8.3, 8.4, 9.4, 9.5, 10.1_
 
-  - [ ]* 11.2 Write unit tests for the orchestrator
+  - [x]* 11.2 Write unit tests for the orchestrator
     - Verify that each successful stage transition persists the correct stage name to SQLite
     - Verify that a session already at stage `code_generation` skips `skeleton_extraction` and `donor_selection` on restart
     - Verify that exhausting the LLM provider chain emits `stitch_failed` with `reason: "llm_unavailable"`
     - _Requirements: 8.3, 8.4, 9.5_
 
-- [ ] 12. Checkpoint — run `vitest --run` and confirm all current unit tests pass
+- [x] 12. Checkpoint — run `vitest --run` and confirm all current unit tests pass
   - Ensure all tests pass. Ask the user if questions arise.
 
 - [ ] 13. Implement the `POST /api/stitch` route
