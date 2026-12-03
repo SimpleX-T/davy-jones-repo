@@ -3,6 +3,7 @@ import { ErrorBundleSchema } from '@djr/shared';
 import { collect } from './ErrorCapturePipeline';
 import { extractFirstWords, truncateWords } from './FirstWordsExtractor';
 import { SandpackRunner } from './SandpackRunner';
+import type { SandboxRunResult } from './SandboxRunner';
 
 describe('FirstWordsExtractor (awakening 11.3)', () => {
   it('returns the first non-empty line verbatim', () => {
@@ -49,5 +50,32 @@ describe('ErrorCapturePipeline (awakening 11.1)', () => {
     expect(b.smokeCheckFailures).toEqual([
       { checkType: 'smoke', expected: 'heading visible', actual: 'crashed' },
     ]);
+  });
+});
+
+describe('WebContainersRunner output classification', async () => {
+  const { classifyLine } = await import('./WebContainersRunner');
+  const blank = (): SandboxRunResult => ({
+    bundlerErrors: [],
+    runtimeExceptions: [],
+    consoleErrors: [],
+    didRender: false,
+    smokeCheckPassed: false,
+    interactionCheckPassed: false,
+    captureUnavailable: [],
+    firstOutput: null,
+  });
+
+  it('sorts process output into bundle categories', () => {
+    const r = blank();
+    classifyLine("Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/organs/heart.js'", 'run', r);
+    classifyLine("TypeError: Cannot read properties of null (reading 'level')", 'run', r);
+    classifyLine('(node:12) Warning: something deprecated', 'run', r);
+    classifyLine('The creature is listening on port 3000', 'run', r);
+    classifyLine('npm ERR! code E404', 'install', r);
+    expect(r.bundlerErrors).toHaveLength(2);
+    expect(r.runtimeExceptions).toHaveLength(1);
+    expect(r.consoleErrors).toHaveLength(1);
+    expect(r.firstOutput).toBe('The creature is listening on port 3000');
   });
 });

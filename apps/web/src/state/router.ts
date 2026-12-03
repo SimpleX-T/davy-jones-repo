@@ -2,6 +2,7 @@
 // restores its state without replaying from the harbour; state changes push history entries;
 // back/forward restore the linked state.
 import { useEffect } from 'react';
+import { withIso } from '@/lib/isolation';
 import { parseRoute, routeToEvent, urlForState, useJourney } from './journey';
 
 export function useUrlSync(): void {
@@ -16,7 +17,8 @@ export function useUrlSync(): void {
     if (initial) useJourney.getState().dispatch(initial);
 
     const unsub = useJourney.subscribe((s) => {
-      const url = urlForState(s);
+      // An isolated (/iso) document stays isolated across in-app navigation.
+      const url = withIso(urlForState(s), window.location.pathname);
       if (url !== window.location.pathname)
         window.history.pushState(null, '', url + window.location.search);
     });

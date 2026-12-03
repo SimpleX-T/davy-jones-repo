@@ -158,7 +158,7 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
   - Create `apps/web/src/acts/reveal/MonacoViewer.tsx`; load `@monaco-editor/react` with `readOnly: true`; for each `ProvenanceRegion` create `IModelDeltaDecoration` with `inlineClassName: 'provenance-annotation'` (left border `#406880`, subtle background tint); register `HoverProvider` to show full provenance header on click/focus of decorated range; render file tree sidebar as `<ul>` with keyboard navigation (arrow keys, Enter to select) and per-file Organ badge coloured by `DiagnosisPanel` palette; pre-select creature entry-point file on load; on Monaco bundle failure render syntax-highlighted `<pre>` with inline `<span>` provenance annotations
   - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7_
 
-- [ ] 25. Build `SandboxPreview.tsx` and `WebContainerPreview.tsx`
+- [x] 25. Build `SandboxPreview.tsx` and `WebContainerPreview.tsx`
   - Create `apps/web/src/acts/reveal/SandboxPreview.tsx`: switch between `SandpackProvider` and `WebContainerPreview` based on `creature.runtime`; show "Waking the creature…" loading indicator until first successful render; manage 60-second timeout via `useEffect` + `clearTimeout` — on timeout replace preview pane with `creature.fusionPlan.creatureConcept` text without hiding editor
   - Create `apps/web/src/acts/reveal/WebContainerPreview.tsx`: verify `crossOriginIsolated === true` on mount (render warning banner if false, attempt Sandpack fallback); mount `WebContainer`, write files via `webcontainerInstance.mount(fileTree)`, render `<iframe>` on `server-ready`; display inline error overlay on post-boot runtime errors
   - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6_

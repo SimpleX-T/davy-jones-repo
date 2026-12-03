@@ -225,11 +225,82 @@ code { color: #406880; font-size: 0.75rem; }
   },
 ];
 
+/** CSS and JSON carry no comment header. */
+const headerless = (path: string) => path.endsWith('.css') || path.endsWith('.json');
+
 export function creatureFileContent(f: (typeof CREATURE_FILES)[number]): string {
-  const isCss = f.path.endsWith('.css');
-  return (isCss ? '' : header(f.organ, f.donor, f.donorFile, f.license)) + f.body;
+  return (headerless(f.path) ? '' : header(f.organ, f.donor, f.donorFile, f.license)) + f.body;
 }
 
 export function headerLineCount(f: (typeof CREATURE_FILES)[number]): number {
-  return f.path.endsWith('.css') ? 0 : 6;
+  return headerless(f.path) ? 0 : 6;
 }
+
+/**
+ * The same creature as a dependency-free Node server: the fixture for `webcontainers` creatures
+ * (it needs a real Node process, so it cannot run in Sandpack).
+ */
+export const NODE_CREATURE_FILES: typeof CREATURE_FILES = [
+  {
+    path: 'package.json',
+    organ: 'Legs',
+    donor: 'drowned-fleet/lantern-cms',
+    donorFile: 'package.json',
+    license: 'MIT',
+    body:
+      JSON.stringify(
+        {
+          name: 'harbour-notice-board',
+          private: true,
+          type: 'module',
+          scripts: { start: 'node server.js' },
+        },
+        null,
+        2,
+      ) + '\n',
+  },
+  {
+    path: 'organs/voice.js',
+    organ: 'Voice',
+    donor: 'parrot-labs/squawk',
+    donorFile: 'src/squawk.lua',
+    license: 'MIT',
+    body: `export function speak(words) {
+  const line = String(words ?? '').trim();
+  return line ? line[0].toUpperCase() + line.slice(1) : 'Ahoy.';
+}
+`,
+  },
+  {
+    path: 'server.js',
+    organ: 'Legs',
+    donor: 'drowned-fleet/lantern-cms',
+    donorFile: 'bin/start.js',
+    license: 'MIT',
+    body: `import { createServer } from 'node:http';
+import { speak } from './organs/voice.js';
+
+const notices = [];
+
+const page = () => \`<!DOCTYPE html><html><head><title>Harbour notice board</title>
+<style>body{font-family:Georgia,serif;background:#0b0e15;color:#e8e4da;padding:2rem}</style></head>
+<body><h1>\${speak('ahoy. The tide is turning.')}</h1>
+<form method="post"><input name="n" placeholder="Pin a notice"><button>Pin it</button></form>
+<ul>\${notices.map((n) => \`<li>\${n}</li>\`).join('')}</ul></body></html>\`;
+
+createServer((req, res) => {
+  if (req.method === 'POST') {
+    let body = '';
+    req.on('data', (c) => (body += c));
+    req.on('end', () => {
+      const n = new URLSearchParams(body).get('n');
+      if (n) notices.push(n.replace(/[<>&]/g, ''));
+      res.writeHead(303, { location: '/' }).end();
+    });
+    return;
+  }
+  res.writeHead(200, { 'content-type': 'text/html' }).end(page());
+}).listen(3000, () => console.log('The creature is listening on port 3000'));
+`,
+  },
+];

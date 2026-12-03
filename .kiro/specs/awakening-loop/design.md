@@ -1065,3 +1065,18 @@ Decided by the product owner: characters are cut-out puppets (separate PNG body 
   - The grade warms from cold to warm as milestones advance (`fxLive.warmth`), with a chromatic-aberration baseline of 0.003.
 - **Creature voice.** The creature's voice is higher and slower than the captain's (pitch 1.35, rate 0.72), following `creature-voice.md`. Task 15 says "lower pitch"; the steering file wins.
 
+### 2026-12-03 — isolation scoped to /iso/*; WebContainers built
+
+- **Change from `tech.md` and VISION § 9.** COOP/COEP are no longer site-wide. Site-wide COEP `require-corp` blocked Sandpack's third-party bundler iframe in Firefox and Safari; the `credentialless` iframe workaround is Chromium-only. The user chose this on 2026-12-03.
+  - Only `/iso/*` is served isolated, in both `vite.config.ts` (middleware) and `render.yaml` (`headers` on `/iso/*`).
+  - `lib/isolation.ts` → `requireIsolation()` reloads the current route under `/iso` when a creature needs WebContainers. If it is already on `/iso` and still not isolated, it reports `unavailable` rather than looping.
+  - `parseRoute` ignores the prefix, and in-app navigation keeps it, so reloads stay isolated.
+  - Sandpack keeps its `credentialless` iframe, so it also works on an `/iso` page.
+  - Verified: the Sandpack preview renders in Firefox 159, and the WebContainers preview renders in Chromium under `/iso`.
+- **WebContainers.**
+  - `lib/webcontainer.ts` boots one shared WebContainer per page, mounts the files, runs `npm install` only when there are dependencies, and starts `scripts.dev`, then `scripts.start`, then `node <server|index|main|app>.js`. It resolves on `server-ready`.
+  - `WebContainersRunner` (awakening 10.3) sorts process output into bundler, runtime and console categories. "Rendered" means the server came up and stayed up. The interaction check is reported unavailable, as with Sandpack.
+  - `WebContainerPreview` (lab 25) shows the boot log until the server is ready, then the app in an iframe, with an overlay for errors after boot. The concept fallback applies after 120 s, since `npm install` can be slow.
+  - The mock fixture `creature-lantern-node` (any creature id ending in `-node`) is the same creature as a dependency-free Node server.
+- **Licensing note.** StackBlitz requires a commercial licence for production use of WebContainers by for-profit organisations. Check this before a commercial deployment.
+

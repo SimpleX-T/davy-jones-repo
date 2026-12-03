@@ -1,12 +1,13 @@
-// Live preview (lab Req 13). Sandpack's bundler runs in an iframe we create ourselves so it can be
-// `credentialless`: the page is cross-origin isolated (COEP require-corp) and the bundler sends no
-// COEP, so a plain iframe is blocked. "Waking the creature…" shows until the first render; runtime
+// Live preview (lab Req 13): Sandpack for `sandpack` creatures, WebContainers for `webcontainers`
+// ones. Sandpack's bundler runs in an iframe we create ourselves so it can be `credentialless`,
+// which keeps it working on an isolated (/iso) page too, where a plain iframe would be blocked. "Waking the creature…" shows until the first render; runtime
 // errors after that show as an overlay in the pane; with no render in 60 s the creature concept
 // stands in for the preview.
 import { useEffect, useRef, useState } from 'react';
 import { loadSandpackClient, type SandpackClient } from '@codesandbox/sandpack-client';
 import type { CreatureData } from '@djr/shared';
 import { credentiallessFrame, withTemplate } from '@/acts/awakening/SandpackRunner';
+import { WebContainerPreview } from './WebContainerPreview';
 
 export const PREVIEW_TIMEOUT_MS = 60_000;
 
@@ -112,14 +113,28 @@ function SandpackPane({ creature }: { creature: CreatureData }) {
 }
 
 export function SandboxPreview({ creature }: { creature: CreatureData }) {
-  if (creature.runtime === 'webcontainers') {
-    console.warn('[NOT BUILT] WebContainers preview: showing the creature concept instead');
-    return (
-      <Unavailable
-        creature={creature}
-        reason="This creature needs a WebContainer, which this version cannot start yet."
-      />
-    );
-  }
+  if (creature.runtime === 'webcontainers') return <WebContainerPane creature={creature} />;
   return <SandpackPane creature={creature} />;
+}
+
+/** Same waking indicator and 60 s fallback as the Sandpack pane. */
+function WebContainerPane({ creature }: { creature: CreatureData }) {
+  const [rendered, setRendered] = useState(false);
+  const [unavailable, setUnavailable] = useState<string | null>(null);
+  useEffect(() => {
+    if (rendered) return;
+    const t = setTimeout(
+      () => setUnavailable((u) => u ?? 'The creature did not wake within a minute.'),
+      PREVIEW_TIMEOUT_MS * 2,
+    );
+    return () => clearTimeout(t);
+  }, [rendered]);
+  if (unavailable && !rendered) return <Unavailable creature={creature} reason={unavailable} />;
+  return (
+    <WebContainerPreview
+      creature={creature}
+      onRendered={() => setRendered(true)}
+      onUnavailable={(reason) => setUnavailable(reason)}
+    />
+  );
 }

@@ -65,11 +65,13 @@ services:
       - key: VITE_API_URL
         sync: false # e.g. https://djr-server.onrender.com
     headers:
-      # Cross-origin isolation for WebContainers (SharedArrayBuffer).
-      - path: /*
+      # Cross-origin isolation for WebContainers (SharedArrayBuffer), only on /iso/* pages:
+      # site-wide COEP would block Sandpack's third-party iframe in Firefox/Safari
+      # (apps/web/src/lib/isolation.ts).
+      - path: /iso/*
         name: Cross-Origin-Opener-Policy
         value: same-origin
-      - path: /*
+      - path: /iso/*
         name: Cross-Origin-Embedder-Policy
         value: require-corp
       - path: /assets/*

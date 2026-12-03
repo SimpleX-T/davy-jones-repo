@@ -148,7 +148,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
     - `collectResult()` — reads bundler errors from the Sandpack `useSandpack` status, subscribes to the iframe's `console` and `error` events
     - _Requirements: 1.1, 1.4, 2.1–2.7_
 
-  - [ ] 10.3 Create `apps/web/src/acts/awakening/WebContainersRunner.tsx`
+  - [x] 10.3 Create `apps/web/src/acts/awakening/WebContainersRunner.tsx`
     - Implement the `SandboxRunner` interface using `@webcontainer/api`
     - `boot()` — calls `WebContainer.boot()`, mounts the file set, runs `npm install && npm start`; resolve within 30 seconds
     - Verify `crossOriginIsolated` is `true` at boot; if false, log a console warning (not an error)

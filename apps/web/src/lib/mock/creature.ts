@@ -8,7 +8,12 @@ import type {
   RepairHistoryEntry,
 } from '@djr/shared';
 import { DONOR_POOL, SKELETON_REPO } from './lab';
-import { CREATURE_FILES, creatureFileContent, headerLineCount } from './creature-source';
+import {
+  CREATURE_FILES,
+  creatureFileContent,
+  headerLineCount,
+  NODE_CREATURE_FILES,
+} from './creature-source';
 import { findWreck } from './wrecks';
 
 export const FIXTURE_CREATURE_ID = 'creature-lantern-01';
@@ -17,8 +22,8 @@ export const FIXTURE_SESSION_ID = 'lab-lantern-01';
 export const CREATURE_CONCEPT =
   'A harbour notice board: the dead lantern CMS still edits pages, but a tide-table brain reads the mood of every notice, a buoy cache remembers them, a semaphore arm flags them out, a parrot reads them aloud and a manifest reader takes cargo lists as input.';
 
-function generatedFiles(): GeneratedFile[] {
-  return CREATURE_FILES.map((f) => {
+function generatedFiles(source = CREATURE_FILES): GeneratedFile[] {
+  return source.map((f) => {
     const content = creatureFileContent(f);
     const lines = content.split('\n').length;
     const start = headerLineCount(f) + 1;
@@ -146,14 +151,16 @@ export function fixtureCreature(
   donors = fixtureDonors(),
 ): CreatureData {
   const wreck = findWreck('drowned-fleet', 'lantern-cms')!;
-  const files = generatedFiles();
+  // Ids ending in "-node" are the webcontainers variant of the same creature.
+  const runtime = creatureId.endsWith('-node') ? 'webcontainers' : 'sandpack';
+  const files = generatedFiles(runtime === 'webcontainers' ? NODE_CREATURE_FILES : CREATURE_FILES);
   return {
     creatureId,
     sessionId: FIXTURE_SESSION_ID,
-    runtime: 'sandpack',
+    runtime,
     fusionPlan: {
       creatureConcept: CREATURE_CONCEPT,
-      runtime: 'sandpack',
+      runtime,
       smokeCheck: 'A heading is visible; pinning a notice adds a row with a tide mood.',
       files: files.map((f) => ({
         path: f.path,
@@ -166,7 +173,7 @@ export function fixtureCreature(
     awakeningSession: {
       sessionId: FIXTURE_SESSION_ID,
       creatureId,
-      runtime: 'sandpack',
+      runtime,
       currentRound: 5,
       currentMilestone: 'speaking',
       maxRounds: 5,

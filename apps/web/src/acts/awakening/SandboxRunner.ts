@@ -37,40 +37,6 @@ export interface SandboxRunner {
 
 export const BOOT_TIMEOUT_MS = 30_000;
 
-/** WebContainers is not built in this pass: every category is reported as unavailable. */
-class UnavailableRunner implements SandboxRunner {
-  constructor(private readonly runtime: string) {
-    console.warn(`[NOT BUILT] ${runtime} sandbox runner: errors cannot be captured on the client`);
-  }
-  async load(): Promise<void> {}
-  async boot(): Promise<void> {}
-  async runSmokeCheck(d: string): Promise<SmokeCheckResult> {
-    return { passed: false, expected: d, actual: `${this.runtime} runner unavailable` };
-  }
-  async runInteractionCheck(d: string): Promise<InteractionCheckResult> {
-    return { passed: false, expected: d, actual: `${this.runtime} runner unavailable` };
-  }
-  collectResult(): SandboxRunResult {
-    return {
-      bundlerErrors: [],
-      runtimeExceptions: [],
-      consoleErrors: [],
-      didRender: false,
-      smokeCheckPassed: false,
-      interactionCheckPassed: false,
-      captureUnavailable: [
-        'bundlerErrors',
-        'runtimeExceptions',
-        'consoleErrors',
-        'smokeCheck',
-        'interactionCheck',
-      ],
-      firstOutput: null,
-    };
-  }
-  dispose(): void {}
-}
-
 export async function createSandboxRunner(
   runtime: 'sandpack' | 'webcontainers',
 ): Promise<SandboxRunner> {
@@ -78,5 +44,6 @@ export async function createSandboxRunner(
     const { SandpackRunner } = await import('./SandpackRunner');
     return new SandpackRunner();
   }
-  return new UnavailableRunner(runtime);
+  const { WebContainersRunner } = await import('./WebContainersRunner');
+  return new WebContainersRunner();
 }

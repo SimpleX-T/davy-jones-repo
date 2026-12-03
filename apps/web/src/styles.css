@@ -1011,3 +1011,13 @@ kbd {
     display: none;
   }
 }
+.preview__log {
+  margin: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 0.8rem 1rem;
+  font-size: 0.75rem;
+  color: #9fb0c0;
+  background: #070a10;
+  white-space: pre-wrap;
+}

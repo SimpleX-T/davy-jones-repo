@@ -31,6 +31,7 @@ import { AwakeningHUD } from './components/AwakeningHUD';
 import { CreatureAnimator, type CreaturePose } from './components/CreatureAnimator';
 import { collect } from './ErrorCapturePipeline';
 import { extractFirstWords } from './FirstWordsExtractor';
+import { requireIsolation } from '@/lib/isolation';
 import { createSandboxRunner, type SandboxRunner } from './SandboxRunner';
 import { ACT4_SHOTS, type Act4Shot } from './shots';
 
@@ -98,7 +99,13 @@ export default function Awakening() {
     let cancelled = false;
     api
       .creature(creatureId)
-      .then((c) => !cancelled && setCreature(c))
+      .then((c) => {
+        if (cancelled) return;
+        // WebContainers need an isolated page: reload under /iso before the stream starts.
+        if (c.runtime === 'webcontainers' && sandboxEnabled() && requireIsolation() === 'reloading')
+          return;
+        setCreature(c);
+      })
       .catch((err: unknown) => {
         console.error('[awakening] creature failed to load', err);
         if (!cancelled)

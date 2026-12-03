@@ -4,6 +4,7 @@
 //
 // Map/Set in the lab design's LabSlice are stored as a Record and an array so the slice stays
 // JSON-serialisable for /lab/:sessionId persistence (see Implementation notes).
+import { stripIso } from '@/lib/isolation';
 import { create } from 'zustand';
 import type { Autopsy, CharacterTraits, Diagnosis, DonorAssignment, Organ } from '@djr/shared';
 
@@ -315,7 +316,7 @@ export type Route =
   | { kind: 'creature'; creatureId: string };
 
 export function parseRoute(pathname: string): Route {
-  const parts = pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  const parts = stripIso(pathname).split('/').filter(Boolean).map(decodeURIComponent);
   if (parts[0] === 'wreck' && parts[1] && parts[2])
     return { kind: 'wreck', owner: parts[1], repo: parts[2] };
   if (parts[0] === 'lab' && parts[1] && parts[2] === 'awakening' && parts[3]) {
