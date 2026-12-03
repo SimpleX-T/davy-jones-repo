@@ -1,10 +1,10 @@
 // Read a repository's text sources for the skeleton and donor extractors (Requirement 1.1, 4.1).
 // Shallow `git clone` first (no API budget, whole tree); GitHub API fallback when git is missing
 // or the clone fails. File selection is deterministic: sorted paths, fixed filters and caps.
-import { execFile } from 'node:child_process';
-import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { execFile, spawn } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, relative } from 'node:path';
+import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { GitHubHttpError, type GitHubClient } from '../github/client';
 
@@ -120,21 +120,54 @@ export function capFiles(
   return { files: out.sort((a, b) => a.path.localeCompare(b.path)), truncated };
 }
 
-async function walk(root: string, dir = root): Promise<string[]> {
-  const out: string[] = [];
-  for (const e of await readdir(dir, { withFileTypes: true })) {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) {
-      if (!SKIP_DIRS.has(e.name) && !e.name.startsWith('.')) out.push(...(await walk(root, p)));
-    } else if (e.isFile()) out.push(relative(root, p).split('\\').join('/'));
-  }
-  return out;
+/** `git cat-file --batch`: read many blobs in one process. */
+function readBlobs(dir: string, shas: string[]): Promise<Map<string, Buffer>> {
+  return new Promise((resolve, reject) => {
+    const child = spawn('git', ['-C', dir, 'cat-file', '--batch'], {
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    const chunks: Buffer[] = [];
+    child.stdout.on('data', (c: Buffer) => chunks.push(c));
+    child.on('error', reject);
+    child.on('close', (code) => {
+      if (code !== 0) return reject(new Error(`git cat-file exited ${code}`));
+      const out = Buffer.concat(chunks);
+      const blobs = new Map<string, Buffer>();
+      let pos = 0;
+      while (pos < out.length) {
+        const nl = out.indexOf(0x0a, pos);
+        const [sha, type, size] = out.subarray(pos, nl).toString().split(' ');
+        if (type === 'missing' || !size) {
+          pos = nl + 1;
+          continue;
+        }
+        const start = nl + 1;
+        blobs.set(sha!, out.subarray(start, start + Number(size)));
+        pos = start + Number(size) + 1;
+      }
+      resolve(blobs);
+    });
+    child.stdin.end(shas.map((s) => `${s}\n`).join(''));
+  });
 }
 
+/**
+ * Shallow, blob-filtered clone **without checkout**: list the tree, then read only the wanted
+ * blobs (all ≤ maxFileBytes, so all already local). A checkout would lazily fetch every filtered
+ * blob one round trip at a time — minutes on repos with large assets.
+ */
 async function viaClone(repoId: string, opts: FetchRepoOptions): Promise<RepoSnapshot> {
   const dir = await mkdtemp(join(tmpdir(), 'djr-clone-'));
+  const maxBytes = opts.maxFileBytes ?? 64_000;
   try {
     const url = opts.cloneUrl?.(repoId) ?? `https://github.com/${repoId}.git`;
+    // GIT_NO_LAZY_FETCH: never fetch a filtered blob behind our back (git ≥ 2.44).
+    const env = {
+      ...process.env,
+      GIT_TERMINAL_PROMPT: '0',
+      GIT_LFS_SKIP_SMUDGE: '1',
+      GIT_NO_LAZY_FETCH: '1',
+    };
     await run(
       'git',
       [
@@ -142,23 +175,41 @@ async function viaClone(repoId: string, opts: FetchRepoOptions): Promise<RepoSna
         '--depth=1',
         '--single-branch',
         '--no-tags',
-        '--filter=blob:limit=256k',
+        '--no-checkout',
+        `--filter=blob:limit=${maxBytes}`,
         '--quiet',
         url,
         dir,
       ],
-      {
-        timeout: opts.cloneTimeoutMs ?? 90_000,
-        env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_LFS_SKIP_SMUDGE: '1' },
-      },
+      { timeout: opts.cloneTimeoutMs ?? 90_000, env },
     );
-    const commitSha = (await run('git', ['-C', dir, 'rev-parse', 'HEAD'])).stdout.trim();
-    const files: RepoFile[] = [];
-    for (const path of (await walk(dir)).filter(isWantedPath)) {
-      const full = join(dir, path);
-      if ((await stat(full)).size > (opts.maxFileBytes ?? 64_000)) continue;
-      files.push({ path, content: await readFile(full, 'utf8') });
+    const git = (...args: string[]) =>
+      run('git', ['-C', dir, ...args], { env, maxBuffer: 64 * 1024 * 1024 }).then((r) => r.stdout);
+    const commitSha = (await git('rev-parse', 'HEAD')).trim();
+    // Blobs present locally = exactly those under the filter limit; sizes come for free.
+    const present = new Map<string, number>();
+    for (const line of (await git('cat-file', '--batch-all-objects', '--batch-check')).split(
+      '\n',
+    )) {
+      const [sha, type, size] = line.split(' ');
+      if (type === 'blob') present.set(sha!, Number(size));
     }
+    // Paths → blob ids. No -l: sizes for filtered blobs would trigger lazy fetches.
+    const wanted: { path: string; sha: string }[] = [];
+    for (const entry of (await git('ls-tree', '-r', '-z', 'HEAD')).split('\0')) {
+      const m = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(entry);
+      if (!m) continue;
+      const size = present.get(m[1]!);
+      if (size !== undefined && size <= maxBytes && isWantedPath(m[2]!))
+        wanted.push({ sha: m[1]!, path: m[2]! });
+    }
+    const blobs = await readBlobs(
+      dir,
+      wanted.map((w) => w.sha),
+    );
+    const files: RepoFile[] = wanted
+      .filter((w) => blobs.has(w.sha))
+      .map((w) => ({ path: w.path, content: blobs.get(w.sha)!.toString('utf8') }));
     return { repoId, via: 'clone', commitSha, ...capFiles(files, opts) };
   } finally {
     await rm(dir, { recursive: true, force: true });

@@ -3,13 +3,7 @@ import { z } from 'zod';
 import { ORGAN_CAPABILITY, type DonorSelection, type DonorSpec, type Organ } from '@djr/shared';
 import type { GitHubClient } from '../../github/client';
 import { ask, type PipelineLlm } from '../llm';
-import {
-  fetchRepo,
-  filePriority,
-  type FetchRepoOptions,
-  type RepoFile,
-  type RepoSnapshot,
-} from '../repo-source';
+import { fetchRepo, type FetchRepoOptions, type RepoFile, type RepoSnapshot } from '../repo-source';
 import { fitSources } from '../summarise';
 
 export const DONOR_PROMPT_VERSION = 'donor-v1';
@@ -21,11 +15,30 @@ export const DonorLlmSchema = z.object({
 });
 
 const LICENSE_FILE = /(^|\/)(licen[cs]e|copying)(\.[a-z]+)?$/i;
-const COPYRIGHT = /(copyright\b|©)/i;
+// Strip comment delimiters around a header line: line comments, hash, block-comment stars and
+// HTML comment markers.
+const stripDelimiters = (line: string) =>
+  line
+    .replace(/^\s*(?:\/\/+|#+|\/?\*+!?|<!--|;+|--)?\s*/, '')
+    .replace(/\s*(?:\*\/|-->)\s*$/, '')
+    .trim();
 
 /**
- * Requirement 4.4 — the first `Copyright …` / `©` line in a file header (first 30 lines),
- * licence files first, then the rest in path order. Returned verbatim (trailing space trimmed).
+ * A notice line: starts with "Copyright" or "(c) <year>", or contains "©" anywhere. Prose that
+ * merely mentions a notice ("The above copyright notice …") is not one.
+ */
+export function noticeIn(line: string): string | null {
+  const text = stripDelimiters(line);
+  if (!text) return null;
+  if (/^copyright\s+(notice|holders?|owners?|and)\b/i.test(text)) return null;
+  if (/^(copyright\b|\(c\)\s+\d{4})/i.test(text) || text.includes('©')) return text;
+  return null;
+}
+
+/**
+ * Requirement 4.4 — the first copyright notice in a file header (first 30 lines), licence files
+ * first, then the rest in path order. The notice text is kept verbatim; only the surrounding
+ * comment delimiters are removed (see stripDelimiters).
  */
 export function findCopyrightNotice(files: RepoFile[]): string | null {
   const ordered = [...files].sort(
@@ -35,7 +48,8 @@ export function findCopyrightNotice(files: RepoFile[]): string | null {
   );
   for (const f of ordered) {
     for (const line of f.content.split('\n').slice(0, 30)) {
-      if (COPYRIGHT.test(line) && /\d{4}|©/.test(line)) return line.trim();
+      const notice = noticeIn(line);
+      if (notice) return notice;
     }
   }
   return null;
@@ -48,12 +62,34 @@ export function findLicenseText(files: RepoFile[]): string | null {
   );
 }
 
-/** README + manifest + top-level sources: the focused view the design asks for (Req 4.1). */
+const NOISE_DIR =
+  /(^|\/)(tests?|__tests__|spec|specs|examples?|demo|demos|bench|benchmarks?|docs?|scripts|website|site|fixtures|e2e)\//i;
+const CODE =
+  /\.(ts|tsx|js|jsx|mjs|cjs|py|rb|go|rs|java|kt|swift|c|h|cc|cpp|cs|php|lua|ex|dart|vue|svelte)$/i;
+
+/** Focus priority: README, manifest, src/lib code, root code, other code, everything else. */
+export function focusPriority(path: string): number {
+  const base = path.split('/').pop()!;
+  if (/^readme/i.test(base) && !path.includes('/')) return 0;
+  if (
+    /^(package\.json|pyproject\.toml|cargo\.toml|go\.mod|setup\.py|pom\.xml)$/i.test(base) &&
+    !path.includes('/')
+  )
+    return 1;
+  if (NOISE_DIR.test(path) || /\.(test|spec)\.[a-z]+$/i.test(base) || base.startsWith('.'))
+    return 9;
+  if (CODE.test(base) && /^(src|lib|source|pkg|internal|core)\//i.test(path)) return 2;
+  if (CODE.test(base) && !path.includes('/')) return 3;
+  if (CODE.test(base)) return 4;
+  return 8;
+}
+
+/** README + manifest + the library's own sources: the focused view the design asks for (Req 4.1). */
 export function focusFiles(files: RepoFile[], max = 25): RepoFile[] {
   return [...files]
-    .filter((f) => !LICENSE_FILE.test(f.path))
-    .filter((f) => f.path.split('/').length <= 3)
-    .sort((a, b) => filePriority(a.path) - filePriority(b.path) || a.path.localeCompare(b.path))
+    .filter((f) => !LICENSE_FILE.test(f.path) && focusPriority(f.path) < 9)
+    .filter((f) => f.path.split('/').length <= 4)
+    .sort((a, b) => focusPriority(a.path) - focusPriority(b.path) || a.path.localeCompare(b.path))
     .slice(0, max)
     .sort((a, b) => a.path.localeCompare(b.path));
 }

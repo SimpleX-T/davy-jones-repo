@@ -145,10 +145,36 @@ describe('DonorExtractor (task 7.2)', () => {
     for (const c of llm.calls) expect(c.tokens).toBeLessThanOrEqual(3000 * 0.8);
   });
 
+  it('focuses on README, manifest and library sources, not tests/examples/CI', async () => {
+    const { focusFiles } = await import('@/services/fusion/donors/extractor');
+    const picked = focusFiles(
+      [
+        'README.md',
+        'package.json',
+        '.travis.yml',
+        'bench/a.js',
+        'examples/x/index.html',
+        'test/a.test.js',
+        'src/index.ts',
+        'src/util/x.ts',
+        'index.js',
+        'CHANGELOG.md',
+      ].map((path) => ({ path, content: '' })),
+      5,
+    ).map((f) => f.path);
+    expect(picked).toEqual([
+      'index.js',
+      'package.json',
+      'README.md',
+      'src/index.ts',
+      'src/util/x.ts',
+    ]);
+  });
+
   it('finds © notices in source headers when there is no licence file', () => {
     expect(
       findCopyrightNotice([{ path: 'a.js', content: '/*!\n * lib v1 © 2021 Grace Hopper\n */' }]),
-    ).toBe('* lib v1 © 2021 Grace Hopper');
+    ).toBe('lib v1 © 2021 Grace Hopper');
     expect(findCopyrightNotice([{ path: 'a.js', content: 'no notice here' }])).toBeNull();
   });
 });
