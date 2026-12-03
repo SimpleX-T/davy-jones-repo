@@ -215,57 +215,57 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Log progress per entry; skip entries that already have non-zero embeddings
   - _Requirements: 2.2, 2.4_
 
-- [ ] 15. Write property-based tests (fast-check)
-  - [ ] 15.1 Create `apps/server/tests/properties/stitching.properties.test.ts` with the shared fast-check arbitraries from the design (`arbEmbedding`, `arbSkeletonSpec`, `arbPermissiveLicense`, `arbNonPermissiveLicense`, `arbDonorSpec`)
+- [x] 15. Write property-based tests (fast-check)
+  - [x] 15.1 Create `apps/server/tests/properties/stitching.properties.test.ts` with the shared fast-check arbitraries from the design (`arbEmbedding`, `arbSkeletonSpec`, `arbPermissiveLicense`, `arbNonPermissiveLicense`, `arbDonorSpec`)
     - Each test file must import from `@djr/shared`
     - _Requirements: 13.1_
 
-  - [ ]* 15.2 Write property test for Property 1: Determinism
+  - [x]* 15.2 Write property test for Property 1: Determinism
     - **Property 1: Determinism** — for any `(SkeletonSpec, DonorSpec[7], FusionPlan)` triple with mocked LLM providers returning fixture data, running the pipeline twice produces byte-identical `FileMap` entries (excluding `GENERATED:` timestamp line)
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 10.1, 10.3, 10.4, 13.1**
 
-  - [ ]* 15.3 Write property test for Property 2: License Gate
+  - [x]* 15.3 Write property test for Property 2: License Gate
     - **Property 2: License Gate** — for any donor pool containing a mix of permissive and non-permissive donors, `Donor_Selector.select()` never includes a donor whose license is absent or not in the permissive set
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 3.3, 3.7, 11.1, 11.2, 13.2**
 
-  - [ ]* 15.4 Write property test for Property 3: Semantic Distance Ordering
+  - [x]* 15.4 Write property test for Property 3: Semantic Distance Ordering
     - **Property 3: Semantic Distance Ordering** — for any pair of eligible donors `(A, B)` competing for the same organ, the selected donor has cosine distance ≥ the rejected donor's cosine distance from the skeleton
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 3.2, 13.3**
 
-  - [ ]* 15.5 Write property test for Property 4: Provenance Completeness
+  - [x]* 15.5 Write property test for Property 4: Provenance Completeness
     - **Property 4: Provenance Completeness** — for any generated file set, every file starts with a parseable provenance header, and every `DONOR:` identifier in any header appears in `CREDITS.md` with a matching `license` value
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 6.3, 7.2, 7.4, 11.3, 11.4, 13.4**
 
-  - [ ]* 15.6 Write property test for Property 5: Context Fitting
+  - [x]* 15.6 Write property test for Property 5: Context Fitting
     - **Property 5: Context Fitting** — for any prompt assembled by any pipeline stage, `estimateTokens(prompt)` does not exceed `contextWindow * 0.8`
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 1.3, 4.3, 6.6, 9.2, 9.3, 13.5**
 
-  - [ ]* 15.7 Write property test for Property 6: Donor Uniqueness
+  - [x]* 15.7 Write property test for Property 6: Donor Uniqueness
     - **Property 6: Donor Uniqueness** — for any complete 7-organ donor selection in a single session, the set of selected `repoId` values has exactly 7 distinct entries
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 3.6**
 
-  - [ ]* 15.8 Write property test for Property 7: SkeletonSpec Completeness
+  - [x]* 15.8 Write property test for Property 7: SkeletonSpec Completeness
     - **Property 7: SkeletonSpec Completeness** — for any repository whose fetched file content is non-empty, the produced `SkeletonSpec` has all required fields defined and non-empty
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 1.2, 4.2**
 
-  - [ ]* 15.9 Write property test for Property 8: Embedding Dimension Invariant
+  - [x]* 15.9 Write property test for Property 8: Embedding Dimension Invariant
     - **Property 8: Embedding Dimension Invariant** — for any text string submitted to the `embeddings` task, the returned vector has exactly 768 elements regardless of which provider mock handles it
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 2.2, 2.5**
 
-  - [ ]* 15.10 Write property test for Property 9: LLM Task Routing Invariant
+  - [x]* 15.10 Write property test for Property 9: LLM Task Routing Invariant
     - **Property 9: LLM Task Routing Invariant** — every LLM call issued by the pipeline uses a task ID that is a member of `{ skeleton.extract, donor.extract, fusion.plan, codegen, embeddings }`; no call may be issued with an unrecognised task ID
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 9.1**
 
-  - [ ]* 15.11 Write property test for Property 10: Copyright Verbatim Preservation
+  - [x]* 15.11 Write property test for Property 10: Copyright Verbatim Preservation
     - **Property 10: Copyright Verbatim Preservation** — for any `DonorSpec` whose `copyrightNotice` is a non-null, non-empty string, the exact string appears unmodified in the generated `CREDITS.md`
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 7.4**
