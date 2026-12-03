@@ -22,6 +22,7 @@ import {
 import { loadEnv, type Env } from '../../env';
 import { LlmCache } from '../../lib/cache';
 import { CircuitBreaker } from '../../lib/circuit-breaker';
+import { findUp } from '../../lib/find-up';
 import { BudgetGuard } from './budget';
 import { compressPrompt, countTokens, estimateTokens } from './context';
 import {
@@ -45,17 +46,6 @@ export const DEFAULT_LOCAL_MODEL = 'Xenova/all-MiniLM-L6-v2';
  * from this module — works from src/ under tsx and from the bundled dist/ alike.
  */
 export const DEFAULT_MODELS_CONFIG = process.env.MODELS_CONFIG_PATH || findUp('config/models.json');
-
-function findUp(relative: string): string {
-  let dir = dirname(fileURLToPath(import.meta.url));
-  for (;;) {
-    const candidate = join(dir, relative);
-    if (existsSync(candidate)) return candidate;
-    const parent = dirname(dir);
-    if (parent === dir) return join(process.cwd(), relative); // reported by the startup error
-    dir = parent;
-  }
-}
 
 export const schemaCorrection = (message: string) =>
   `Your response did not match the required schema. Validation error: ${message}. Please correct your response.`;

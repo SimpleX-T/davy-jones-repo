@@ -46,19 +46,19 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - `formatProvenanceHeader`: one assertion per supported file extension, verifying correct comment delimiters and all five fields are present
     - _Requirements: 1.3, 6.3, 9.3_
 
-- [ ] 4. Implement the `cosineDistance` function and donor pool infrastructure
-  - [ ] 4.1 Create `apps/server/src/services/fusion/donors/cosine-distance.ts`
+- [x] 4. Implement the `cosineDistance` function and donor pool infrastructure
+  - [x] 4.1 Create `apps/server/src/services/fusion/donors/cosine-distance.ts`
     - `cosineDistance(a: number[], b: number[]): number` — implement dot product, magnitudes, and `1 - dot / (magA * magB)`; return `1` when either vector has zero magnitude
     - Both vectors must be the same length; throw if lengths differ
     - _Requirements: 3.1, 3.2_
 
-  - [ ] 4.2 Create `apps/server/src/services/donors/pool.json` with at least 7 seed donor entries, one per `Organ`
+  - [x] 4.2 Create `apps/server/src/services/donors/pool.json` with at least 7 seed donor entries, one per `Organ`
     - Each entry must conform to `DonorPoolEntry`: `id`, `repo`, `capability` (one of the seven `Organ` values), `license` (SPDX), `embedding` (768-dimensional `number[]` of zeros as a placeholder until `pnpm seed:donors` fills real vectors), `summary`
     - Suggested entries (plausible real repos): `Face` → `shadcn-ui/ui` (MIT), `Brain` → `vercel/ai` (Apache-2.0), `Heart` → `drizzle-team/drizzle-orm` (Apache-2.0), `Arms` → `googleapis/google-api-nodejs-client` (Apache-2.0), `Legs` → `vercel/next.js` (MIT), `Voice` → `hashicorp/nodemailer` → use `nodemailer/nodemailer` (MIT), `Eyes` → `juliencrn/usehooks-ts` (MIT)
     - Add a `README` comment in pool.json explaining placeholder embeddings
     - _Requirements: 2.1, 2.2_
 
-  - [ ] 4.3 Implement `Donor_Selector` in `apps/server/src/services/fusion/donors/index.ts`
+  - [x] 4.3 Implement `Donor_Selector` in `apps/server/src/services/fusion/donors/index.ts`
     - Load and validate `pool.json` entries against the pool entry schema
     - `select(skeletonSpec, organs, seed)`: for each organ, filter candidates by `capability` tag and permissive license set; compute `cosineDistance` against `skeletonSpec.embedding`; sort descending; assign top candidate; skip any `repoId` already assigned to another organ
     - `reroll(sessionId, organ, currentAssignments)`: pop the next highest-distance eligible donor not already assigned in `currentAssignments`
@@ -67,7 +67,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Emit `donors_selected` internal event once all 7 organs are assigned
     - _Requirements: 2.1, 2.3, 3.1–3.7, 11.1, 11.2_
 
-  - [ ]* 4.4 Write unit tests for `cosineDistance`
+  - [x]* 4.4 Write unit tests for `cosineDistance`
     - Identical vectors → distance `0`
     - Zero vector (either side) → distance `1`
     - Orthogonal vectors → distance `1`
@@ -75,13 +75,13 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Mismatched lengths → throws
     - _Requirements: 3.1, 3.2_
 
-  - [ ]* 4.5 Write unit tests for `Donor_Selector`
+  - [x]* 4.5 Write unit tests for `Donor_Selector`
     - Verify that a non-permissive-license candidate is never selected even when it has the highest cosine distance
     - Verify that the same donor is not assigned to two organs
     - Verify reroll returns the second-highest candidate on the first call and the third-highest on the second
     - _Requirements: 3.3, 3.6, 3.4_
 
-- [ ] 5. Checkpoint — run `vitest --run` and confirm tasks 3–4 unit tests pass
+- [x] 5. Checkpoint — run `vitest --run` and confirm tasks 3–4 unit tests pass
   - Ensure all tests pass. Ask the user if questions arise.
 
 - [ ] 6. Implement `Skeleton_Extractor`
