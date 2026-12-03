@@ -1,8 +1,9 @@
 // Wiring for the stitching pipeline (one place that builds the object graph).
 import type { BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
-import { ExhaustedError, type TaskName } from '@djr/shared';
+import { ExhaustedError, type DonorPoolEntry, type TaskName } from '@djr/shared';
 import type { GitHubClient } from '../github/client';
-import { DonorSelector, loadDonorPool } from './donors';
+import { DonorSelector, loadDonorPool, type LiveDonorSearch } from './donors';
+import { githubDonorSearch } from './donors/live-search';
 import { DonorExtractor } from './donors/extractor';
 import { CodeGenerator } from './generate';
 import type { PipelineLlm } from './llm';
@@ -26,6 +27,10 @@ export interface StitchServiceDeps {
   fetchOptions?: FetchRepoOptions;
   now?: () => Date;
   log?: (msg: string, data?: Record<string, unknown>) => void;
+  /** Override the shipped pool (tests). */
+  pool?: DonorPoolEntry[];
+  /** Override the live GitHub search fallback (defaults to GitHub search when `github` is set). */
+  liveSearch?: LiveDonorSearch;
 }
 
 export function createStitchService({
@@ -35,9 +40,14 @@ export function createStitchService({
   fetchOptions,
   now,
   log,
+  pool,
+  liveSearch,
 }: StitchServiceDeps): StitchService {
   const store = new StitchStore(db, now);
-  const selector = new DonorSelector(loadDonorPool());
+  const selector = new DonorSelector(
+    pool ?? loadDonorPool(),
+    liveSearch ?? (github ? githubDonorSearch(github, llm) : undefined),
+  );
   const orchestrator = new Orchestrator({
     store,
     llm,
