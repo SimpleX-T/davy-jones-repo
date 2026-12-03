@@ -16,12 +16,12 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
   - _Requirements: 1.2, 2.2, 4.2, 5.4, 6.2–6.5, 7.1, 8.1, 8.5, 8.6_
   - **Affects: packages/shared**
 
-- [ ] 2. Set up SQLite database schema with Drizzle ORM
+- [x] 2. Set up SQLite database schema with Drizzle ORM
   - [x] 2.1 Create `apps/server/src/lib/db.ts` — initialise the `better-sqlite3` database, wire Drizzle ORM, and export the `db` instance
     - Persist to the path set by the `DATABASE_PATH` env variable (default `./data/djr.db`)
     - _Requirements: 8.3_
 
-  - [ ] 2.2 Create `apps/server/src/schemas/stitch-session.schema.ts` with the `stitch_sessions` and `stitch_events` Drizzle table definitions
+  - [x] 2.2 Create `apps/server/src/schemas/stitch-session.schema.ts` with the `stitch_sessions` and `stitch_events` Drizzle table definitions
     - `stitch_sessions`: `session_id` (PK), `skeleton_repo`, `donor_ids` (JSON text), `stage`, `creature_id` (nullable), `created_at`, `updated_at`, `expires_at`
     - `stitch_events`: `id` (autoincrement PK), `session_id` (FK → `stitch_sessions`), `event_json`, `created_at`
     - Run `db.run(sql\`CREATE TABLE IF NOT EXISTS ...\`)` migration on startup; no migration tool required

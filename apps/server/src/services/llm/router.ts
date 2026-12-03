@@ -171,6 +171,19 @@ export class LlmRouter {
     return [...this.enabled.keys()];
   }
 
+  /**
+   * The largest context window a call for `task` can reach: the biggest window among enabled
+   * chain entries (the router skips entries too small for a prompt), or among all entries when
+   * none is enabled. Callers size prompts to 80 % of this (stitching-pipeline context fitting).
+   */
+  contextWindow(task: TaskName): number {
+    const chain = this.chains.get(task) ?? [];
+    const usable = chain.filter(
+      (m) => m.provider === 'local' || this.enabled.has(m.provider as RemoteProvider),
+    );
+    return Math.max(0, ...(usable.length ? usable : chain).map((m) => m.contextWindow));
+  }
+
   async call<T = string>(
     task: TaskName,
     prompt: string | Message[],
