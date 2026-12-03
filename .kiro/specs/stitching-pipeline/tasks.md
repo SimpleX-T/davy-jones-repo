@@ -16,49 +16,49 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
   - _Requirements: 1.2, 2.2, 4.2, 5.4, 6.2–6.5, 7.1, 8.1, 8.5, 8.6_
   - **Affects: packages/shared**
 
-- [ ] 2. Set up SQLite database schema with Drizzle ORM
+- [x] 2. Set up SQLite database schema with Drizzle ORM
   - [x] 2.1 Create `apps/server/src/lib/db.ts` — initialise the `better-sqlite3` database, wire Drizzle ORM, and export the `db` instance
     - Persist to the path set by the `DATABASE_PATH` env variable (default `./data/djr.db`)
     - _Requirements: 8.3_
 
-  - [ ] 2.2 Create `apps/server/src/schemas/stitch-session.schema.ts` with the `stitch_sessions` and `stitch_events` Drizzle table definitions
+  - [x] 2.2 Create `apps/server/src/schemas/stitch-session.schema.ts` with the `stitch_sessions` and `stitch_events` Drizzle table definitions
     - `stitch_sessions`: `session_id` (PK), `skeleton_repo`, `donor_ids` (JSON text), `stage`, `creature_id` (nullable), `created_at`, `updated_at`, `expires_at`
     - `stitch_events`: `id` (autoincrement PK), `session_id` (FK → `stitch_sessions`), `event_json`, `created_at`
     - Run `db.run(sql\`CREATE TABLE IF NOT EXISTS ...\`)` migration on startup; no migration tool required
     - _Requirements: 8.3, 8.4_
 
-- [ ] 3. Implement pure utility modules
-  - [ ] 3.1 Create `apps/server/src/services/fusion/context-fitting.ts`
+- [x] 3. Implement pure utility modules
+  - [x] 3.1 Create `apps/server/src/services/fusion/context-fitting.ts`
     - `estimateTokens(text: string): number` — returns `Math.ceil(text.length * 0.25)`
     - `fitsInContext(prompt: string, contextWindow: number): boolean` — returns `estimateTokens(prompt) <= contextWindow * 0.8`
     - `compressFileHistory(files: { path: string; content: string }[]): string` — replaces each file body with its exported function/type signatures (strip function bodies, keep signatures), joined into a compact string
     - _Requirements: 1.3, 4.3, 6.6, 9.2, 9.3_
 
-  - [ ] 3.2 Create `apps/server/src/services/fusion/provenance.ts`
+  - [x] 3.2 Create `apps/server/src/services/fusion/provenance.ts`
     - `formatProvenanceHeader(opts: { organ: string; donorId: string; donorFilePaths: string[]; license: string; generatedAt: string }, filePath: string): string`
     - Choose comment syntax from file extension: `.ts`/`.tsx`/`.js`/`.jsx`/`.css` → `/* … */`; `.py`/`.sh`/`.rb`/`.toml`/`.yaml`/`.yml` → `# …`; `.html`/`.svg`/`.xml` → `<!-- … -->`; `.md` → `[//]: # (…)` per line; all others → `/* … */`
     - Produce exactly the header format defined in the design (`ORGAN`, `DONOR`, `DONOR_FILES`, `LICENSE`, `GENERATED` fields)
     - _Requirements: 6.3, 7.5_
 
-  - [ ]* 3.3 Write unit tests for `context-fitting.ts` and `provenance.ts`
+  - [x]* 3.3 Write unit tests for `context-fitting.ts` and `provenance.ts`
     - `estimateTokens`: verify the `chars × 0.25` formula at known lengths
     - `fitsInContext`: boundary at exactly 80% of context window (just under → `true`; just over → `false`)
     - `formatProvenanceHeader`: one assertion per supported file extension, verifying correct comment delimiters and all five fields are present
     - _Requirements: 1.3, 6.3, 9.3_
 
-- [ ] 4. Implement the `cosineDistance` function and donor pool infrastructure
-  - [ ] 4.1 Create `apps/server/src/services/fusion/donors/cosine-distance.ts`
+- [x] 4. Implement the `cosineDistance` function and donor pool infrastructure
+  - [x] 4.1 Create `apps/server/src/services/fusion/donors/cosine-distance.ts`
     - `cosineDistance(a: number[], b: number[]): number` — implement dot product, magnitudes, and `1 - dot / (magA * magB)`; return `1` when either vector has zero magnitude
     - Both vectors must be the same length; throw if lengths differ
     - _Requirements: 3.1, 3.2_
 
-  - [ ] 4.2 Create `apps/server/src/services/donors/pool.json` with at least 7 seed donor entries, one per `Organ`
+  - [x] 4.2 Create `apps/server/src/services/donors/pool.json` with at least 7 seed donor entries, one per `Organ`
     - Each entry must conform to `DonorPoolEntry`: `id`, `repo`, `capability` (one of the seven `Organ` values), `license` (SPDX), `embedding` (768-dimensional `number[]` of zeros as a placeholder until `pnpm seed:donors` fills real vectors), `summary`
     - Suggested entries (plausible real repos): `Face` → `shadcn-ui/ui` (MIT), `Brain` → `vercel/ai` (Apache-2.0), `Heart` → `drizzle-team/drizzle-orm` (Apache-2.0), `Arms` → `googleapis/google-api-nodejs-client` (Apache-2.0), `Legs` → `vercel/next.js` (MIT), `Voice` → `hashicorp/nodemailer` → use `nodemailer/nodemailer` (MIT), `Eyes` → `juliencrn/usehooks-ts` (MIT)
     - Add a `README` comment in pool.json explaining placeholder embeddings
     - _Requirements: 2.1, 2.2_
 
-  - [ ] 4.3 Implement `Donor_Selector` in `apps/server/src/services/fusion/donors/index.ts`
+  - [x] 4.3 Implement `Donor_Selector` in `apps/server/src/services/fusion/donors/index.ts`
     - Load and validate `pool.json` entries against the pool entry schema
     - `select(skeletonSpec, organs, seed)`: for each organ, filter candidates by `capability` tag and permissive license set; compute `cosineDistance` against `skeletonSpec.embedding`; sort descending; assign top candidate; skip any `repoId` already assigned to another organ
     - `reroll(sessionId, organ, currentAssignments)`: pop the next highest-distance eligible donor not already assigned in `currentAssignments`
@@ -67,7 +67,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Emit `donors_selected` internal event once all 7 organs are assigned
     - _Requirements: 2.1, 2.3, 3.1–3.7, 11.1, 11.2_
 
-  - [ ]* 4.4 Write unit tests for `cosineDistance`
+  - [x]* 4.4 Write unit tests for `cosineDistance`
     - Identical vectors → distance `0`
     - Zero vector (either side) → distance `1`
     - Orthogonal vectors → distance `1`
@@ -75,17 +75,17 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Mismatched lengths → throws
     - _Requirements: 3.1, 3.2_
 
-  - [ ]* 4.5 Write unit tests for `Donor_Selector`
+  - [x]* 4.5 Write unit tests for `Donor_Selector`
     - Verify that a non-permissive-license candidate is never selected even when it has the highest cosine distance
     - Verify that the same donor is not assigned to two organs
     - Verify reroll returns the second-highest candidate on the first call and the third-highest on the second
     - _Requirements: 3.3, 3.6, 3.4_
 
-- [ ] 5. Checkpoint — run `vitest --run` and confirm tasks 3–4 unit tests pass
+- [x] 5. Checkpoint — run `vitest --run` and confirm tasks 3–4 unit tests pass
   - Ensure all tests pass. Ask the user if questions arise.
 
-- [ ] 6. Implement `Skeleton_Extractor`
-  - [ ] 6.1 Create `apps/server/src/services/fusion/skeleton.ts`
+- [x] 6. Implement `Skeleton_Extractor`
+  - [x] 6.1 Create `apps/server/src/services/fusion/skeleton.ts`
     - Implement `extract(repo: string, contextWindow: number): Promise<SkeletonSpec>`
     - Attempt `git clone --depth=1`; fall back to GitHub API (`GET /repos/{owner}/{repo}/contents?recursive=true`) if cloning fails or the server lacks git access
     - Build file token budget using `estimateTokens`; if total ≤ 80% of `contextWindow`, assemble all source files into one prompt; if > 80%, apply hierarchical chunking (group by top-level directory, summarise each group via a focused `skeleton.extract` LLM call, preserve all exported identifiers and entry points, then assemble summaries into the final prompt)
@@ -94,14 +94,14 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 1.1–1.6_
 
-  - [ ]* 6.2 Write unit tests for `Skeleton_Extractor`
+  - [x]* 6.2 Write unit tests for `Skeleton_Extractor`
     - Verify that a repo yielding fewer than 10 files via the API sets `incomplete: true`
     - Verify that the LLM is called with chunked summaries when total token count exceeds 80% of the context window (use a mock LLMRouter that records calls)
     - Verify that exported identifiers are preserved across chunk boundaries
     - _Requirements: 1.3, 1.4, 1.6_
 
-- [ ] 7. Implement `Donor_Extractor`
-  - [ ] 7.1 Create `apps/server/src/services/fusion/donors/extractor.ts`
+- [x] 7. Implement `Donor_Extractor`
+  - [x] 7.1 Create `apps/server/src/services/fusion/donors/extractor.ts`
     - Implement `extract(selection: DonorSelection, organ: Organ): Promise<DonorSpec>`
     - Fetch donor repository contents via GitHub API
     - Build a focused prompt: donor README + package manifest + top-level source files
@@ -111,13 +111,13 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 4.1–4.4_
 
-  - [ ]* 7.2 Write unit tests for `Donor_Extractor`
+  - [x]* 7.2 Write unit tests for `Donor_Extractor`
     - Verify that a copyright notice found in a file header is preserved verbatim in `DonorSpec.copyrightNotice`
     - Verify that the extractor falls back to hierarchical summarisation when donor module token count exceeds 80% of the context window
     - _Requirements: 4.3, 4.2_
 
-- [ ] 8. Implement `Fusion_Planner`
-  - [ ] 8.1 Create `apps/server/src/services/fusion/plan.ts`
+- [x] 8. Implement `Fusion_Planner`
+  - [x] 8.1 Create `apps/server/src/services/fusion/plan.ts`
     - Implement `plan(skeletonSpec: SkeletonSpec, donorSpecs: DonorSpec[]): Promise<FusionPlan>`
     - Assemble a prompt with `SkeletonSpec` and all 7 `DonorSpec` summaries; apply `fitsInContext` check
     - Submit to `LLMRouter` with task `fusion.plan`; validate against `FusionPlanSchema`
@@ -126,13 +126,13 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 5.1–5.7_
 
-  - [ ]* 8.2 Write unit tests for `Fusion_Planner`
+  - [x]* 8.2 Write unit tests for `Fusion_Planner`
     - Verify the validation failure → retry → provider fallthrough sequence using a mock LLMRouter that returns invalid JSON on the first call and valid JSON on the second
     - Verify that a `sandpack` plan without a Vite entry file is rejected
     - _Requirements: 5.2, 5.3_
 
-- [ ] 9. Implement `Code_Generator`
-  - [ ] 9.1 Create `apps/server/src/services/fusion/generate.ts`
+- [x] 9. Implement `Code_Generator`
+  - [x] 9.1 Create `apps/server/src/services/fusion/generate.ts`
     - Implement `generate(plan: FusionPlan, donorSpecs: DonorSpec[], emit: (event: StitchEvent) => void): Promise<FileMap>`
     - Maintain a rolling context: a `compressFileHistory` output of all previously generated file signatures
     - For each file in `plan.files` in order:
@@ -148,29 +148,29 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 6.1–6.8_
 
-  - [ ]* 9.2 Write unit tests for `Code_Generator`
+  - [x]* 9.2 Write unit tests for `Code_Generator`
     - Verify `file_started`, `file_written`, and `organ_attached` events are emitted in the correct order using a mock emit function that records all calls
     - Verify that every generated file in the returned `FileMap` begins with a valid provenance header
     - Verify that the rolling context is compressed when the assembled prompt would exceed 80% of the context window
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6_
 
-- [ ] 10. Implement `Credits_Generator`
-  - [ ] 10.1 Create `apps/server/src/services/fusion/credits.ts`
+- [x] 10. Implement `Credits_Generator`
+  - [x] 10.1 Create `apps/server/src/services/fusion/credits.ts`
     - Implement `generate(fileMap: FileMap, donorSpecs: DonorSpec[], plan: FusionPlan): string` as a pure function (no LLM calls)
     - Output must include the Origin section (skeleton repo, creature concept, generation date), the Donors table (organ, repository, license, copyright notice), and the Licenses section (full SPDX text or expression per unique license)
     - Reproduce any `DonorSpec.copyrightNotice` verbatim without modification
     - Prepend the `CREDITS.md` provenance header identifying organ `metadata`, donor `stitching-pipeline`, license `MIT`
     - _Requirements: 7.1–7.5_
 
-  - [ ]* 10.2 Write unit tests for `Credits_Generator`
+  - [x]* 10.2 Write unit tests for `Credits_Generator`
     - Verify that all 7 donors appear in the generated output
     - Verify that a non-null `copyrightNotice` is reproduced character-for-character
     - Verify that the `CREDITS.md` provenance header is present and correctly formatted
     - Verify the origin story section includes the skeleton repo, concept, and date
     - _Requirements: 7.2, 7.4, 7.3, 7.5_
 
-- [ ] 11. Implement the pipeline orchestrator
-  - [ ] 11.1 Create `apps/server/src/services/fusion/orchestrator.ts`
+- [x] 11. Implement the pipeline orchestrator
+  - [x] 11.1 Create `apps/server/src/services/fusion/orchestrator.ts`
     - Implement `run(session: StitchSession, emit: (event: StitchEvent) => void): Promise<void>`
     - Drive the linear stage machine: `skeleton_extraction` → `donor_embedding` → `donor_selection` → `fusion_planning` → `code_generation` → `credits_generation` → `complete`
     - After each stage completes, write the new stage name and any produced state to SQLite via the Drizzle `db` instance
@@ -180,17 +180,17 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - On successful completion, persist `creatureId` and emit `stitch_complete { sessionId, creatureId }`
     - _Requirements: 8.3, 8.4, 9.4, 9.5, 10.1_
 
-  - [ ]* 11.2 Write unit tests for the orchestrator
+  - [x]* 11.2 Write unit tests for the orchestrator
     - Verify that each successful stage transition persists the correct stage name to SQLite
     - Verify that a session already at stage `code_generation` skips `skeleton_extraction` and `donor_selection` on restart
     - Verify that exhausting the LLM provider chain emits `stitch_failed` with `reason: "llm_unavailable"`
     - _Requirements: 8.3, 8.4, 9.5_
 
-- [ ] 12. Checkpoint — run `vitest --run` and confirm all current unit tests pass
+- [x] 12. Checkpoint — run `vitest --run` and confirm all current unit tests pass
   - Ensure all tests pass. Ask the user if questions arise.
 
-- [ ] 13. Implement the `POST /api/stitch` route
-  - [ ] 13.1 Create `apps/server/src/routes/stitch.ts`
+- [x] 13. Implement the `POST /api/stitch` route
+  - [x] 13.1 Create `apps/server/src/routes/stitch.ts`
     - Accept `POST /api/stitch` with a zod-validated body: `{ sessionId: string, skeletonRepo: string, donors: DonorSelection[] }` (exactly 7 donors)
     - Upsert a `StitchSession` row in SQLite; set `expires_at` to 30 minutes from `now`
     - Set response headers: `Content-Type: text/event-stream`, `Cache-Control: no-cache`, `Connection: keep-alive`
@@ -201,13 +201,13 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Register the route in `apps/server/src/index.ts`
     - _Requirements: 8.1–8.6_
 
-  - [ ]* 13.2 Write unit tests for the stitch route
+  - [x]* 13.2 Write unit tests for the stitch route
     - Verify that reconnecting with `Last-Event-ID: 3` causes only events with index > 3 to be replayed
     - Verify that a session older than 30 minutes responds with `stitch_failed { reason: "session_expired" }`
     - Verify that the `Content-Type: text/event-stream` header is set
     - _Requirements: 8.2, 8.4_
 
-- [ ] 14. Seed the donor pool with real embedding vectors
+- [x] 14. Seed the donor pool with real embedding vectors
   - Create `apps/server/scripts/seed-donors.ts`
     - For each entry in `pool.json`, compute a real 768-dimensional embedding by calling `LLMRouter` task `embeddings` with the entry's `summary` as input
     - Overwrite the placeholder `[0, 0, …]` embedding vectors in `pool.json` with the computed vectors
@@ -215,63 +215,63 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Log progress per entry; skip entries that already have non-zero embeddings
   - _Requirements: 2.2, 2.4_
 
-- [ ] 15. Write property-based tests (fast-check)
-  - [ ] 15.1 Create `apps/server/tests/properties/stitching.properties.test.ts` with the shared fast-check arbitraries from the design (`arbEmbedding`, `arbSkeletonSpec`, `arbPermissiveLicense`, `arbNonPermissiveLicense`, `arbDonorSpec`)
+- [x] 15. Write property-based tests (fast-check)
+  - [x] 15.1 Create `apps/server/tests/properties/stitching.properties.test.ts` with the shared fast-check arbitraries from the design (`arbEmbedding`, `arbSkeletonSpec`, `arbPermissiveLicense`, `arbNonPermissiveLicense`, `arbDonorSpec`)
     - Each test file must import from `@djr/shared`
     - _Requirements: 13.1_
 
-  - [ ]* 15.2 Write property test for Property 1: Determinism
+  - [x]* 15.2 Write property test for Property 1: Determinism
     - **Property 1: Determinism** — for any `(SkeletonSpec, DonorSpec[7], FusionPlan)` triple with mocked LLM providers returning fixture data, running the pipeline twice produces byte-identical `FileMap` entries (excluding `GENERATED:` timestamp line)
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 10.1, 10.3, 10.4, 13.1**
 
-  - [ ]* 15.3 Write property test for Property 2: License Gate
+  - [x]* 15.3 Write property test for Property 2: License Gate
     - **Property 2: License Gate** — for any donor pool containing a mix of permissive and non-permissive donors, `Donor_Selector.select()` never includes a donor whose license is absent or not in the permissive set
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 3.3, 3.7, 11.1, 11.2, 13.2**
 
-  - [ ]* 15.4 Write property test for Property 3: Semantic Distance Ordering
+  - [x]* 15.4 Write property test for Property 3: Semantic Distance Ordering
     - **Property 3: Semantic Distance Ordering** — for any pair of eligible donors `(A, B)` competing for the same organ, the selected donor has cosine distance ≥ the rejected donor's cosine distance from the skeleton
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 3.2, 13.3**
 
-  - [ ]* 15.5 Write property test for Property 4: Provenance Completeness
+  - [x]* 15.5 Write property test for Property 4: Provenance Completeness
     - **Property 4: Provenance Completeness** — for any generated file set, every file starts with a parseable provenance header, and every `DONOR:` identifier in any header appears in `CREDITS.md` with a matching `license` value
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 6.3, 7.2, 7.4, 11.3, 11.4, 13.4**
 
-  - [ ]* 15.6 Write property test for Property 5: Context Fitting
+  - [x]* 15.6 Write property test for Property 5: Context Fitting
     - **Property 5: Context Fitting** — for any prompt assembled by any pipeline stage, `estimateTokens(prompt)` does not exceed `contextWindow * 0.8`
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 1.3, 4.3, 6.6, 9.2, 9.3, 13.5**
 
-  - [ ]* 15.7 Write property test for Property 6: Donor Uniqueness
+  - [x]* 15.7 Write property test for Property 6: Donor Uniqueness
     - **Property 6: Donor Uniqueness** — for any complete 7-organ donor selection in a single session, the set of selected `repoId` values has exactly 7 distinct entries
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 3.6**
 
-  - [ ]* 15.8 Write property test for Property 7: SkeletonSpec Completeness
+  - [x]* 15.8 Write property test for Property 7: SkeletonSpec Completeness
     - **Property 7: SkeletonSpec Completeness** — for any repository whose fetched file content is non-empty, the produced `SkeletonSpec` has all required fields defined and non-empty
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 1.2, 4.2**
 
-  - [ ]* 15.9 Write property test for Property 8: Embedding Dimension Invariant
+  - [x]* 15.9 Write property test for Property 8: Embedding Dimension Invariant
     - **Property 8: Embedding Dimension Invariant** — for any text string submitted to the `embeddings` task, the returned vector has exactly 768 elements regardless of which provider mock handles it
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 2.2, 2.5**
 
-  - [ ]* 15.10 Write property test for Property 9: LLM Task Routing Invariant
+  - [x]* 15.10 Write property test for Property 9: LLM Task Routing Invariant
     - **Property 9: LLM Task Routing Invariant** — every LLM call issued by the pipeline uses a task ID that is a member of `{ skeleton.extract, donor.extract, fusion.plan, codegen, embeddings }`; no call may be issued with an unrecognised task ID
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 9.1**
 
-  - [ ]* 15.11 Write property test for Property 10: Copyright Verbatim Preservation
+  - [x]* 15.11 Write property test for Property 10: Copyright Verbatim Preservation
     - **Property 10: Copyright Verbatim Preservation** — for any `DonorSpec` whose `copyrightNotice` is a non-null, non-empty string, the exact string appears unmodified in the generated `CREDITS.md`
     - Minimum 100 fast-check iterations
     - **Validates: Requirements 7.4**
 
-- [ ] 16. Create integration test fixtures and integration tests
-  - [ ] 16.1 Create the five fixture sets under `apps/server/tests/fixtures/stitching/`
+- [x] 16. Create integration test fixtures and integration tests
+  - [x] 16.1 Create the five fixture sets under `apps/server/tests/fixtures/stitching/`
     - `fixture-01/`: TypeScript skeleton, all 7 donors from pool, `sandpack` runtime — `skeleton.json`, `donors.json`, `fusion-plan.json`, `expected-files.json`
     - `fixture-02/`: Python skeleton, 2 donors require live GitHub search fallback, `webcontainers` runtime
     - `fixture-03/`: Skeleton with `incomplete: true` (< 10 files), degenerate fusion plan
@@ -280,14 +280,14 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Each `expected-files.json` must list `{ path, provenanceHeader, donorId }[]` for all expected generated files
     - _Requirements: 12.1_
 
-  - [ ]* 16.2 Write integration tests in `apps/server/tests/integration/stitching/pipeline.integration.test.ts`
+  - [x]* 16.2 Write integration tests in `apps/server/tests/integration/stitching/pipeline.integration.test.ts`
     - For each of the 5 fixture sets: mock `LLMRouter` to return fixture-specific responses; run the full pipeline; assert all expected files are present with matching provenance headers
     - Assert `CREDITS.md` lists every donor referenced in any provenance header
     - Assert no donor with a non-permissive license appears in any generated creature across all fixture sets
     - Assert no LLM call in any fixture run exceeded the declared context window of its assigned model (record calls via mock)
     - _Requirements: 12.1–12.5_
 
-- [ ] 17. Final checkpoint — run `vitest --run` and confirm all tests pass
+- [x] 17. Final checkpoint — run `vitest --run` and confirm all tests pass
   - Ensure all unit, property-based, and integration tests pass. Ask the user if questions arise.
 
 ## Notes

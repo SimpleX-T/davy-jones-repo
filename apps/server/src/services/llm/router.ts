@@ -2,9 +2,7 @@
 // Spec: .kiro/specs/llm-router/design.md § Call Flow. `call()` never throws: every failure
 // path ends in an ExhaustedError that callers turn into an in-world degradation line.
 import { EventEmitter } from 'node:events';
-import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';
 import {
   EMBEDDING_DIMENSIONS,
@@ -22,6 +20,7 @@ import {
 import { loadEnv, type Env } from '../../env';
 import { LlmCache } from '../../lib/cache';
 import { CircuitBreaker } from '../../lib/circuit-breaker';
+import { findUp } from '../../lib/find-up';
 import { BudgetGuard } from './budget';
 import { compressPrompt, countTokens, estimateTokens } from './context';
 import {
@@ -45,17 +44,6 @@ export const DEFAULT_LOCAL_MODEL = 'Xenova/all-MiniLM-L6-v2';
  * from this module — works from src/ under tsx and from the bundled dist/ alike.
  */
 export const DEFAULT_MODELS_CONFIG = process.env.MODELS_CONFIG_PATH || findUp('config/models.json');
-
-function findUp(relative: string): string {
-  let dir = dirname(fileURLToPath(import.meta.url));
-  for (;;) {
-    const candidate = join(dir, relative);
-    if (existsSync(candidate)) return candidate;
-    const parent = dirname(dir);
-    if (parent === dir) return join(process.cwd(), relative); // reported by the startup error
-    dir = parent;
-  }
-}
 
 export const schemaCorrection = (message: string) =>
   `Your response did not match the required schema. Validation error: ${message}. Please correct your response.`;
@@ -169,6 +157,19 @@ export class LlmRouter {
   /** Providers with credentials present. Disabled providers are never called (Req 1.3–1.7). */
   enabledProviders(): RemoteProvider[] {
     return [...this.enabled.keys()];
+  }
+
+  /**
+   * The largest context window a call for `task` can reach: the biggest window among enabled
+   * chain entries (the router skips entries too small for a prompt), or among all entries when
+   * none is enabled. Callers size prompts to 80 % of this (stitching-pipeline context fitting).
+   */
+  contextWindow(task: TaskName): number {
+    const chain = this.chains.get(task) ?? [];
+    const usable = chain.filter(
+      (m) => m.provider === 'local' || this.enabled.has(m.provider as RemoteProvider),
+    );
+    return Math.max(0, ...(usable.length ? usable : chain).map((m) => m.contextWindow));
   }
 
   async call<T = string>(

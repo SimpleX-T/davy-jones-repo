@@ -79,7 +79,43 @@ const WRECK_SCHEMA = /* sql */ `
   CREATE INDEX IF NOT EXISTS idx_autopsies_repo ON autopsies(repo_id);
 `;
 
+// Stitching pipeline (task 2.2) — mirrors src/schemas/stitch-session.schema.ts.
+const STITCH_SCHEMA = /* sql */ `
+  CREATE TABLE IF NOT EXISTS stitch_sessions (
+    session_id    TEXT    NOT NULL PRIMARY KEY,
+    skeleton_repo TEXT    NOT NULL,
+    donor_ids     TEXT    NOT NULL,
+    stage         TEXT    NOT NULL,
+    creature_id   TEXT,
+    state         TEXT    NOT NULL DEFAULT '{}',
+    created_at    INTEGER NOT NULL,
+    updated_at    INTEGER NOT NULL,
+    expires_at    INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS stitch_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id  TEXT    NOT NULL REFERENCES stitch_sessions(session_id),
+    seq         INTEGER NOT NULL,
+    event_json  TEXT    NOT NULL,
+    created_at  INTEGER NOT NULL
+  );
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_stitch_events_session_seq ON stitch_events(session_id, seq);
+
+  CREATE TABLE IF NOT EXISTS creatures (
+    creature_id   TEXT    NOT NULL PRIMARY KEY,
+    session_id    TEXT    NOT NULL,
+    skeleton_repo TEXT    NOT NULL,
+    fusion_plan   TEXT    NOT NULL,
+    files         TEXT    NOT NULL,
+    donor_specs   TEXT    NOT NULL,
+    skeleton_spec TEXT    NOT NULL,
+    created_at    INTEGER NOT NULL
+  );
+`;
+
 export function migrate(sqlite: Database.Database): void {
   sqlite.exec(LLM_ROUTER_SCHEMA);
   sqlite.exec(WRECK_SCHEMA);
+  sqlite.exec(STITCH_SCHEMA);
 }

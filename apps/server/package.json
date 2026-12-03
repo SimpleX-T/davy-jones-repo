@@ -10,7 +10,8 @@
     "start": "node --enable-source-maps dist/index.js",
     "test": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "models:check": "tsx --env-file-if-exists=../../.env scripts/models-check.ts"
+    "models:check": "tsx --env-file-if-exists=../../.env scripts/models-check.ts",
+    "seed:donors": "tsx --env-file-if-exists=../../.env scripts/seed-donors.ts"
   },
   "dependencies": {
     "@djr/autopsy": "workspace:*",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
+    "fast-check": "^4.11.0",
     "tsup": "^9.0.0",
     "vitest": "^5.1.2"
   }
