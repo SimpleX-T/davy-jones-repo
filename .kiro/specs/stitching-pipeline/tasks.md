@@ -84,8 +84,8 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
 - [x] 5. Checkpoint — run `vitest --run` and confirm tasks 3–4 unit tests pass
   - Ensure all tests pass. Ask the user if questions arise.
 
-- [ ] 6. Implement `Skeleton_Extractor`
-  - [ ] 6.1 Create `apps/server/src/services/fusion/skeleton.ts`
+- [x] 6. Implement `Skeleton_Extractor`
+  - [x] 6.1 Create `apps/server/src/services/fusion/skeleton.ts`
     - Implement `extract(repo: string, contextWindow: number): Promise<SkeletonSpec>`
     - Attempt `git clone --depth=1`; fall back to GitHub API (`GET /repos/{owner}/{repo}/contents?recursive=true`) if cloning fails or the server lacks git access
     - Build file token budget using `estimateTokens`; if total ≤ 80% of `contextWindow`, assemble all source files into one prompt; if > 80%, apply hierarchical chunking (group by top-level directory, summarise each group via a focused `skeleton.extract` LLM call, preserve all exported identifiers and entry points, then assemble summaries into the final prompt)
@@ -94,14 +94,14 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 1.1–1.6_
 
-  - [ ]* 6.2 Write unit tests for `Skeleton_Extractor`
+  - [x]* 6.2 Write unit tests for `Skeleton_Extractor`
     - Verify that a repo yielding fewer than 10 files via the API sets `incomplete: true`
     - Verify that the LLM is called with chunked summaries when total token count exceeds 80% of the context window (use a mock LLMRouter that records calls)
     - Verify that exported identifiers are preserved across chunk boundaries
     - _Requirements: 1.3, 1.4, 1.6_
 
-- [ ] 7. Implement `Donor_Extractor`
-  - [ ] 7.1 Create `apps/server/src/services/fusion/donors/extractor.ts`
+- [x] 7. Implement `Donor_Extractor`
+  - [x] 7.1 Create `apps/server/src/services/fusion/donors/extractor.ts`
     - Implement `extract(selection: DonorSelection, organ: Organ): Promise<DonorSpec>`
     - Fetch donor repository contents via GitHub API
     - Build a focused prompt: donor README + package manifest + top-level source files
@@ -111,7 +111,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 4.1–4.4_
 
-  - [ ]* 7.2 Write unit tests for `Donor_Extractor`
+  - [x]* 7.2 Write unit tests for `Donor_Extractor`
     - Verify that a copyright notice found in a file header is preserved verbatim in `DonorSpec.copyrightNotice`
     - Verify that the extractor falls back to hierarchical summarisation when donor module token count exceeds 80% of the context window
     - _Requirements: 4.3, 4.2_
