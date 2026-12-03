@@ -5,4 +5,4 @@ pnpm-lock.yaml
 .kiro
 docs
 # Generated data with 384-d vectors — rewritten by `pnpm seed:donors`.
-apps/server/src/services/fusion/donors/pool.json
+**/fusion/donors/pool.json
