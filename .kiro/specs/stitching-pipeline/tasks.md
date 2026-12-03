@@ -116,8 +116,8 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Verify that the extractor falls back to hierarchical summarisation when donor module token count exceeds 80% of the context window
     - _Requirements: 4.3, 4.2_
 
-- [ ] 8. Implement `Fusion_Planner`
-  - [ ] 8.1 Create `apps/server/src/services/fusion/plan.ts`
+- [x] 8. Implement `Fusion_Planner`
+  - [x] 8.1 Create `apps/server/src/services/fusion/plan.ts`
     - Implement `plan(skeletonSpec: SkeletonSpec, donorSpecs: DonorSpec[]): Promise<FusionPlan>`
     - Assemble a prompt with `SkeletonSpec` and all 7 `DonorSpec` summaries; apply `fitsInContext` check
     - Submit to `LLMRouter` with task `fusion.plan`; validate against `FusionPlanSchema`
@@ -126,7 +126,7 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - **Requires: LLMRouter integration**
     - _Requirements: 5.1–5.7_
 
-  - [ ]* 8.2 Write unit tests for `Fusion_Planner`
+  - [x]* 8.2 Write unit tests for `Fusion_Planner`
     - Verify the validation failure → retry → provider fallthrough sequence using a mock LLMRouter that returns invalid JSON on the first call and valid JSON on the second
     - Verify that a `sandpack` plan without a Vite entry file is rejected
     - _Requirements: 5.2, 5.3_
