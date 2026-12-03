@@ -27,20 +27,20 @@ All LLM calls go through `LLMRouter`. All session randomness seeds from `hash(re
     - Run `db.run(sql\`CREATE TABLE IF NOT EXISTS ...\`)` migration on startup; no migration tool required
     - _Requirements: 8.3, 8.4_
 
-- [ ] 3. Implement pure utility modules
-  - [ ] 3.1 Create `apps/server/src/services/fusion/context-fitting.ts`
+- [x] 3. Implement pure utility modules
+  - [x] 3.1 Create `apps/server/src/services/fusion/context-fitting.ts`
     - `estimateTokens(text: string): number` — returns `Math.ceil(text.length * 0.25)`
     - `fitsInContext(prompt: string, contextWindow: number): boolean` — returns `estimateTokens(prompt) <= contextWindow * 0.8`
     - `compressFileHistory(files: { path: string; content: string }[]): string` — replaces each file body with its exported function/type signatures (strip function bodies, keep signatures), joined into a compact string
     - _Requirements: 1.3, 4.3, 6.6, 9.2, 9.3_
 
-  - [ ] 3.2 Create `apps/server/src/services/fusion/provenance.ts`
+  - [x] 3.2 Create `apps/server/src/services/fusion/provenance.ts`
     - `formatProvenanceHeader(opts: { organ: string; donorId: string; donorFilePaths: string[]; license: string; generatedAt: string }, filePath: string): string`
     - Choose comment syntax from file extension: `.ts`/`.tsx`/`.js`/`.jsx`/`.css` → `/* … */`; `.py`/`.sh`/`.rb`/`.toml`/`.yaml`/`.yml` → `# …`; `.html`/`.svg`/`.xml` → `<!-- … -->`; `.md` → `[//]: # (…)` per line; all others → `/* … */`
     - Produce exactly the header format defined in the design (`ORGAN`, `DONOR`, `DONOR_FILES`, `LICENSE`, `GENERATED` fields)
     - _Requirements: 6.3, 7.5_
 
-  - [ ]* 3.3 Write unit tests for `context-fitting.ts` and `provenance.ts`
+  - [x]* 3.3 Write unit tests for `context-fitting.ts` and `provenance.ts`
     - `estimateTokens`: verify the `chars × 0.25` formula at known lengths
     - `fitsInContext`: boundary at exactly 80% of context window (just under → `true`; just over → `false`)
     - `formatProvenanceHeader`: one assertion per supported file extension, verifying correct comment delimiters and all five fields are present
