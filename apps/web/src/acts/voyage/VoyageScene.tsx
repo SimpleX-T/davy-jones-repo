@@ -2,7 +2,8 @@
 // the boat with the captain, and the ghost voyager rising with crew silhouettes and autopsy tags.
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import type { Group } from 'three';
+import gsap from 'gsap';
+import type { Group, PointLight } from 'three';
 import type { CharacterTraits } from '@djr/shared';
 import type { JawDriver } from '@/scenes/characters/lip-sync';
 import type { Gesture } from '@/scenes/puppet/poses';
@@ -19,6 +20,7 @@ import type { CameraDirector } from '@/scenes/stage/camera-director';
 import { DirectedCamera } from '@/scenes/stage/DirectedCamera';
 import type { QualityTier } from '@/state/settings';
 import type { WreckTarget } from '@/state/journey';
+import { ShipFire } from '@/acts/rest/ShipFire';
 import { AutopsyTag, tagAnchors } from './AutopsyTag';
 import { CAPTAIN_POS, VOYAGER_POS, WRECK_POS } from './shots';
 
@@ -42,6 +44,10 @@ export interface VoyageSceneProps {
   reducedMotion: boolean;
   /** Increments when the rise should snap to its end (skip cinematic). */
   skipNonce: number;
+  /** Put-to-rest cinematics (lab Req 8.5 / 9.4): the voyager sinks; the lantern fades or the ship burns. */
+  ceremony?: 'bury' | 'burn' | null;
+  /** The floating autopsy tags (off during the put-to-rest ceremony). */
+  showTags?: boolean;
 }
 
 /** Req 5.10: when traits are missing the voyager still appears, as a placeholder Wanderer. */
@@ -82,6 +88,8 @@ export function VoyageScene({
   tier,
   reducedMotion,
   skipNonce,
+  ceremony = null,
+  showTags = true,
 }: VoyageSceneProps) {
   const voyagerRoot = useRef<Group>(null);
   const hash = target?.autopsy?.hash ?? '5eed5eed5eed5eed';
@@ -121,13 +129,37 @@ export function VoyageScene({
     if (skipNonce && voyagerRoot.current) voyagerRoot.current.position.y = 0;
   }, [skipNonce]);
 
+  // Put to rest: the voyager sinks back under (burial) or goes down with the burning ship; the
+  // boat's lantern fades for a burial.
+  const lantern = useRef<PointLight>(null);
+  useEffect(() => {
+    if (!ceremony) return;
+    const g = voyagerRoot.current;
+    const tl = gsap.timeline();
+    if (g)
+      tl.to(
+        g.position,
+        { y: -3.2, duration: reducedMotion ? 0 : 4.5, ease: 'power1.in' },
+        ceremony === 'burn' ? 1.5 : 0.4,
+      );
+    if (ceremony === 'bury' && lantern.current)
+      tl.to(
+        lantern.current,
+        { intensity: 0.05 * LIGHT_SCALE, duration: reducedMotion ? 0 : 3.5, ease: 'power2.in' },
+        0.8,
+      );
+    return () => {
+      tl.kill();
+    };
+  }, [ceremony, reducedMotion]);
+
   const glow = useRef<Group>(null);
   useFrame(({ clock }) => {
     if (glow.current && !reducedMotion)
       glow.current.rotation.z = tilt + Math.sin(clock.elapsedTime * 0.35) * 0.01;
   });
 
-  const evidence = target?.autopsy?.evidence ?? [];
+  const evidence = showTags ? (target?.autopsy?.evidence ?? []) : [];
   const anchors = useMemo(() => tagAnchors(evidence.length, VOYAGER_POS), [evidence.length]);
 
   return (
@@ -207,6 +239,7 @@ export function VoyageScene({
         decay={1}
       />
       <Debris hash={hash} around={WRECK_POS} reducedMotion={reducedMotion} />
+      {ceremony === 'burn' && <ShipFire position={WRECK_POS} reducedMotion={reducedMotion} />}
 
       {/* The voyager and its crew. */}
       <group position={[VOYAGER_POS[0], 0, VOYAGER_POS[2]]}>
@@ -280,7 +313,13 @@ export function VoyageScene({
             lit={false}
             renderOrder={262}
           />
-          <pointLight color="#f5a830" intensity={0.6 * LIGHT_SCALE} distance={8} decay={1.5} />
+          <pointLight
+            ref={lantern}
+            color="#f5a830"
+            intensity={0.6 * LIGHT_SCALE}
+            distance={8}
+            decay={1.5}
+          />
         </group>
       </group>
       <Captain

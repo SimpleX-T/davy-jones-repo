@@ -193,6 +193,33 @@ export interface PushRequest {
   isPrivate: boolean;
 }
 
+// ─── Put to rest (lab design § POST /api/rest/*) ─────────────────────────────
+export const BuryResultSchema = z.object({
+  success: z.literal(true),
+  commitSha: z.string(),
+  tombstoneUrl: z.string(),
+});
+export type BuryResult = z.infer<typeof BuryResultSchema>;
+export const WreathResultSchema = z.object({
+  cardUrl: z.string().min(1),
+  shareUrl: z.string().min(1),
+});
+export type WreathResult = z.infer<typeof WreathResultSchema>;
+export interface RestRequest {
+  sessionId: string;
+  repoId: string;
+}
+
+/**
+ * Where the client re-runs GitHub OAuth with an extra scope (burn needs `delete_repo`). The auth
+ * routes are the server session's; this path is an assumed contract (see Implementation notes).
+ */
+export function oauthUpgradeUrl(scope: string, returnTo: string): string {
+  return apiUrl(
+    `/api/auth/github?scope=${encodeURIComponent(scope)}&returnTo=${encodeURIComponent(returnTo)}`,
+  );
+}
+
 export interface Api {
   showcase(): Promise<{ owner: string; repo: string }[]>;
   wreck(owner: string, repo: string): Promise<WreckResult>;
@@ -214,6 +241,10 @@ export interface Api {
   creature(creatureId: string): Promise<CreatureData>;
   creatureZip(creatureId: string): Promise<Blob>;
   push(creatureId: string, req: PushRequest): Promise<{ repoUrl: string }>;
+  bury(req: RestRequest): Promise<BuryResult>;
+  /** 422 when the typed name does not match; 401 `{ requiresScope }` when the token lacks delete_repo. */
+  burn(req: RestRequest & { typedConfirmation: string }): Promise<{ success: true }>;
+  wreath(req: RestRequest): Promise<WreathResult>;
 }
 
 const realApi: Api = {
@@ -306,6 +337,22 @@ const realApi: Api = {
         body: JSON.stringify(req),
       },
     ),
+
+  bury: (req) =>
+    request('/api/rest/bury', BuryResultSchema, { method: 'POST', body: JSON.stringify(req) }),
+  burn: (req) =>
+    request('/api/rest/burn', z.object({ success: z.literal(true) }), {
+      method: 'POST',
+      body: JSON.stringify(req),
+    }),
+  async wreath(req) {
+    const r = await request('/api/rest/wreath', WreathResultSchema, {
+      method: 'POST',
+      body: JSON.stringify(req),
+    });
+    // The server returns paths; the card and share page live on the API origin.
+    return { cardUrl: apiUrl(r.cardUrl), shareUrl: apiUrl(r.shareUrl) };
+  },
 };
 
 export const api: Api = USE_MOCKS ? mockApi : realApi;

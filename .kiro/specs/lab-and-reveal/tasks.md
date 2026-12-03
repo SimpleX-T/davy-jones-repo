@@ -180,7 +180,7 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
   - Add React Router routes `/lab/:sessionId` and `/creature/:creatureId` to `apps/web/src/App.tsx` (or router config); on route load call `GET /api/session/:sessionId` or `GET /api/creature/:creatureId`, restore `Journey_Store` slice, set `skipCinematic: true` flag; both scenes must start in interactive state (skip opening cinematic) when restored
   - _Requirements: 17.2, 17.4, 17.5, 17.6_
 
-- [ ] 30. Implement burial and destruction confirmation modals and wreath share panel in `apps/web/src/acts/lab/`
+- [x] 30. Implement burial and destruction confirmation modals and wreath share panel in `apps/web/src/acts/lab/`
   - Create `BurialConfirmModal.tsx`: two options (Bury default, Burn the ship), Cancel; Bury calls `POST /api/rest/bury`, plays burial-at-sea cinematic on success (skeleton sinks, lantern fades, captain line, "This can be undone" confirmation), on fail shows captain dialogue error; on completion `Journey_Store` returns to voyage
   - Create `BurnConfirmModal.tsx`: permanent-action warning, `owner/repo` text field (case-sensitive), **Confirm and burn** enabled only when typed value matches exactly, plays Viking-funeral cinematic on success, keyboard-inert until match, focus trap, returns to voyage after cinematic
   - Create `WreathSharePanel.tsx`: shows Epitaph_Card preview, copy-link button, optional social share links; calls `POST /api/rest/wreath`; returns to voyage on close

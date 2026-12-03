@@ -1103,3 +1103,19 @@ The server routes are owned by another session. The lab runs against the fixture
   - The mock fixture `creature-lantern-node` (any creature id ending in `-node`) is the same creature as a dependency-free Node server.
 - **Licensing note.** StackBlitz requires a commercial licence for production use of WebContainers by for-profit organisations. Check this before a commercial deployment.
 
+### 2026-12-03 — put to rest (task 30)
+
+- **Stage.** The ceremony plays on the wreck scene, because the voyager and wreck are already there, rather than in the lab. `VoyageScene` gained `ceremony` and `showTags` props.
+  - **Burial:** the voyager sinks back under the water as the boat's lantern fades. Req 8.5's "skeleton sinks through the slab" becomes "sinks into the sea", which fits a burial at sea. A note then shows "This can be undone — unarchive the repo on GitHub to restore it". The act holds 9 s (or "Sail on") and dispatches `REST_COMPLETE`.
+  - **Burning:** `ShipFire` (flickering additive flame cards, a breathing orange light and embers) burns over the wreck while the voyager goes down with it. The camera pulls back to the establishing shot, the captain gives a eulogy, and the screen fades to black, then `REST_COMPLETE`.
+  - **Wreath:** `POST /api/rest/wreath`, then a share panel with the card, a copy-link button, and X, Bluesky and LinkedIn links. Closing it dispatches `REST_COMPLETE`.
+- **Confirmations.** These use native modal `<dialog>`s for the focus trap, with Escape mapped to Cancel/Back.
+  - **Burial:** Bury is the default (and focused), alongside Burn the ship and Cancel.
+  - **Burn:** "Confirm and burn" is `disabled`, and so keyboard-inert, until the typed `owner/repo` matches exactly, case included. The server re-checks it.
+  - **Failures:** errors are spoken as a captain line and shown in the modal. A failed burn goes back to the burial choice (Req 9.6).
+- **Assumed contract.** On a burn 401 `{ requiresScope: 'delete_repo' }`, the modal links to `GET /api/auth/github?scope=delete_repo&returnTo=…` (`oauthUpgradeUrl`). The auth routes are the server session's, so the path is assumed.
+- **Mock.**
+  - `bury`, `burn` and `wreath` respond like the contract, and `?mockFail=bury|burn|wreath` makes them fail like a GitHub error.
+  - The mock draws the 1200×630 Epitaph_Card in the browser from Autopsy fields only (`lib/mock/epitaph.ts`, the deterministic Req 10.9 card). The server renders the real one.
+- **Known dev warning.** drei's `<Html>` (the autopsy tags) logs "synchronously unmount a root" when the voyage remounts after Cancel. It is dev-only and harmless, and comes from drei's own root handling.
+

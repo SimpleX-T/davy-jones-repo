@@ -13,7 +13,8 @@ import {
   type Organ,
   type StitchEvent,
 } from '@djr/shared';
-import type { Api, LabSession, RerollResult, WreckResult } from '../api';
+import { ApiError, type Api, type LabSession, type RerollResult, type WreckResult } from '../api';
+import { drawEpitaphCard } from './epitaph';
 import { buildCreatureZip, slugify } from '../zip';
 import { awakeningScript, fixtureCreature, FIXTURE_CREATURE_ID } from './creature';
 import { diagnosisFor, DONOR_POOL, SKELETON_REPO, stitchScript } from './lab';
@@ -192,4 +193,46 @@ export const mockApi: Api = {
     await delay(1200);
     return { repoUrl: `https://github.com/mock-harbour/${slugify(req.repoName)}` };
   },
+
+  // ?mockFail=bury|burn|wreath makes that call fail like a GitHub error would.
+  async bury(req) {
+    await delay(1400);
+    failIfAsked('bury');
+    return {
+      success: true,
+      commitSha: 'b0a710ad' + req.repoId.length.toString(16).padStart(8, '0'),
+      tombstoneUrl: `https://github.com/${req.repoId}/blob/HEAD/TOMBSTONE.md`,
+    };
+  },
+  async burn(req) {
+    await delay(1400);
+    if (req.typedConfirmation !== req.repoId)
+      throw new ApiError(
+        422,
+        'CONFIRMATION_MISMATCH',
+        'The typed name does not match the repository.',
+      );
+    failIfAsked('burn');
+    return { success: true };
+  },
+  async wreath(req) {
+    await delay(1200);
+    failIfAsked('wreath');
+    const [owner = '', repo = ''] = req.repoId.split('/');
+    const w = findWreck(owner, repo);
+    if (!w) throw new ApiError(404, 'NOT_FOUND', `No wreck ${req.repoId}`);
+    return {
+      cardUrl: await drawEpitaphCard(w.autopsy),
+      shareUrl: `${window.location.origin}/epitaph/${owner}/${repo}`,
+    };
+  },
 };
+
+function failIfAsked(call: string): void {
+  if (new URLSearchParams(window.location.search).get('mockFail') === call)
+    throw new ApiError(
+      502,
+      'GITHUB_ERROR',
+      'GitHub refused: Resource not accessible by integration',
+    );
+}

@@ -50,8 +50,7 @@ body,
   position: fixed;
   inset: 0;
 }
-.act--pending,
-.act--rest {
+.act--pending {
   display: grid;
   place-items: center;
   align-content: center;
@@ -174,10 +173,6 @@ kbd {
   z-index: 9;
   text-align: center;
   width: min(44rem, 94vw);
-}
-.act--rest .choices {
-  position: static;
-  transform: none;
 }
 .choices__title {
   margin: 0 0 0.8rem;
@@ -332,10 +327,6 @@ kbd {
 .harbor-panel__error {
   color: #ff9080 !important;
 }
-.rest-card {
-  max-width: 32rem;
-  text-align: center;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .loading__ship--bob,
@@ -345,6 +336,7 @@ kbd {
 }
 
 /* While the choice prompt is up, narration that is still playing sits above it. */
+.act--rest[data-stage='choose'] .subtitles,
 .act--voyage[data-phase='choosing'] .subtitles {
   bottom: calc(6vh + 8.5rem);
 }
@@ -1020,4 +1012,67 @@ kbd {
   color: #9fb0c0;
   background: #070a10;
   white-space: pre-wrap;
+}
+
+/* ── Put to rest ──────────────────────────────────────────────────────── */
+.modal--rest p {
+  margin: 0.2rem 0 0.7rem;
+  line-height: 1.5;
+}
+.modal--burn {
+  border-color: #7a2a1a;
+}
+.modal__warning {
+  color: #ffb4a0;
+}
+.btn--danger {
+  background: #5a1408;
+  border-color: #a8341c;
+  color: #ffe2d8;
+}
+.btn--danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.modal--wreath {
+  width: min(44rem, 94vw);
+}
+.epitaph-card {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid #2e3a50;
+}
+.modal__row--share {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.rest-note {
+  position: fixed;
+  left: 50%;
+  top: calc(7vh + 1.2rem);
+  transform: translateX(-50%);
+  max-width: min(36rem, 90vw);
+  padding: 0.9rem 1.2rem;
+  background: rgba(6, 12, 24, 0.85);
+  border: 1px solid #2e3a50;
+  border-radius: 8px;
+  text-align: center;
+  font-family: Georgia, serif;
+  z-index: 30;
+}
+.rest-note p {
+  margin: 0 0 0.6rem;
+}
+.fade-black {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease-in;
+  z-index: 50;
+}
+.fade-black--on {
+  opacity: 1;
 }

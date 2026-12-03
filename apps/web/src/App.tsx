@@ -6,7 +6,7 @@ import { useUrlSync } from '@/state/router';
 // Acts load lazily so the harbour does not pay for the lab, Monaco or Sandpack.
 const Harbor = lazy(() => import('@/acts/harbor/Harbor'));
 const Voyage = lazy(() => import('@/acts/voyage/Voyage'));
-const RestScreen = lazy(() => import('@/acts/voyage/RestScreen'));
+const Rest = lazy(() => import('@/acts/rest/Rest'));
 const Lab = lazy(() => import('@/acts/lab/Lab'));
 const Awakening = lazy(() => import('@/acts/awakening/Awakening'));
 const Reveal = lazy(() => import('@/acts/reveal/Reveal'));
@@ -27,7 +27,7 @@ export function App() {
       act = <Voyage />;
       break;
     case 'rest':
-      act = <RestScreen />;
+      act = <Rest />;
       break;
     case 'lab':
       act = <Lab key={sessionId} />;
