@@ -38,7 +38,7 @@ export interface FakeProvider {
 export function fakeProvider(
   name: RemoteProvider,
   replies: Reply[] = ['ok'],
-  embedDims = 768,
+  embedDims = 384,
 ): FakeProvider {
   const fp: FakeProvider = { requests: [], embedRequests: [], replies, module: undefined as never };
   const next = (): Reply => (fp.replies.length > 1 ? fp.replies.shift()! : fp.replies[0]!);

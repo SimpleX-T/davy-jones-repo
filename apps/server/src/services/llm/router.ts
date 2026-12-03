@@ -2,9 +2,12 @@
 // Spec: .kiro/specs/llm-router/design.md § Call Flow. `call()` never throws: every failure
 // path ends in an ExhaustedError that callers turn into an in-world degradation line.
 import { EventEmitter } from 'node:events';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type Database from 'better-sqlite3';
 import {
+  EMBEDDING_DIMENSIONS,
   ExhaustedError,
   ProviderHttpError,
   type CallOptions,
@@ -28,6 +31,7 @@ import {
   type RemoteProvider,
 } from './providers';
 import { RateLimitTracker } from './rate-limit';
+import { validateAgainstSnapshot } from './model-catalog';
 import { loadModelsConfig } from './tasks';
 import { UsageLog } from './usage-log';
 
@@ -35,9 +39,23 @@ export const DEFAULT_TIMEOUT_MS = 30_000;
 export const BACKOFF_BASE_MS = 500;
 export const BACKOFF_MAX_MS = 8_000;
 export const DEFAULT_PROMPT_VERSION = 'v1';
-export const DEFAULT_MODELS_CONFIG = fileURLToPath(
-  new URL('../../../../../config/models.json', import.meta.url),
-);
+export const DEFAULT_LOCAL_MODEL = 'Xenova/all-MiniLM-L6-v2';
+/**
+ * config/models.json: MODELS_CONFIG_PATH if set, else the nearest `config/models.json` walking up
+ * from this module — works from src/ under tsx and from the bundled dist/ alike.
+ */
+export const DEFAULT_MODELS_CONFIG = process.env.MODELS_CONFIG_PATH || findUp('config/models.json');
+
+function findUp(relative: string): string {
+  let dir = dirname(fileURLToPath(import.meta.url));
+  for (;;) {
+    const candidate = join(dir, relative);
+    if (existsSync(candidate)) return candidate;
+    const parent = dirname(dir);
+    if (parent === dir) return join(process.cwd(), relative); // reported by the startup error
+    dir = parent;
+  }
+}
 
 export const schemaCorrection = (message: string) =>
   `Your response did not match the required schema. Validation error: ${message}. Please correct your response.`;
@@ -75,6 +93,8 @@ export interface RouterLogger {
 export interface RouterOptions {
   env?: Partial<Env>;
   configPath?: string;
+  /** Defaults to models.available.json next to the config (written by `pnpm models:check`). */
+  catalogSnapshotPath?: string;
   /** Override provider modules (tests inject fakes here; no real HTTP). */
   providers?: Partial<Record<RemoteProvider, ProviderModule>>;
   sleep?: (ms: number) => Promise<void>;
@@ -111,12 +131,24 @@ export class LlmRouter {
   private readonly loadLocal: (model: string) => Promise<LocalEmbedder>;
   private readonly logger: RouterLogger;
   private localEmbedder: Promise<LocalEmbedder> | null = null;
+  /** The in-process embeddings model: XENOVA_MODEL, else the `local` entry in config, else MiniLM. */
+  readonly localModel: string;
 
   constructor(db: Database.Database, opts: RouterOptions = {}) {
     const now = opts.now ?? Date.now;
     this.env = opts.env ?? loadEnv();
-    this.chains = loadModelsConfig(opts.configPath ?? DEFAULT_MODELS_CONFIG);
+    const configPath = opts.configPath ?? DEFAULT_MODELS_CONFIG;
+    this.chains = loadModelsConfig(configPath);
+    // Decision 9: fail at boot if a configured model is missing from the last live catalogue.
+    validateAgainstSnapshot(
+      this.chains,
+      opts.catalogSnapshotPath ?? join(dirname(configPath), 'models.available.json'),
+    );
     this.modules = { ...DEFAULT_PROVIDERS, ...opts.providers };
+    this.localModel =
+      this.env.XENOVA_MODEL ??
+      this.chains.get('embeddings')?.find((m) => m.provider === 'local')?.model ??
+      DEFAULT_LOCAL_MODEL;
     this.enabled = new Map();
     for (const [name, cfg] of resolveProviderConfigs(this.env, this.modules)) {
       if (cfg.enabled) this.enabled.set(name, { baseUrl: cfg.baseUrl, apiKey: cfg.apiKey });
@@ -408,9 +440,10 @@ export class LlmRouter {
     let failures = 0;
 
     for (const entry of chain) {
+      if (entry.provider === 'local') continue; // the local model always runs last, below
       const provider = entry.provider as RemoteProvider;
       const mod = this.modules[provider];
-      if (!mod.embed) continue;
+      if (!mod?.embed) continue;
       if (!tried.includes(provider)) tried.push(provider);
       const skip = (outcome: Outcome) =>
         this.usage.write({ task, provider, model: entry.model, outcome });
@@ -434,6 +467,11 @@ export class LlmRouter {
           this.enabled.get(provider)!,
         );
         this.onSuccess(provider, r.rateLimitHeaders, r.inputTokens, 0, () => tokens);
+        if (r.vector.length !== EMBEDDING_DIMENSIONS) {
+          // Outside the single vector space: unusable, but not the provider's fault.
+          this.wrongDimensions(task, provider, entry.model, r.vector.length);
+          continue;
+        }
         return this.finishEmbedding(
           task,
           key,
@@ -452,7 +490,7 @@ export class LlmRouter {
     }
 
     // Local in-process fallback, loaded on first use (Req 11.2–11.3).
-    const model = this.env.XENOVA_MODEL ?? 'Xenova/all-MiniLM-L6-v2';
+    const model = this.localModel;
     const logModel = `xenova/${model.split('/').pop()}`;
     tried.push('local');
     const started = performance.now();
@@ -460,6 +498,11 @@ export class LlmRouter {
       this.localEmbedder ??= this.loadLocal(model);
       const embedder = await this.localEmbedder;
       const vector = await embedder(text);
+      if (vector.length !== EMBEDDING_DIMENSIONS) {
+        throw new Error(
+          `${model} returned ${vector.length}-d vectors; the vector space is ${EMBEDDING_DIMENSIONS}-d`,
+        );
+      }
       return this.finishEmbedding(
         task,
         key,
@@ -487,6 +530,21 @@ export class LlmRouter {
       });
       return new ExhaustedError('all_providers_failed', task, tried);
     }
+  }
+
+  private wrongDimensions(
+    task: TaskName,
+    provider: ProviderName,
+    model: string,
+    got: number,
+  ): void {
+    this.logger.warn('embedding has the wrong dimensionality; discarded', {
+      provider,
+      model,
+      got,
+      expected: EMBEDDING_DIMENSIONS,
+    });
+    this.usage.write({ task, provider, model, outcome: 'provider_error' });
   }
 
   private finishEmbedding(

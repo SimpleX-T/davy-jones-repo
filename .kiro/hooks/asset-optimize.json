@@ -1,12 +1,14 @@
 {
   "version": "v1",
-  "hooks": [{
-    "name": "Optimize assets and update manifest on glTF add",
-    "trigger": "PostFileCreate",
-    "matcher": "apps/web/public/assets/.*\\.(glb|gltf)$",
-    "action": {
-      "type": "command",
-      "command": "cd /home/devtochukwu/Documents/C.O.D.E/djr && pnpm assets:optimize 2>&1"
+  "hooks": [
+    {
+      "name": "Convert sprites to WebP and validate the sprite manifest",
+      "trigger": "PostFileCreate",
+      "matcher": "apps/web/public/assets/sprites/.*\\.(png|webp)$",
+      "action": {
+        "type": "command",
+        "command": "cd /home/devtochukwu/Documents/C.O.D.E/djr && pnpm assets:optimize 2>&1"
+      }
     }
-  }]
+  ]
 }

@@ -2,7 +2,7 @@
 
 ## Visual Philosophy
 
-Stylised low-poly made cinematic through lighting, not detail. Every scene must feel like a frame from a film the user is directing. Post-processing does the heavy lifting — raw geometry is clean and sparse, light and atmosphere do the work.
+**2.5D cut-paper staged in real 3D space**, made cinematic through lighting, depth and camera rather than detail. Every scene is a stack of flat sprite planes at different depths (parallax), plus a shader water plane, fog and particles, filmed by an authored camera (React Three Fiber, Theatre.js, post-processing). Characters are cut-out puppets: separate PNG body parts on a shared 2D bone hierarchy, animated with GSAP. Every scene must feel like a frame from a film the user is directing. Post-processing does the heavy lifting — the art is clean and flat, light and atmosphere do the work.
 
 The look is **nautical gothic**: cold at sea, warm and electric in the lab, spectral and green for the dead.
 
@@ -44,7 +44,7 @@ The look is **nautical gothic**: cold at sea, warm and electric in the lab, spec
 | Autopsy tag bg | Dark teal at 90% | `#0a2028` |
 | Autopsy tag text | Pale cyan | `#a0d8d0` |
 
-**Mood:** Open sea, dense fog, cold and silent. Wrecks glow faintly below the surface. Ghost voyagers shimmer with cold light.
+**Mood:** Open sea, dense fog, cold and silent. Wreck silhouettes glow faintly in the mid layers. Ghost voyagers shimmer with cold light.
 
 ### Act III: The Laboratory
 
@@ -114,14 +114,15 @@ The look is **nautical gothic**: cold at sea, warm and electric in the lab, spec
 - **Lanterns:** 4–6 point lights, warm amber (`#f5a830`), intensity 0.6, range 8 units, flicker animation (sine wave, 0.5–1.5 Hz, amplitude ±0.15 intensity)
 - **Fog:** `THREE.FogExp2`, colour `#1a2030`, density 0.025
 - **Captain:** a soft fill light aimed at his face from camera-left; he is always readable
+- **Sprites are lit:** character and prop planes use a lit material, so these lights shade them; far parallax layers (sky, moon, distant isles) are unlit and colour-graded instead
 
 ### Act II: The Voyage
 
 - **Moonlight:** same as Harbor but stronger, intensity 1.0
 - **Ambient:** cold deep blue (`#040810`), intensity 0.08
-- **Ocean emissive:** subtle emissive on water mesh, `#060c18`
+- **Ocean emissive:** subtle emissive on the water plane, `#060c18`
 - **Wreck glow:** point light at each wreck, muted green (`#204030`), intensity 0.3, range 6 units
-- **Ghost rim:** handled in shader (Fresnel rim in vertex shader, not a scene light)
+- **Ghost rim:** handled in the ghost sprite shader (edge glow from the sprite's alpha, not a scene light)
 - **Fog:** denser at distance, `THREE.FogExp2` density 0.03
 
 ### Act III: The Laboratory
@@ -136,7 +137,7 @@ The look is **nautical gothic**: cold at sea, warm and electric in the lab, spec
 ### Act IV: The Awakening
 
 - **Same lab lighting** as Act III
-- **Creature spotlight:** adds a focused point or spot light aimed at the creature on the slab, warm white (`#fff0d8`), intensity 1.0, as the creature rises
+- **Creature spotlight:** adds a focused point or spot light aimed at the creature puppet on the slab, warm white (`#fff0d8`), intensity 1.0, as the creature rises
 - **Heartbeat:** the slab point light pulses red-orange (`#ff4020`) in sync with the heartbeat SFX
 - **Repair success flash:** brief ambient intensity spike to warm white, 200ms, then back
 - **Repair failure flash:** brief ambient intensity spike to red, 150ms, then back
@@ -169,7 +170,7 @@ Implemented with `@react-three/postprocessing` (pmndrs effects pipeline).
 | Act II: Voyage | **Depth of Field** in dialogue close-ups (bokeh radius 0.006), **Chromatic Aberration** on ghost voyager appearance (brief spike, 0.005) |
 | Act III: Lab | **Color Grading** (warm shadows, greenish mids from specimen jars), no depth of field on the slab (always sharp) |
 | Act IV: Awakening | **Chromatic Aberration** (0.003 baseline, spikes to 0.012 on lightning), colour shift from cold to warm as the creature wakes |
-| Act V: Reveal | **Depth of Field** orbiting the creature (sharp on creature, soft on background), **Lens Flare** on the spotlight |
+| Act V: Reveal | **Depth of Field** during the camera arc (sharp on the creature layer, soft on background layers), **Lens Flare** on the spotlight |
 
 ### Cinematic Moments
 
@@ -194,12 +195,13 @@ All camera moves are authored in **Theatre.js**. No free roaming.
 |---|---|---|
 | **Establishing** | Wide angle, high and back, shows the full scene | Act start, scene transitions |
 | **Travel** | Camera moves with the boat, slow push forward through fog | Between wrecks |
-| **Rise** | Camera tracks upward as the ghost voyager emerges from water | Voyager introduction |
+| **Rise** | Camera tracks upward as the ghost voyager puppet rises out of the water plane | Voyager introduction |
 | **Over-the-shoulder (OTS)** | Camera behind the captain, voyager in frame | Captain's narration |
 | **Close-up (CU)** | Tight on the voyager's face, autopsy tags floating nearby | Key evidence moments |
 | **Insert** | Extreme close-up on a specific detail (a date stamp, a wound, a suture) | Evidence emphasis |
-| **Low angle** | Camera below the creature on the slab, looking up | Creature reveal moments |
-| **Orbit** | Slow 360° circle around the finished creature | Act V reveal |
+| **Low angle** | Camera low, looking up at the creature puppet (kept within the layer stack's readable range) | Creature reveal moments |
+| **Arc** | Slow arc of about ±35° plus a push-in on the finished creature (no full 360° orbit — it would expose that sprites are flat) | Act V reveal |
+| **Truck / dolly** | Sideways or forward move through the layer stack to show off the parallax | Travel, establishing |
 | **Push-in** | Camera slowly moves toward the lever | Lever interaction |
 | **Cut** | Hard cut between shots | Montage, lab transitions |
 
@@ -211,7 +213,7 @@ All camera moves are authored in **Theatre.js**. No free roaming.
 | **Cross-fade** | Soft state changes within an act |
 | **Cut** | Montage sequences, within-act shot changes |
 | **Chromatic split + cut** | Ghost voyager appearance, lightning strikes |
-| **Curtain wipe** | Lab → Reveal (physical curtain in 3D) |
+| **Curtain wipe** | Lab → Reveal (curtain sprite panels drawn across in front of the scene) |
 
 ### Camera Timing
 
@@ -221,16 +223,16 @@ All Theatre.js sequences are timed to narration audio. Camera cuts land on sente
 
 ## Performance Budgets
 
-These are hard limits, enforced by the asset pipeline and monitored at runtime.
+These are hard limits, enforced by the asset pipeline and monitored at runtime. Triangle counts no longer matter: sprite planes are a handful of quads. The costs are draw calls, transparent overdraw and texture memory.
 
 | Metric | Limit |
 |---|---|
 | Initial load (before Act II) | < 8 MB |
-| Visible triangles | < 300,000 |
 | Draw calls | < 150 |
+| Full-screen transparent layers (overdraw) | ≤ ~8 |
+| Texture memory (all loaded acts) | < 256 MB |
+| Single sprite texture | ≤ 2048 px on the longest side |
 | Target frame rate | 60 fps on mid-range laptop with integrated graphics |
-| Texture memory per act | < 64 MB |
-| Total scene geometry per act | < 100k triangles |
 
 ### Adaptive Quality Tiers
 
@@ -238,9 +240,9 @@ The renderer automatically detects capability and applies a quality tier:
 
 | Tier | Trigger | Changes |
 |---|---|---|
-| **High** | Dedicated GPU, > 60 fps sustained | Full post-processing stack, full geometry, animated fog |
+| **High** | Dedicated GPU, > 60 fps sustained | Full post-processing stack, all parallax layers, animated fog |
 | **Medium** | Integrated GPU, 45–60 fps | Reduced bloom radius, static fog planes instead of volumetric, reduced particle count |
-| **Low** | Mobile or < 45 fps | No depth of field, no chromatic aberration, simplified water shader, geometry LODs |
+| **Low** | Mobile or < 45 fps | No depth of field, no chromatic aberration, simplified water shader, far parallax layers merged |
 
 The tier is determined on first render and can be overridden in settings.
 
@@ -257,7 +259,7 @@ Mobile devices get the **Low** tier by default plus:
 
 Respects `prefers-reduced-motion`. When active:
 - No camera movement (static establishing shots only)
-- No vertex drift on ghosts
+- No wobble on ghost sprites; parallax reduced
 - No chromatic aberration
 - Reduced bloom (threshold raised to 0.95)
 - No lens flare
@@ -267,50 +269,55 @@ Respects `prefers-reduced-motion`. When active:
 
 ## Asset Pipeline
 
-All 3D assets are processed with `gltf-transform` before serving:
+All art is 2D: sprite PNGs with straight (non-premultiplied) alpha, trimmed to their content. `pnpm assets:optimize` (also run by the asset-optimize hook when a `.png` or `.webp` lands under `sprites/`) does the following:
 
-1. **Geometry:** meshopt compression for all meshes
-2. **Draco:** Draco compression for high-poly meshes (> 5k triangles)
-3. **Textures:** KTX2 format with Basis Universal supercompression
-4. **Deduplication:** remove duplicate nodes, meshes, materials
-5. **LOD:** where geometry exceeds budget, generate LOD variants
+1. **Convert:** every PNG under `apps/web/public/assets/sprites/` is encoded to WebP with sharp (lossy, alpha kept, quality 85, alpha quality 90), written next to the source. Existing WebP files are left alone, and a WebP newer than its PNG is not re-encoded.
+2. **Size check:** sprites larger than 2048 px on either side are reported.
+3. **Manifest validation:** `sprites/manifest.json` must parse against the shared sprite schema. Every listed file must exist, anchors must lie in 0–1, and licence and source must be present. Sprites on disk that are missing from the manifest are reported. Body parts still on placeholders are listed.
+4. The script exits non-zero when validation fails.
+
+There is no glTF, Draco, meshopt or KTX2 step.
 
 ### Asset Sources
 
-All assets must be CC0 or have a permissive license listed in `manifest.json`.
+All assets must be CC0 or have a permissive license listed in the manifest.
 
 | Category | Source |
 |---|---|
-| Ships, dock props, crates | Kenney Pirate Kit / Watercraft Kit |
-| Human characters | Quaternius Universal Base Characters + Modular Character Outfits |
-| Animations | Quaternius Universal Animation Library (shared humanoid rig) |
-| HDRIs and textures | Poly Haven |
-| Hero lab props (Tesla coils, harness, specimen jars, lever, slab) | AI-generated glTF, cleaned and compressed |
-| Water normal maps | Poly Haven or Three.js Water |
+| Ships, dock props, crates (cut-out sprites) | CC0 2D packs (e.g. Kenney) |
+| Character body parts and paper-doll layers | Commissioned or AI-assisted cut-out art, cleaned by hand |
+| Hero lab props (Tesla coils, harness, specimen jars, lever, slab) | Commissioned or AI-assisted sprites, cleaned by hand |
+| Paper grain, water normal maps | Poly Haven or Three.js examples |
 | SFX / Music | Licensed with attribution (see manifest) |
 
 ### Asset Manifest
 
-`apps/web/public/assets/manifest.json` has an entry for every asset:
+Sprites are listed in `apps/web/public/assets/sprites/manifest.json`, one entry per sprite:
 
 ```json
 {
-  "id": "model/characters/base-human",
-  "file": "models/characters/base-human.glb",
-  "source": "https://quaternius.com/packs/ultimatecharacters.html",
-  "license": "CC0",
-  "attribution": "Quaternius",
-  "lastChecked": "2024-01-01"
+  "id": "characters/head/base",
+  "file": "characters/head/base.webp",
+  "partType": "head",
+  "bone": "head",
+  "anchor": { "x": 0.5, "y": 0.92 },
+  "size": { "w": 0.42, "h": 0.5 },
+  "source": "commissioned",
+  "license": "CC-BY-4.0",
+  "attribution": "Artist name",
+  "lastChecked": "2026-12-02"
 }
 ```
 
+`anchor` is the pivot, as a fraction of the image from the top-left. `size` is the world size in scene units. Audio and textures stay in `apps/web/public/assets/manifest.json`.
+
 ### Missing Assets
 
-Until a real asset is at its path:
-- Render a clearly styled **placeholder** (BoxGeometry for props, CapsuleGeometry for characters, correct scale and pivot)
-- Log to console: `[MISSING ASSET] model/characters/base-human`
+Until a real sprite is at its path:
+- Render a clearly styled **coloured placeholder shape** (rounded rect, oval or silhouette) at the part's correct size and pivot
+- Log to console: `[MISSING ASSET characters/head/base]`
 - List all missing assets in `README.md` under "Missing Assets"
-- Every scene must stay runnable with placeholders
+- Every scene and puppet must stay runnable with placeholders
 
 ---
 
@@ -318,7 +325,7 @@ Until a real asset is at its path:
 
 ### Sea
 
-- Three.js `Water` with a custom normal map, or a Gerstner-wave vertex shader for the High tier
+- A single shader water plane: a Gerstner-wave vertex shader for the High tier, normal-mapped for lower tiers, sitting between the parallax layers
 - **Gerstner parameters (High tier):**
   - 4 wave components
   - Steepness: 0.1–0.3
@@ -331,13 +338,13 @@ Until a real asset is at its path:
 
 ### Sky
 
-- Three.js `Sky` with HDRI night sky layer composited on top
+- Painted sky and moon as the farthest parallax layers (unlit sprite planes)
 - Sun position set below the horizon (always night)
 - Stars: a particle system with 2000 points, `PointsMaterial`, cold white, slight twinkle (opacity animation, 0.5 Hz, low amplitude)
-- Clouds: a few billboard planes with low-opacity grey textures, drifting slowly
+- Clouds: a few low-opacity cloud sprites on their own layers, drifting slowly
 
 ### Floating Debris
 
-- 5–15 debris pieces per wreck (broken planks, barrels, rope coils)
+- 5–15 debris sprites per wreck (broken planks, barrels, rope coils), placed on the near layers
 - Bobbing animation: sine wave on Y axis, 0.3–0.5 Hz, amplitude 0.1–0.2 units
-- Each piece uses a LOD: visible under 50 units, simplified under 100 units, culled beyond
+- Each piece is culled beyond 100 units; far debris is merged into the wreck's own layer

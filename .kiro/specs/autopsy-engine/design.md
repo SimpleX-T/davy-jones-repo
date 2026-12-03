@@ -604,3 +604,21 @@ Each fixture contains:
 - `expected`: the full `Autopsy` object including all evidence `label` and `value` strings
 
 Fixtures use a fixed `referenceDate` so threshold calculations are stable across time.
+
+---
+
+## Implementation notes
+
+### 2026-12-02 — owner decisions (before milestone 3)
+
+- **Dates.** `Autopsy.dates.lastCommit` is **nullable**: a repo with zero commits has no last commit (Requirement 8.1). A new `Autopsy.dates.diedAt` (ISO 8601) is the moment of death:
+  - for a repo, the last commit date, or `lastPush` when there are no commits;
+  - for a startup, its failure date (`StartupRecord.diedAt` when given, otherwise 1 January of the last year in `years`).
+
+  Both changes are additive or widening in `packages/shared/src/autopsy.ts`. Old autopsies without `diedAt` still parse, because `diedAt` is optional in the schema and always set by the engine.
+- **Dead gate boundary.** Dead means **strictly more than 365 days** since the last push (Requirement 2.2, Property 2). Requirement 10.7 and the task 5.3 test ("365 days → dead") contradict that. The test asserts **365 days → not dead, 366 days → dead**, and 364 → not dead still holds.
+- **`packages/autopsy` stays pure.** It makes no network calls. Signal collection (Requirement 1: ETags, backoff, rate limits, the twelve endpoints) lives in the **server's GitHub client**, `apps/server/src/services/github/` (per `structure.md`). The client produces `RepoSignals`, and `packages/autopsy` maps `RepoSignals → Autopsy`. Consequences:
+  - `RepoSignals` and `StartupRecord` are exported from `@djr/autopsy` (still not in `packages/shared`).
+  - The pure signal maths also lives in `packages/autopsy` so the server and the tests share it: README/description signal detection (2000-char window), `unanswered_issues_ratio`, `top_contributor_pct`, `dep_outdated_ratio` and manifest parsing, and commit-frequency decay. Properties 8–10 test these helpers directly.
+  - `runAutopsy(repoId)`, the network entry point in the design's Public API, is **not** exported by the package. The server composes `collectSignals()` (server) and `runAutopsyFromSignals()` (package).
+  - Tasks 3.1–3.8 and 15 (collector and msw integration tests) are implemented in `apps/server` against the same requirements, with the server's tests.

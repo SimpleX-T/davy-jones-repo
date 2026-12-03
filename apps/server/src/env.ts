@@ -50,8 +50,11 @@ export const EnvSchema = z.object({
   CUSTOM_DAILY_TOKEN_LIMIT: optionalInt,
   CUSTOM_DAILY_REQUEST_LIMIT: optionalInt,
 
-  /** Local embeddings fallback model (in-process). */
-  XENOVA_MODEL: z.string().default('Xenova/all-MiniLM-L6-v2'),
+  /**
+   * Overrides the `local` embeddings model named in config/models.json. Must produce
+   * EMBEDDING_DIMENSIONS (384) vectors — there is one vector space.
+   */
+  XENOVA_MODEL: optionalString,
 
   /** Bearer secret for /admin/usage in production (dev needs no auth). Unset in production = 401. */
   ADMIN_SECRET: optionalString,

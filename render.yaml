@@ -6,8 +6,9 @@ services:
     runtime: node
     plan: starter # persistent disks need a paid plan
     rootDir: .
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @djr/server build
-    startCommand: pnpm --filter @djr/server start
+    # NODE_ENV=production is set below, which would make pnpm skip devDependencies (tsup, typescript).
+    buildCommand: corepack enable && NODE_ENV=development pnpm install --frozen-lockfile && pnpm --filter @djr/server build
+    startCommand: pnpm --filter @djr/server start # node dist/index.js (tsup bundle)
     healthCheckPath: /api/health
     disk:
       name: djr-data
@@ -24,8 +25,6 @@ services:
         sync: false # e.g. https://djr-web.onrender.com
       - key: AWAKENING_MAX_ROUNDS
         value: '5'
-      - key: XENOVA_MODEL
-        value: Xenova/all-MiniLM-L6-v2
       - key: ADMIN_SECRET
         generateValue: true
       - key: SESSION_SECRET

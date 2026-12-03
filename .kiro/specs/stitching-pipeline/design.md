@@ -813,3 +813,20 @@ Covered by the existing Act III smoke test: connects to `POST /api/stitch` with 
 - **`DonorSelectionSchema` was not defined** in this design, though `StitchEvent` and the `POST /api/stitch` body reference it. Implemented as `{ organ, repoId, cosineDistance (0–2), license, embedding }`.
 - **`StitchSessionSchema`** is the zod mirror of the `stitch_sessions` table: `donorIds` is a parsed `string[]`, `stage` is the enum of the seven stage names from task 11.1, and dates are coerced. `StitchRequestSchema` (exactly 7 donors) was added for task 13.1.
 - `DonorPoolEntrySchema` lives in `packages/shared/src/donor.ts`.
+
+### 2026-12-02 — owner decision: one 384-d embedding space
+
+- Every embedding comes from the **local** `Xenova/all-MiniLM-L6-v2` model, which produces **384** dimensions. There is a single vector space, and no remote embeddings provider is configured. This supersedes the 768 figure in Requirements 2.2 and 2.5 and in this design (§ Data Models, § Embeddings and Property 8). The requirements text is left as written.
+- `EMBEDDING_DIMENSIONS` in `packages/shared/src/embedding.ts` is now `384`. `SkeletonSpec.embedding`, `DonorSpec.embedding` and `DonorPoolEntry.embedding` follow it through `EmbeddingSchema`.
+- **Property 8** now reads: *for any text submitted to the `embeddings` task, the returned vector has exactly 384 elements.* The router enforces this. A vector of any other length is discarded (and logged as `provider_error`), so the space cannot mix. The task 4.2 placeholder embeddings and the task 18 `seed:donors` vectors are therefore 384-d.
+
+### 2026-12-02 — owner decision: donor pool location
+
+- The donor pool lives at `apps/server/src/services/fusion/donors/pool.json`, next to the selector and `cosine-distance.ts`. This applies to task 4.2 and `structure.md`'s `services/donors/pool.json`. Its path is a **single exported constant**, `DONOR_POOL_PATH`, in `services/fusion/donors/index.ts`. Every reader (the selector, `pnpm seed:donors`, tests) imports that constant, and none spells out the path itself.
+
+### 2026-12-02 — task 2.1 and production bundling (owner decision)
+
+- `apps/server/src/lib/db.ts` exports the app-wide instances: `db` (Drizzle), `sqlite` (raw better-sqlite3, used by the synchronous LLMRouter) and `dbHandle`. They open `DATABASE_PATH` (default `./data/djr.db`) on first import, or `:memory:` under vitest. `openDb(path)` remains for isolated test databases. Migrations (`lib/migrations.ts`) run whenever a connection opens. Task 2.2's tables are added there, still as `CREATE TABLE IF NOT EXISTS`.
+- The server is bundled for production with **tsup**: `pnpm --filter @djr/server build` typechecks, then emits `apps/server/dist/index.js` (ESM, Node 22, source maps). Workspace packages (`@djr/*`) are bundled in, and npm dependencies stay external (native modules, wasm, ONNX). `start` runs `node dist/index.js`, and `tsx` is used only for `dev` and scripts.
+  - `render.yaml` installs with `NODE_ENV=development` during the build, so devDependencies (tsup, typescript) are present even though the service runs with `NODE_ENV=production`.
+  - `config/models.json` is located by walking up from the module, so it is found from `dist/` too. `MODELS_CONFIG_PATH` overrides this.

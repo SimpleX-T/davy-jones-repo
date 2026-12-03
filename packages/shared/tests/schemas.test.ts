@@ -18,7 +18,7 @@ describe('shared schemas', () => {
   it('has seven organs and eleven LLM tasks', () => {
     expect(ORGANS).toHaveLength(7);
     expect(TASK_NAMES).toHaveLength(11);
-    expect(EMBEDDING_DIMENSIONS).toBe(768);
+    expect(EMBEDDING_DIMENSIONS).toBe(384);
   });
 
   it('covers all ten stitch event types', () => {

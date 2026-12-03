@@ -142,8 +142,10 @@ Total: 6-11 sentences. The captain does not ramble.
 - **Life story:** 60 words
 - **Death:** 80 words
 - **Verdict:** 15 words
-- **Total narration:** 175 words max
+- **Total narration at a wreck:** 120 words max
+- **Harbor introduction and postmortems:** 175 words max (the only narration allowed the longer cap)
 
+The per-part limits above are guides; the totals are hard caps enforced by the Narration_Service.
 If the narration exceeds these limits, it is too long. Cut it.
 
 ## Grounding Rules (Critical)
@@ -154,7 +156,11 @@ The LLM receives only the `Autopsy` object and repo facts. The prompt must:
 2. **Require evidence for every claim:** Every factual statement must cite a field from the `Autopsy.evidence` array
 3. **Allow interpretation, not fabrication:** The captain can interpret the evidence ("They gave up") but cannot add facts that are not in the data ("They gave up after the lead developer left" — unless the evidence says so)
 
-After narration is generated, it must be **checked against the evidence** before it is shown. If a claim has no supporting evidence, regenerate.
+After narration is generated, it must be **checked against the evidence** before it is shown:
+
+1. Drop any sentence whose claim has no supporting evidence.
+2. If more than one sentence was dropped, or less than 60% of the original length remains, regenerate once.
+3. If the regenerated narration still fails that test, fall back to deterministic template narration built from the `Autopsy` (no LLM).
 
 ## Validation Check
 

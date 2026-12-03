@@ -1034,3 +1034,24 @@ Deviations and additions. Requirements are unchanged.
   - The token comparison is constant-time.
 - **Module API.** `initRouter(db, options?)` takes optional test seams: `env`, `configPath`, `providers`, `sleep`, `now`, `random`, `loadLocalEmbedder` and `logger`. `call()` before `initRouter()` returns `ExhaustedError` rather than throwing. Property 3 excludes the `embeddings` task, because its in-process fallback has no budget.
 - **Task 6 was ticked** because `config/models.json` is JSON-equal to the example above. **The model IDs were not checked against live provider catalogues.** That check, flagged in the milestone-1 note, is still open. Replacing retired IDs is a config change for the owner to approve.
+
+### 2026-12-02 — owner decision: local-only embeddings
+
+- The `embeddings` chain in `config/models.json` is `[{ provider: "local", model: "Xenova/all-MiniLM-L6-v2" }]`. Gemini `text-embedding-004` is no longer used. This supersedes Requirement 11.1 ("Gemini first") and the Embeddings Sub-Flow diagram.
+- `provider: "local"` is valid **only** in the `embeddings` chain. Anywhere else, startup fails with a named error.
+- `XENOVA_MODEL` is now an optional override of the configured local model. It no longer defaults in env.
+- Every returned vector must be exactly `EMBEDDING_DIMENSIONS` (384) long. A remote provider returning another size has that response discarded and logged as `provider_error`, and the local model answers instead. A local model of the wrong size yields `ExhaustedError`. `dimensionality_changed` can therefore no longer fire in normal operation. The emitter is kept for compatibility.
+- The remote `embed()` path is kept, so a 384-d remote provider could be configured later.
+
+### 2026-12-02 — owner decision 9: live model catalogue check
+
+- **`pnpm models:check`** (`apps/server/scripts/models-check.ts`) fetches each provider's live OpenAI-compatible `GET /models` and reports each configured model as `ok`, `MISSING` or `unchecked` (no key). It suggests similarly named IDs for missing models. It writes `config/models.available.json` (`{ checkedAt, providers: { name: [ids] } }`) and exits 1 if any model is missing. `--no-write` reports only.
+  - OpenRouter's list is public. Gemini, Groq, Cerebras and custom need their key in `.env`.
+  - A provider skipped for lack of a key keeps its entry from the previous snapshot.
+- **Startup validation.** `LlmRouter` validates `config/models.json` against that snapshot (or `catalogSnapshotPath`). A model missing from a checked provider's list is a startup error naming the provider, model and task. A provider absent from the snapshot is not checked, and with no snapshot at all the check is skipped. No network call is made at boot.
+- **First run, 2026-12-02. Only OpenRouter could be checked; no provider keys are present.** All eight OpenRouter entries were stale: the `:free` Llama 3.1 variants and `deepseek-coder-v2-instruct:free` are gone. They were replaced with currently listed free models that advertise JSON output:
+  - `fast` narration chains: `google/gemma-4-26b-a4b-it:free` (262k);
+  - `standard` JSON chains (diagnosis, donor/skeleton extract): `google/gemma-4-31b-it:free` (262k);
+  - `strong` chains (fusion.plan, codegen, repair): `nvidia/nemotron-3.5-super-vl:free` (1M).
+
+  **The Gemini (`gemini-1.5-*`), Groq and Cerebras IDs are still unverified** until `pnpm models:check` runs with those keys.
