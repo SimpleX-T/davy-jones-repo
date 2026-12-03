@@ -19,6 +19,8 @@ export interface RepoSnapshot {
   repoId: string;
   files: RepoFile[];
   via: 'clone' | 'api';
+  /** HEAD commit of the default branch ('' when unknown). */
+  commitSha: string;
   /** Files were dropped by the caps. */
   truncated: boolean;
 }
@@ -150,13 +152,14 @@ async function viaClone(repoId: string, opts: FetchRepoOptions): Promise<RepoSna
         env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_LFS_SKIP_SMUDGE: '1' },
       },
     );
+    const commitSha = (await run('git', ['-C', dir, 'rev-parse', 'HEAD'])).stdout.trim();
     const files: RepoFile[] = [];
     for (const path of (await walk(dir)).filter(isWantedPath)) {
       const full = join(dir, path);
       if ((await stat(full)).size > (opts.maxFileBytes ?? 64_000)) continue;
       files.push({ path, content: await readFile(full, 'utf8') });
     }
-    return { repoId, via: 'clone', ...capFiles(files, opts) };
+    return { repoId, via: 'clone', commitSha, ...capFiles(files, opts) };
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -195,9 +198,16 @@ async function viaApi(
     }
   }
   const capped = capFiles(files, opts);
+  let commitSha = '';
+  try {
+    commitSha = (await gh.get<{ sha: string }[]>(`${base}/commits?per_page=1`)).data[0]?.sha ?? '';
+  } catch (err) {
+    if (!(err instanceof GitHubHttpError)) throw err;
+  }
   return {
     repoId,
     via: 'api',
+    commitSha,
     files: capped.files,
     truncated: capped.truncated || tree.truncated || wanted.length > limit,
   };

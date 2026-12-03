@@ -18,6 +18,7 @@ const SKELETON_ANSWER = {
 const snapshot = (files: Record<string, string>, via: 'clone' | 'api' = 'clone'): RepoSnapshot => ({
   repoId: 'o/r',
   via,
+  commitSha: 'abc123',
   truncated: false,
   files: Object.entries(files).map(([path, content]) => ({ path, content })),
 });

@@ -57,10 +57,15 @@ export interface SkeletonExtractorDeps {
 export class SkeletonExtractor {
   constructor(private readonly deps: SkeletonExtractorDeps) {}
 
-  async extract(
+  async extract(repoId: string, contextWindow?: number): Promise<SkeletonSpec> {
+    return (await this.extractWithSource(repoId, contextWindow)).spec;
+  }
+
+  /** The spec plus the commit it was read at (the session seed needs it). */
+  async extractWithSource(
     repoId: string,
     contextWindow = this.deps.llm.contextWindow('skeleton.extract'),
-  ): Promise<SkeletonSpec> {
+  ): Promise<{ spec: SkeletonSpec; commitSha: string }> {
     const snap = this.deps.fetch
       ? await this.deps.fetch(repoId)
       : await fetchRepo(repoId, { github: this.deps.github, ...this.deps.fetchOptions });
@@ -86,7 +91,7 @@ export class SkeletonExtractor {
       },
     );
     const embedding = await embed(this.deps.llm, skeletonEmbeddingText(spec));
-    return { repoId, ...spec, incomplete, embedding };
+    return { spec: { repoId, ...spec, incomplete, embedding }, commitSha: snap.commitSha };
   }
 }
 

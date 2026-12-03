@@ -18,6 +18,7 @@ describe('repo source', () => {
     });
     const snap = await fetchRepo('o/demo', { cloneUrl: () => url });
     expect(snap.via).toBe('clone');
+    expect(snap.commitSha).toMatch(/^[0-9a-f]{40}$/);
     expect(snap.files.map((f) => f.path)).toEqual(['LICENSE', 'README.md', 'src/index.ts']);
   });
 
@@ -36,13 +37,14 @@ describe('repo source', () => {
       },
       '/repos/o/r/contents/README.md': { body: '# R' },
       '/repos/o/r/contents/src/main.py': { body: 'def main(): pass' },
+      '/repos/o/r/commits?per_page=1': { body: [{ sha: 'feedface' }] },
     });
     const { client } = fakeClient(gh);
     const snap = await fetchRepo('o/r', {
       cloneUrl: () => 'file:///nonexistent/repo',
       github: client,
     });
-    expect(snap).toMatchObject({ via: 'api', truncated: false });
+    expect(snap).toMatchObject({ via: 'api', truncated: false, commitSha: 'feedface' });
     expect(snap.files.map((f) => f.path)).toEqual(['README.md', 'src/main.py']);
   });
 
