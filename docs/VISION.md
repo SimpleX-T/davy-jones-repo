@@ -16,13 +16,13 @@ You are the lead engineer and creative technologist on this product. You own arc
 
 ## 1. The product
 
-Davy Jones' Repo is a cinematic, real-time 3D experience in the browser. Users sail across a fog-covered sea of dead software projects with an old, sarcastic pirate captain as their guide. Each dead project appears as a drowned voyager: a human figure whose ship sank on its mission. The captain tells each voyager's life story and how it died, grounded entirely in real data. The user then chooses to pass on, put it to rest, or revive it.
+Davy Jones' Repo is a cinematic, real-time 2.5D experience in the browser: layered cut-out sprites staged at depth and filmed by a moving camera. Users sail across a fog-covered sea of dead software projects with an old, sarcastic pirate captain as their guide. Each dead project appears as a drowned voyager: a human figure whose ship sank on its mission. The captain tells each voyager's life story and how it died, grounded entirely in real data. The user then chooses to pass on, put it to rest, or revive it.
 
 Revival happens in a Frankenstein laboratory. The dead project is a skeleton, missing body parts that represent missing capabilities. The lab finds deliberately unrelated donor projects and harvests their "limbs", and the user stitches them onto the body. Pulling the lever runs a real code-generation pipeline in the background that fuses the skeleton and the donors into a new, working application. The creature then wakes and teaches itself to live: it runs, fails, reads its own errors, repairs its own code and tries again, and each successful repair shows up as a physical milestone (twitch, sit up, stand, walk, speak).
 
 **The user never sees code until the final reveal.** Everything before that is presented as story, characters and spaces. After the creature speaks its first words, the curtain opens on the real project: full source code in an editor and a live, running preview. The user can download it or push it to a new GitHub repository.
 
-The experience must feel like a film the user is directing, not like a web app with 3D decoration.
+The experience must feel like a film the user is directing, not like a web app with animated decoration.
 
 ---
 
@@ -84,7 +84,7 @@ The experience must feel like a film the user is directing, not like a web app w
 - If the loop hits its cap, the creature collapses. The captain offers to try again with different donors, and the session is preserved.
 
 ### Act V: The Reveal
-- A slow orbit around the finished creature: mismatched limbs, scars, glowing sutures, the face of the original voyager.
+- A slow camera arc (about ±35°) and push-in on the finished creature puppet: mismatched limbs, scars, glowing sutures, the face of the original voyager.
 - A curtain or lab door opens onto the **project view**:
   - file tree and a Monaco editor, with each file annotated with provenance (which body part, which donor file inspired it)
   - a live preview running the app
@@ -121,17 +121,17 @@ The cause of death is **decided by rules, never by the LLM**. The LLM only narra
 
 ## 4. Character system
 
-- One shared humanoid rig for every human (voyagers, captain, creature) so that body parts can be swapped between characters. Body parts are separate skinned meshes bound to the same skeleton.
+- One shared 2D bone hierarchy for every human (voyagers, captain, creature) so that body parts can be swapped between characters. Each character is a cut-out puppet: separate PNG body-part sprites (head, jaw, torso, upper/lower arms, legs) pinned at their pivots to the same bones and animated with GSAP.
 - **Trait mapping** (deterministic, documented in a steering file):
-  - primary language → trade / outfit (e.g. JavaScript = merchant, Python = naturalist, Rust = blacksmith, Go = courier, C/C++ = ship's engineer, Java = naval officer, PHP = tavern keeper, Ruby = jeweller, Solidity = treasure hunter)
+  - primary language → trade / outfit layer (e.g. JavaScript = merchant, Python = naturalist, Rust = blacksmith, Go = courier, C/C++ = ship's engineer, Java = naval officer, PHP = tavern keeper, Ruby = jeweller, Solidity = treasure hunter)
   - stars → rank and decoration
   - repo age → physical age (hair greying, posture)
   - contributor count → crew silhouettes behind them
   - cause of death → injuries / condition (waterlogged, burned, emaciated, chained)
   - seeded hash → skin tone, hairstyle, facial hair, eye colour, accessories
-- Ghost material for the dead: a fresnel rim, partial transparency, a cold green-blue tint, slow vertex drift.
-- The creature combines the skeleton's head and torso with each donor's actual limb meshes, keeping their outfits and skin tones, plus suture decals at the joins.
-- The captain is a persistent hero character with an idle, gesture and talking animation set.
+- Ghost treatment for the dead: a sprite shader with an edge-glow rim, partial transparency, a cold green-blue tint and a slow wobble. Trait mapping selects paper-doll layers (outfit, hair, facial hair, accessories, rank, condition) on top of the base parts.
+- The creature is the skeleton's puppet (head and torso) with each donor's actual limb sprites swapped onto its bones, keeping their outfits and skin tones, plus suture overlay sprites at the joins.
+- The captain is a persistent hero puppet with idle, gesture and talking pose sequences (jaw bone driven by the voice).
 
 ---
 
@@ -235,7 +235,7 @@ All LLM calls go through one `LLMRouter` in `apps/server`. No feature code talks
   - Other assets (audio, textures) stay in `apps/web/public/assets/manifest.json`.
   - Sources: CC0 2D packs (e.g. Kenney), commissioned or AI-assisted cut-out art cleaned by hand, Poly Haven textures for water normals and paper grain, and licensed SFX/music with attribution recorded.
 - **Missing assets:** until a real sprite sits at its manifest path, render a clearly styled **coloured placeholder shape** with the part's correct size and pivot, so every scene and puppet stays runnable. List missing assets in the console (`[MISSING ASSET <id>]`) and the README.
-- **Pipeline:** sprites are PNG with straight alpha, trimmed and power-of-two-friendly. `pnpm assets:optimize` validates the sprite manifest (files exist, anchors in range, licence present) and still processes any glTF that appears. Lazy-load each act. Show a themed loading screen with real progress.
+- **Pipeline:** sprites are PNG with straight alpha, trimmed and power-of-two-friendly. `pnpm assets:optimize` converts every PNG under `sprites/` to WebP with sharp and validates the sprite manifest (files exist, anchors in range, licence present). There is no glTF, Draco or KTX2 step. Lazy-load each act. Show a themed loading screen with real progress.
 - **Performance budget:** 60 fps on a mid-range laptop with integrated graphics, under 150 draw calls, layered-alpha overdraw kept in check (no more than about 8 full-screen transparent layers), texture memory under 256 MB, initial load under 8 MB before Act II. Adaptive quality tiers. Reduced-motion mode (no wobble, grain or chromatic aberration, and parallax reduced). Mobile gets a simplified render path that still works.
 
 ---
@@ -268,7 +268,7 @@ Build in this order. Each milestone must run end to end before you move on, and 
 1. Read all of `.kiro/`. Report the file tree you intend to create and any gaps between the specs and this document. Then scaffold the monorepo, shared schemas, server and web skeletons, `render.yaml` and `.env.example`.
 2. LLMRouter with all providers, routing config, fallback, caching, budget guard, usage logging, and tests.
 3. GitHub client + autopsy engine + tests + `/api/wreck/:owner/:repo` returning a full `Autopsy`.
-4. Character trait mapping + the shared-rig character renderer (placeholders allowed).
+4. Character trait mapping + the cut-out puppet renderer on the shared 2D bone hierarchy (placeholder shapes allowed).
 5. Act II: sea scene, authored camera paths, wreck stops, captain narration (streamed + TTS + subtitles), choices.
 6. Act I harbour and source selection, including the curated infamous-wreck and startup datasets.
 7. Put to rest: burial, burn, wreath, epitaph card.

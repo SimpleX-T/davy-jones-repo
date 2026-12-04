@@ -117,12 +117,67 @@ export const StitchSessionSchema = z.object({
 });
 export type StitchSession = z.infer<typeof StitchSessionSchema>;
 
+const SessionIdSchema = z.string().min(1);
+const RepoIdSchema = z.string().regex(/^[^/\s]+\/[^/\s]+$/, 'expected "owner/repo"');
+
+/**
+ * POST /api/stitch. `donors` is optional (widened 2026-12-03, backward-compatible): omitted, the
+ * server uses the session's selection (from /api/stitch/select + rerolls) or selects itself.
+ * Donors sent by the client are re-checked against the pool (licence gate, organ, uniqueness).
+ */
 export const StitchRequestSchema = z.object({
-  sessionId: z.string().min(1),
-  skeletonRepo: z.string().regex(/^[^/\s]+\/[^/\s]+$/, 'expected "owner/repo"'),
-  donors: z.array(DonorSelectionSchema).length(7),
+  sessionId: SessionIdSchema,
+  skeletonRepo: RepoIdSchema,
+  donors: z.array(DonorSelectionSchema).length(7).optional(),
 });
 export type StitchRequest = z.infer<typeof StitchRequestSchema>;
+
+/** What the lab's toe tag shows for a donor. */
+export const DonorMetaSchema = z.object({
+  organ: OrganSchema,
+  repoId: z.string(),
+  license: z.string(),
+  cosineDistance: z.number().min(0).max(2),
+  summary: z.string(),
+});
+export type DonorMeta = z.infer<typeof DonorMetaSchema>;
+
+/** POST /api/stitch/select — extract the skeleton and pick seven donors before stitching. */
+export const StitchSelectRequestSchema = z.object({
+  sessionId: SessionIdSchema,
+  skeletonRepo: RepoIdSchema,
+});
+export type StitchSelectRequest = z.infer<typeof StitchSelectRequestSchema>;
+
+export const StitchSelectResponseSchema = z.object({
+  sessionId: z.string(),
+  skeletonSpec: SkeletonSpecSchema,
+  donors: z.array(DonorMetaSchema).length(7),
+});
+export type StitchSelectResponse = z.infer<typeof StitchSelectResponseSchema>;
+
+/** POST /api/stitch/reroll (lab-and-reveal design § Donor Reroll Route). */
+export const StitchRerollRequestSchema = z.object({
+  sessionId: SessionIdSchema,
+  organ: OrganSchema,
+});
+export type StitchRerollRequest = z.infer<typeof StitchRerollRequestSchema>;
+export const StitchRerollResponseSchema = z.object({ donor: DonorMetaSchema });
+export type StitchRerollResponse = z.infer<typeof StitchRerollResponseSchema>;
+
+/**
+ * `stitch_failed.reason` values: llm_unavailable, context_overflow, session_expired,
+ * skeleton_not_found, skeleton_unreadable, no_eligible_donor:<Organ>, invalid_donors, internal_error.
+ */
+export const STITCH_FAILURE_REASONS = [
+  'llm_unavailable',
+  'context_overflow',
+  'session_expired',
+  'skeleton_not_found',
+  'skeleton_unreadable',
+  'invalid_donors',
+  'internal_error',
+] as const;
 
 // ─── Awakening loop ──────────────────────────────────────────────────────────
 

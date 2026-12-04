@@ -823,3 +823,40 @@ Covered by the existing Act III smoke test: connects to `POST /api/stitch` with 
 ### 2026-12-02 — owner decision: donor pool location
 
 - The donor pool lives at `apps/server/src/services/fusion/donors/pool.json`, next to the selector and `cosine-distance.ts`. This applies to task 4.2 and `structure.md`'s `services/donors/pool.json`. Its path is a **single exported constant**, `DONOR_POOL_PATH`, in `services/fusion/donors/index.ts`. Every reader (the selector, `pnpm seed:donors`, tests) imports that constant, and none spells out the path itself.
+
+### 2026-12-02 — task 2.1 and production bundling (owner decision)
+
+- `apps/server/src/lib/db.ts` exports the app-wide instances: `db` (Drizzle), `sqlite` (raw better-sqlite3, used by the synchronous LLMRouter) and `dbHandle`. They open `DATABASE_PATH` (default `./data/djr.db`) on first import, or `:memory:` under vitest. `openDb(path)` remains for isolated test databases. Migrations (`lib/migrations.ts`) run whenever a connection opens. Task 2.2's tables are added there, still as `CREATE TABLE IF NOT EXISTS`.
+- The server is bundled for production with **tsup**: `pnpm --filter @djr/server build` typechecks, then emits `apps/server/dist/index.js` (ESM, Node 22, source maps). Workspace packages (`@djr/*`) are bundled in, and npm dependencies stay external (native modules, wasm, ONNX). `start` runs `node dist/index.js`, and `tsx` is used only for `dev` and scripts.
+  - `render.yaml` installs with `NODE_ENV=development` during the build, so devDependencies (tsup, typescript) are present even though the service runs with `NODE_ENV=production`.
+  - `config/models.json` is located by walking up from the module, so it is found from `dist/` too. `MODELS_CONFIG_PATH` overrides this.
+
+### 2026-12-03 — stitching pipeline (milestone 4)
+
+- **Storage.**
+  - `stitch_sessions` has an extra `state` JSON column. It holds the resumable working set: `skeletonSpec`, donors, discarded rerolls, donor specs, licence texts, plan, the files written so far, and the failure reason.
+  - `stitch_events` has a per-session `seq`, unique on (`session_id`, `seq`). This is the SSE `id`. With no `Last-Event-ID` the stream replays from 0.
+  - Creatures go in a `creatures` table. `CREDITS.md` is stored as one of the creature's files, with organ `Legs` and donor `stitching-pipeline`.
+- **Donor pool.**
+  - `pool.json` has the shape `{ _readme, entries }`: 21 repos, 3 per organ, with licences verified live.
+  - Its vectors are 384-d (local `Xenova/all-MiniLM-L6-v2`, the `embeddings` task). They are generated with `pnpm seed:donors`.
+  - The file is in `.prettierignore` from any working directory.
+- **Selection before stitching.**
+  - `POST /api/stitch` requires donors the client does not have yet. Two endpoints fill that gap:
+    - `POST /api/stitch/select` runs skeleton extraction and donor selection, persists them, and returns `{ sessionId, skeletonSpec, donors: DonorMeta[] }`.
+    - `POST /api/stitch/reroll` returns 409 when no alternative is left, or once planning has started.
+  - `StitchRequest.donors` is optional (a backward-compatible widening). Donors the client sends are re-validated against the pool (`invalid_donors`).
+- **Live search fallback (Req 2.3–2.4).** `githubDonorSearch` uses GitHub repository search, restricted to permissive licences and more than 300 stars, and embeds each repo's description. It is wired only when a GitHub client is present, and it is injectable for tests.
+- **Repo source.**
+  - Clones use `git clone --depth=1 --no-checkout --filter=blob:limit=64k` with `GIT_NO_LAZY_FETCH=1`. The tree is listed and only blobs already local are read, through `git cat-file --batch`.
+  - A normal checkout lazily fetched every filtered blob one at a time. That took more than 60 s for `howler.js`; it now takes about 2 s.
+  - The API trees + contents path is the fallback.
+  - The HEAD commit sha seeds the session, so donor tie-breaks and creature ids are deterministic.
+- **Plan and provenance rules.**
+  - Plan rules (7–24 files, safe unique paths, organ↔donor coverage, `package.json`, and runtime entry files) are enforced in the zod schema (`superRefine`). The router's validate-and-retry therefore applies to them.
+  - The provenance date is the session creation date, so a resumed run produces byte-identical files.
+  - JSON files carry no header, because JSON has no comments. CREDITS.md still credits their donors through the plan.
+- **Copyright notices.** Notice text is kept verbatim. Only the comment delimiters around the line are stripped. Prose such as "The above copyright notice…" is ignored.
+- **Tests.**
+  - Tests use scripted LLM doubles and local `file://` git repos instead of msw.
+  - The five task-16 fixture scenarios are built inline (`tests/helpers/stitch-harness.ts` and the integration test) rather than as JSON fixture directories. They assert the same Requirement 12.2–12.5 checks against real clones and real SQLite.

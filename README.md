@@ -25,12 +25,13 @@ pnpm dev               # API on :8787, web on :5173 (Vite proxies /api)
 | Command                | What it does                                                         |
 | ---------------------- | -------------------------------------------------------------------- |
 | `pnpm dev`             | Server (tsx watch) and web (Vite) in parallel                        |
-| `pnpm build`           | Typecheck the server, build the web app to `apps/web/dist`           |
+| `pnpm build`           | Bundle the server (tsup → `apps/server/dist`), build the web app     |
 | `pnpm test`            | vitest in every package                                              |
 | `pnpm typecheck`       | `tsc --noEmit` in every package                                      |
 | `pnpm lint`            | ESLint across the repo                                               |
 | `pnpm format`          | Prettier                                                             |
-| `pnpm assets:optimize` | gltf-transform pipeline + manifest check (run by a Kiro hook)        |
+| `pnpm assets:optimize` | Sprites: PNG → WebP (sharp), size + manifest checks (Kiro hook)      |
+| `pnpm models:check`    | Live model lists per provider → `config/models.available.json`       |
 | `pnpm eval:grounding`  | Narration grounding eval (run by a Kiro hook; no-op until it exists) |
 
 ## Layout

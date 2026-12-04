@@ -2,7 +2,7 @@
 // Spec: .kiro/specs/llm-router/design.md § Call Flow. `call()` never throws: every failure
 // path ends in an ExhaustedError that callers turn into an in-world degradation line.
 import { EventEmitter } from 'node:events';
-import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 import type Database from 'better-sqlite3';
 import {
   EMBEDDING_DIMENSIONS,
@@ -20,6 +20,7 @@ import {
 import { loadEnv, type Env } from '../../env';
 import { LlmCache } from '../../lib/cache';
 import { CircuitBreaker } from '../../lib/circuit-breaker';
+import { findUp } from '../../lib/find-up';
 import { BudgetGuard } from './budget';
 import { compressPrompt, countTokens, estimateTokens } from './context';
 import {
@@ -29,6 +30,7 @@ import {
   type RemoteProvider,
 } from './providers';
 import { RateLimitTracker } from './rate-limit';
+import { validateAgainstSnapshot } from './model-catalog';
 import { loadModelsConfig } from './tasks';
 import { UsageLog } from './usage-log';
 
@@ -37,9 +39,11 @@ export const BACKOFF_BASE_MS = 500;
 export const BACKOFF_MAX_MS = 8_000;
 export const DEFAULT_PROMPT_VERSION = 'v1';
 export const DEFAULT_LOCAL_MODEL = 'Xenova/all-MiniLM-L6-v2';
-export const DEFAULT_MODELS_CONFIG = fileURLToPath(
-  new URL('../../../../../config/models.json', import.meta.url),
-);
+/**
+ * config/models.json: MODELS_CONFIG_PATH if set, else the nearest `config/models.json` walking up
+ * from this module — works from src/ under tsx and from the bundled dist/ alike.
+ */
+export const DEFAULT_MODELS_CONFIG = process.env.MODELS_CONFIG_PATH || findUp('config/models.json');
 
 export const schemaCorrection = (message: string) =>
   `Your response did not match the required schema. Validation error: ${message}. Please correct your response.`;
@@ -77,6 +81,8 @@ export interface RouterLogger {
 export interface RouterOptions {
   env?: Partial<Env>;
   configPath?: string;
+  /** Defaults to models.available.json next to the config (written by `pnpm models:check`). */
+  catalogSnapshotPath?: string;
   /** Override provider modules (tests inject fakes here; no real HTTP). */
   providers?: Partial<Record<RemoteProvider, ProviderModule>>;
   sleep?: (ms: number) => Promise<void>;
@@ -119,7 +125,13 @@ export class LlmRouter {
   constructor(db: Database.Database, opts: RouterOptions = {}) {
     const now = opts.now ?? Date.now;
     this.env = opts.env ?? loadEnv();
-    this.chains = loadModelsConfig(opts.configPath ?? DEFAULT_MODELS_CONFIG);
+    const configPath = opts.configPath ?? DEFAULT_MODELS_CONFIG;
+    this.chains = loadModelsConfig(configPath);
+    // Decision 9: fail at boot if a configured model is missing from the last live catalogue.
+    validateAgainstSnapshot(
+      this.chains,
+      opts.catalogSnapshotPath ?? join(dirname(configPath), 'models.available.json'),
+    );
     this.modules = { ...DEFAULT_PROVIDERS, ...opts.providers };
     this.localModel =
       this.env.XENOVA_MODEL ??
@@ -145,6 +157,19 @@ export class LlmRouter {
   /** Providers with credentials present. Disabled providers are never called (Req 1.3–1.7). */
   enabledProviders(): RemoteProvider[] {
     return [...this.enabled.keys()];
+  }
+
+  /**
+   * The largest context window a call for `task` can reach: the biggest window among enabled
+   * chain entries (the router skips entries too small for a prompt), or among all entries when
+   * none is enabled. Callers size prompts to 80 % of this (stitching-pipeline context fitting).
+   */
+  contextWindow(task: TaskName): number {
+    const chain = this.chains.get(task) ?? [];
+    const usable = chain.filter(
+      (m) => m.provider === 'local' || this.enabled.has(m.provider as RemoteProvider),
+    );
+    return Math.max(0, ...(usable.length ? usable : chain).map((m) => m.contextWindow));
   }
 
   async call<T = string>(

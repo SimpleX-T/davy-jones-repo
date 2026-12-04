@@ -1,15 +1,12 @@
 import { buildApp } from './app';
 import { loadEnv } from './env';
-import { openDb } from './lib/db';
-import { migrate } from './lib/migrations';
+import { dbHandle as db } from './lib/db';
 import { initRouter } from './services/llm/router';
 
 const env = loadEnv();
-const db = openDb(env.DATABASE_PATH);
-migrate(db.sqlite);
 // Throws a startup error if config/models.json is missing or invalid (llm-router Req 2.3–2.5).
 const router = initRouter(db.sqlite, { env });
-const app = await buildApp({ env, db });
+const app = await buildApp({ env, db, llm: router });
 app.log.info(
   { enabledProviders: router.enabledProviders() },
   router.enabledProviders().length

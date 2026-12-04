@@ -622,3 +622,48 @@ Fixtures use a fixed `referenceDate` so threshold calculations are stable across
   - The pure signal maths also lives in `packages/autopsy` so the server and the tests share it: README/description signal detection (2000-char window), `unanswered_issues_ratio`, `top_contributor_pct`, `dep_outdated_ratio` and manifest parsing, and commit-frequency decay. Properties 8–10 test these helpers directly.
   - `runAutopsy(repoId)`, the network entry point in the design's Public API, is **not** exported by the package. The server composes `collectSignals()` (server) and `runAutopsyFromSignals()` (package).
   - Tasks 3.1–3.8 and 15 (collector and msw integration tests) are implemented in `apps/server` against the same requirements, with the server's tests.
+
+### 2026-12-02 — milestone 3, package implementation
+
+- **`RepoSignals` additions.** Three fields not in the design's interface:
+  - `reference_date: Date` is "now" for every age comparison. The design says "now" is the last commit's date, but that makes `days_since(last_push)` almost always ≈ 0, and the dead gate could then never fire on silence. The collector stamps the observation day here instead. Determinism is kept the same way the design intends: the server caches the verdict per `repoId + last_commit_sha`, and the package never reads the clock.
+  - `description_signals: string[]`: TheNavy searches README *or description* (Requirement 3.4). The README window and the description are detected separately so evidence can say which one matched.
+  - `estimatedFields: string[]` drives `medium` confidence (Requirement 6). Confidence is computed from the signals the **primary** rule declares in `requires`: one of them missing → `low`, one estimated → `medium`, otherwise `high`. `rateLimitHit` always forces `low`.
+- **Thresholds.** Every threshold is applied exactly as in `death-taxonomy.md`. LoneSailor decay uses `stats/contributors` weekly totals: the 26 weeks ending at the last non-empty week, with the last 13 weeks under 10% of the first 13. Under 26 weeks of history it never fires.
+- **Evidence.** Every repo autopsy starts with six baseline items (Last commit, Last push, Launched, Total commits, Contributors, Archived), then rule evidence de-duplicated by label. Values are human-readable ("14 Mar 2019", "72%", "640 days (1 year 9 months)") and `sourceUrl` points at the relevant GitHub page. A fallback verdict adds a "Verdict" item.
+- **Zero commits.** `lastCommitSha` is `"no-commits"`, and the hash uses it.
+- **Startups.**
+  - `repoId` is `startup/<slug of name>`, `lastCommitSha` is `"none"`, and the hash is `sha256(name:years)`.
+  - `created` is 1 January of the first year.
+  - `lastPush` and `diedAt` are the failure date.
+  - Cause enum names (e.g. `"LoneSailor"`) are also accepted as dataset causes.
+- **Deprecated-package list.** It is deliberately conservative: only packages declared dead upstream. Entries can pin a major (`uuid@3`) or a prefix (`react-addons-*`). See `packages/autopsy/src/manifests.ts`.
+- **Fixtures.** Golden fixtures (`tests/fixtures/*.json`) were produced by the engine from hand-built signals and then reviewed. They pin the whole output, so any rule or evidence change shows up as a fixture diff.
+
+### 2026-12-02 — milestone 3, server collector and API
+
+Tasks 3 and 15 live in `apps/server` (decision 6).
+- **Client.** The client is `apps/server/src/services/github/client.ts`. It authenticates with `GITHUB_TOKEN` only (no OAuth, owner scope decision). Its behaviour:
+  - **ETag cache:** SQLite table `github_etag_cache`. A 304 is served from the cache, and conditional 304s do not use rate-limit budget when authenticated.
+  - **Retries:** jittered backoff (1 s × 2ⁿ, ±20 %, 3 retries) on 429, 5xx and secondary-limit 403, honouring `Retry-After`.
+  - **Timeout:** a 15 s timeout covers headers and body, so a slow body counts as a failed attempt.
+  - **Rate limits:** only the `core` bucket stops collection. The Search bucket is tracked separately.
+  - `fetch`, `sleep` and `random` are injectable. The tests use an injected fake GitHub (`tests/helpers/github.ts`) instead of msw. It exercises the same paths (ETag 304, 429/5xx retry, mid-collection rate-limit exhaustion) without a network interceptor.
+- **Collector.** The collector is `services/github/collector.ts`. `head()` (repo + last commit) runs first, so the verdict cache can be checked before the remaining calls. Departures from the design's endpoint list:
+  - **Closed issues** use `GET /search/issues?q=repo:… type:issue state:closed` → `total_count`. GitHub's issues endpoint now paginates by cursor and no longer returns a `rel="last"` link to count from.
+  - **Open PRs** use `per_page=1&sort=created&direction=asc`: the single item is the oldest PR, and the count comes from the Link header. Listing 100 full PR objects ran into megabytes and timed out on busy repos (request/request).
+  - **`stats/commit_activity` is not called.** The weekly series comes from `stats/contributors`, summed per week, which covers the whole history rather than just 52 weeks. While stats answer 202 the collector polls 4 times, 1.5 s apart. After that it falls back to `/contributors` totals and marks the four fields estimated.
+  - **CI** is the newest completed check run on the default branch. No runs → `null` (never configured). `cancelled`, `skipped` and `stale` → `neutral`.
+  - **Missing data.** Lists capped at 100 (open issues, forks) mark their field *estimated* when the cap is hit. Empty repositories (409 on commits) skip every commit-based call.
+  - Independent calls run at concurrency 3.
+- **Verdict cache.** Table `autopsies`, keyed by `repoHash(full_name, lastCommitSha)`, with GitHub's canonical casing. Only complete verdicts are cached (no missing fields, no rate-limit hit). `NotDead` is never cached.
+- **API.** Response and error schemas live in `packages/shared/src/wreck.ts`.
+  - `GET /api/wreck/:owner/:repo` and `GET /api/wreck?url=` (any GitHub URL form, via `parseRepoRef`).
+  - `GET /api/fleet/:username` returns up to 100 public owner repos, likely-dead first.
+  - Errors: 400 `bad_input`, 404 `not_found`, 429 `rate_limited` (with `retryAt` and `Retry-After`), 502 `upstream`.
+- **Verified live** (unauthenticated):
+  - request/request → Mutiny, medium confidence (fork sample estimated).
+  - atom/atom → Scuttled, with Mutiny and AbandonedCrew, high confidence.
+  - fastify/fastify → NotDead.
+  - The cached repeat of an autopsy costs 2 conditional calls.
+- **Known gap.** A first autopsy of a very large repo (atom/atom, 35k commits) took about 68 s live, against about 9 s for request/request. Most of the time is GitHub latency on the large list bodies and stats computation. Showcase wrecks are pre-seeded, so this hits only uncached live repos.
