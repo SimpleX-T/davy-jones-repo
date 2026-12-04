@@ -282,6 +282,10 @@ export const useJourney = create<JourneyStore>((set, get) => ({
   },
 }));
 
+// Dev/e2e hook: Playwright asserts Journey_Store transitions through it.
+if (import.meta.env.DEV)
+  (globalThis as unknown as { __djrJourney?: typeof useJourney }).__djrJourney = useJourney;
+
 export function currentWreck(s: JourneyState): WreckTarget | null {
   return s.wrecks[s.currentIndex] ?? null;
 }

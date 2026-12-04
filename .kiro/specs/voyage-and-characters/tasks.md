@@ -279,7 +279,7 @@ Build Act II of Davy Jones' Repo end-to-end: shared zod schemas, the determinist
   - Write a unit test in `apps/server/tests/trait-mapping.unit.test.ts` asserting that `computeVertexDriftFrequency` returns a value in [0.3, 0.7] for all 5 possible `seed % 5n` values (0–4)
   - _Requirements: 15.9_
 
-- [ ] 22. Playwright end-to-end test
+- [x] 22. Playwright end-to-end test
   - Implement `tests/e2e/act2.spec.ts`
   - Traverse Act II on showcase content (all LLM calls served from `seed/`; no live network calls)
   - At three different wreck stops, trigger **Pass on**, **Put to rest**, and **Revive** respectively; assert `Journey_Store` transitions to `voyage`, `rest`, and `lab`

@@ -1080,3 +1080,14 @@ Decided by the product owner: characters are cut-out puppets (separate PNG body 
   - The mock fixture `creature-lantern-node` (any creature id ending in `-node`) is the same creature as a dependency-free Node server.
 - **Licensing note.** StackBlitz requires a commercial licence for production use of WebContainers by for-profit organisations. Check this before a commercial deployment.
 
+### 2026-12-03 — Act IV end-to-end test (task 22)
+
+- `tests/e2e/act4.spec.ts` drives the client against the mock AwakeningEvent stream (`lib/mock/creature.ts`), not `POST /api/awaken` on the server seed. The server's stream is the other session's to test.
+- What it asserts:
+  - `data-milestone` passes through all six milestones in `MILESTONE_ORDER` order;
+  - first words are shown;
+  - a creature subtitle line plays for each repair round;
+  - the reveal follows;
+  - no LLM provider host is contacted.
+- Creature lines queue behind each other (`lib/say.ts`), so the test counts them after the reveal, not on `awakening_complete`.
+- Task 10.2 is still partial: the Sandpack preview is cross-origin, so the interaction check reports `captureUnavailable: ['interactionCheck']`.

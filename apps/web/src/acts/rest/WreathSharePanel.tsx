@@ -1,6 +1,7 @@
 // Wreath share panel (lab Req 10.7): the Epitaph_Card, a copy-link button and share links.
 import { useEffect, useRef, useState } from 'react';
 import type { WreathResult } from '@/lib/api';
+import { trapTab } from '@/lib/focus-trap';
 
 export function WreathSharePanel({
   repoId,
@@ -30,6 +31,7 @@ export function WreathSharePanel({
   return (
     <dialog
       ref={dialog}
+      onKeyDown={trapTab}
       className="modal modal--rest modal--wreath"
       aria-labelledby="wreath-title"
       data-testid="wreath-panel"

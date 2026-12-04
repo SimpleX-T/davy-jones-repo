@@ -303,7 +303,7 @@ The feature spans three packages: `packages/shared` (schemas), `apps/server` (or
 - [ ] 21. Final checkpoint — run `vitest --run` and confirm all tests pass
   - Ensure all unit, property-based, and integration tests pass. Ask the user if questions arise.
 
-- [ ] 22. Add Playwright E2E smoke test for Act IV
+- [x] 22. Add Playwright E2E smoke test for Act IV
   - Add an Act IV test block in `tests/e2e/` (alongside existing act smoke tests)
   - Connect to `POST /api/awaken` using the showcase seed fixture for Act IV
   - Assert all six milestones appear in the SSE stream in ascending order

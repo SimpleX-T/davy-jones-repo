@@ -1119,3 +1119,11 @@ The server routes are owned by another session. The lab runs against the fixture
   - The mock draws the 1200×630 Epitaph_Card in the browser from Autopsy fields only (`lib/mock/epitaph.ts`, the deterministic Req 10.9 card). The server renders the real one.
 - **Known dev warning.** drei's `<Html>` (the autopsy tags) logs "synchronously unmount a root" when the voyage remounts after Cancel. It is dev-only and harmless, and comes from drei's own root handling.
 
+### 2026-12-03 — Playwright end-to-end tests (task 33)
+
+- **Location and setup.** The specs are in `tests/e2e/` with `playwright.config.ts` at the repo root (`pnpm test:e2e`). They use the client's fixture mock API on SwiftShader WebGL. Set `E2E_PORT` to reuse a running dev server, because Vite refuses a second dev server for the same project.
+- **Showcase ids.** The specs use the fixture ids `lab-lantern-01` and `creature-lantern-01`.
+- **Lab flow.** The test confirms sutures leave `idle` by walking `__djrScene` user data.
+- **Bugs the specs found and fixed:**
+  - A keyboard attach made while another limb was still flying was silently dropped (`use-drag-attach.ts`). Such requests now queue.
+  - Chromium lets Tab leave a native modal `<dialog>` for the browser's own UI. `lib/focus-trap.ts` (`trapTab`) wraps focus inside the burial, burn and wreath dialogs.

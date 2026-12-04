@@ -1516,3 +1516,9 @@ The server endpoints are owned by another session and did not exist yet, so the 
   - `SpritePart` reused one `<mesh>` across its placeholder and sprite branches. When a sprite loaded, R3F reset the removed `geometry` prop after the child `<planeGeometry>` attached, leaving an empty geometry, so lit sprites were invisible. The branches now have distinct keys.
   - Lit sprites also get the placeholders' 0.35 self-light (`emissiveMap`), so art and placeholders read at the same brightness.
 
+### 2026-12-03 — Act II end-to-end test (task 22)
+
+- `tests/e2e/act2.spec.ts` runs against the web client's fixture mock API, not `apps/server/seed/`, because the server is the other session's. The three wreck fixtures play the role of the showcase voyage. The shared fixture fails any test that contacts an LLM provider host.
+- Journey_Store state is read from a dev-only `globalThis.__djrJourney` hook (`state/journey.ts`).
+- The contrast check composites translucent backgrounds over both black and white and takes the worse ratio, because whatever the canvas shows sits behind the subtitles and choice buttons.
+- Task 21 (the Ghost drift-frequency test) lives in `apps/server/tests/` and is left to the server session.

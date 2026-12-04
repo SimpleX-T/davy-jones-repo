@@ -1,7 +1,8 @@
 // Destruction confirmation (lab Req 9.1, 9.7): permanent-action warning and a case-sensitive typed
 // owner/repo. "Confirm and burn" stays disabled (and so keyboard-inert) until the text matches
-// exactly. The native modal <dialog> traps focus. The server re-checks the typed value.
+// exactly. A native modal <dialog> (plus trapTab) traps focus. The server re-checks the typed value.
 import { useEffect, useRef, useState } from 'react';
+import { trapTab } from '@/lib/focus-trap';
 
 export interface BurnConfirmModalProps {
   repoId: string;
@@ -31,6 +32,7 @@ export function BurnConfirmModal({
   return (
     <dialog
       ref={dialog}
+      onKeyDown={trapTab}
       className="modal modal--rest modal--burn"
       aria-labelledby="burn-title"
       aria-describedby="burn-warning"

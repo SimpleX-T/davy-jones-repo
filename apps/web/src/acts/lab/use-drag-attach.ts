@@ -104,10 +104,18 @@ export function useDragAttach({
     [enabled, drag, gl, camera, z, fly, finish],
   );
 
+  // Keyboard requests made while another limb is in flight wait their turn instead of being lost.
+  const pending = useRef<{ organ: Organ; from: Vector3 }[]>([]);
+
   /** Keyboard path (Req 6.7): the same snap flight and stitch, no drag. */
   const attachNow = useCallback(
     (organ: Organ, from: Vector3) => {
-      if (!enabled || drag) return;
+      if (!enabled) return;
+      if (drag) {
+        if (drag.organ !== organ && !pending.current.some((q) => q.organ === organ))
+          pending.current.push({ organ, from: from.clone() });
+        return;
+      }
       const anchor = live.current.getAnchor(organ);
       if (!anchor) return;
       setDrag({ organ, start: from.clone(), mode: 'fly' });
@@ -119,6 +127,13 @@ export function useDragAttach({
     },
     [enabled, drag, fly, finish],
   );
+
+  useEffect(() => {
+    if (drag || !enabled || pending.current.length === 0) return;
+    const next = pending.current.shift()!;
+    const raf = requestAnimationFrame(() => attachNow(next.organ, next.from));
+    return () => cancelAnimationFrame(raf);
+  }, [drag, enabled, attachNow]);
 
   return { drag, snap, proxy, begin, attachNow };
 }

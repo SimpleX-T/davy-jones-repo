@@ -1,5 +1,6 @@
 // Burial confirmation (lab Req 8.2): Bury (default, reversible), Burn the ship (permanent), Cancel.
 import { useEffect, useRef } from 'react';
+import { trapTab } from '@/lib/focus-trap';
 
 export interface BurialConfirmModalProps {
   repoId: string;
@@ -28,6 +29,7 @@ export function BurialConfirmModal({
   return (
     <dialog
       ref={dialog}
+      onKeyDown={trapTab}
       className="modal modal--rest"
       aria-labelledby="burial-title"
       data-testid="burial-modal"

@@ -200,14 +200,14 @@ Implement Act III (The Laboratory), the Put to Rest flows (Bury, Burn, Wreath), 
   - [ ]* 32.5 ZIP content: 3 fixture creatures; verify ZIP contains `CREDITS.md`, `README.md`, all source files, no `.env` files
     - _Requirements: 15.3, 15.5, 20.11_
 
-- [ ] 33. Write Playwright end-to-end tests
-  - [ ]* 33.1 `lab-flow.spec.ts`: load `/lab/:showcaseSessionId`; verify diagnosis panel renders all 7 Organs; attach all limbs via keyboard (Tab to each row, Space); verify lever transitions to lit; pull lever (Enter); verify `organ_attached` events update suture colour; verify stitch-complete transitions to awakening
+- [x] 33. Write Playwright end-to-end tests
+  - [x]* 33.1 `lab-flow.spec.ts`: load `/lab/:showcaseSessionId`; verify diagnosis panel renders all 7 Organs; attach all limbs via keyboard (Tab to each row, Space); verify lever transitions to lit; pull lever (Enter); verify `organ_attached` events update suture colour; verify stitch-complete transitions to awakening
     - _Requirements: 20.11_
-  - [ ]* 33.2 `reveal-flow.spec.ts`: load `/creature/:showcaseCreatureId`; skip orbit; verify `ProjectView` visible; open file in Monaco; verify at least one `.provenance-annotation` element present; verify "Waking the creature…" resolves; open Stitch Report; verify skeleton name and donor row; intercept ZIP download, verify `CREDITS.md` in response
+  - [x]* 33.2 `reveal-flow.spec.ts`: load `/creature/:showcaseCreatureId`; skip orbit; verify `ProjectView` visible; open file in Monaco; verify at least one `.provenance-annotation` element present; verify "Waking the creature…" resolves; open Stitch Report; verify skeleton name and donor row; intercept ZIP download, verify `CREDITS.md` in response
     - _Requirements: 20.11_
-  - [ ]* 33.3 `burial-flow.spec.ts`: select "Put to rest" on showcase-owned repo; click Bury; verify "This can be undone" text; verify burn confirm button disabled until `owner/repo` typed; type incorrect value → still disabled; type exact value → enabled; submit (mocked API); verify Viking-funeral cinematic plays
+  - [x]* 33.3 `burial-flow.spec.ts`: select "Put to rest" on showcase-owned repo; click Bury; verify "This can be undone" text; verify burn confirm button disabled until `owner/repo` typed; type incorrect value → still disabled; type exact value → enabled; submit (mocked API); verify Viking-funeral cinematic plays
     - _Requirements: 20.12, 20.13_
-  - [ ]* 33.4 `accessibility-lab.spec.ts`: Tab through all interactive controls in lab (reroll, attach, lever) and reveal (orbit skip, download, stitch report); verify visible focus indicators; verify confirmation modals trap focus; verify "Skip orbit" reachable by Tab
+  - [x]* 33.4 `accessibility-lab.spec.ts`: Tab through all interactive controls in lab (reroll, attach, lever) and reveal (orbit skip, download, stitch report); verify visible focus indicators; verify confirmation modals trap focus; verify "Skip orbit" reachable by Tab
     - _Requirements: 20.14_
 
 - [ ] 34. Final checkpoint — Ensure all tests pass and all acceptance criteria are met, ask the user if questions arise.
