@@ -1,0 +1,70 @@
+{
+  "repoId": "atom/atom",
+  "lastCommitSha": "d8f11e42c0b9a77e",
+  "hash": "9f3e12c8a4b076d2",
+  "cause": "Scuttled",
+  "contributingFactors": [
+    "Mutiny"
+  ],
+  "seaMetaphor": "Sank their own ship on purpose",
+  "evidence": [
+    {
+      "label": "Archived",
+      "value": "true (sunset Dec 2022)",
+      "sourceUrl": "https://github.com/atom/atom"
+    },
+    {
+      "label": "Last commit",
+      "value": "2022-12-15",
+      "sourceUrl": "https://github.com/atom/atom/commits"
+    },
+    {
+      "label": "Stars",
+      "value": "60,400",
+      "sourceUrl": "https://github.com/atom/atom/stargazers"
+    },
+    {
+      "label": "Crew",
+      "value": "488 contributors",
+      "sourceUrl": "https://github.com/atom/atom/graphs/contributors"
+    },
+    {
+      "label": "Active forks",
+      "value": "Pulsar Edit sailed on after sunset",
+      "sourceUrl": "https://github.com/atom/atom/network/members"
+    }
+  ],
+  "dates": {
+    "created": "2012-01-20T00:00:00.000Z",
+    "lastPush": "2022-12-15T00:00:00.000Z",
+    "lastCommit": "2022-12-15T00:00:00.000Z",
+    "diedAt": "2022-12-15T00:00:00.000Z"
+  },
+  "confidence": "high",
+  "traits": {
+    "repoId": "atom/atom",
+    "hash": "9f3e12c8a4b076d2",
+    "trade": "Merchant",
+    "outfit": "merchant-outfit-01",
+    "rank": "Legendary",
+    "rankDecoration": "rank-legendary",
+    "ageYears": 10.9,
+    "greyRatio": 0.7,
+    "crewCount": 488,
+    "crewSilhouettes": 5,
+    "cause": "Scuttled",
+    "conditionMesh": "condition-scuttled",
+    "conditionDetails": [
+      "waterlogged",
+      "wrist-chains"
+    ],
+    "skinTone": 0,
+    "hairStyle": 5,
+    "facialHair": 4,
+    "genderExpression": 1,
+    "eyeColour": 2,
+    "accessory": 3,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.3
+  }
+}

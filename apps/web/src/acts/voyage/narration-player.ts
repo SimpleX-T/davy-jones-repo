@@ -3,6 +3,7 @@
 // 10.4, 10.8, 11.5–11.7). Skip cinematic never stops narration (Req 14.4).
 import type { NarrationEvent } from '@djr/shared';
 import { sentenceDuration, TextTimedJaw, type JawDriver } from '@/scenes/characters/lip-sync';
+import { soundscape, useAudio } from '@/lib/audio';
 import { tts, type SpeakHandle } from '@/lib/tts-web-speech';
 import { useNarration, type NarrationLine } from '@/state/narration';
 import { useSettings } from '@/state/settings';
@@ -87,15 +88,18 @@ export class NarrationPlayer {
         continue;
       }
       const { audio } = useSettings.getState();
+      const voiceMuted = !audio || useAudio.getState().voiceMuted;
       useNarration.setState({ current: index, status: 'speaking' });
       this.lineStart = performance.now();
       this.cb.onLine?.(line, index);
       this.textJaw.start(line.text, this.lineStart);
-      this.handle = tts.say(line.text, 'captain', { muted: !audio });
+      soundscape.setDucked(true);
+      this.handle = tts.say(line.text, 'captain', { muted: voiceMuted });
       // Hold each line at least as long as it takes to read (15 chars/s), even when a speech
       // engine finishes early or silently (no voices installed).
       const readable = new Promise((r) => setTimeout(r, sentenceDuration(line.text) * 1000));
       await Promise.all([this.handle.done, readable]);
+      soundscape.setDucked(false);
       this.textJaw.stop();
       if (this.aborted) break;
       await new Promise((r) => setTimeout(r, 280));
@@ -111,6 +115,7 @@ export class NarrationPlayer {
   stop(): void {
     this.aborted = true;
     this.handle?.cancel();
+    soundscape.setDucked(false);
     this.textJaw.stop();
     this.wake?.();
   }

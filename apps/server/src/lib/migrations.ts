@@ -114,8 +114,56 @@ const STITCH_SCHEMA = /* sql */ `
   );
 `;
 
+const APP_EXPERIENCE_SCHEMA = /* sql */ `
+  CREATE TABLE IF NOT EXISTS oauth_sessions (
+    id            TEXT    NOT NULL PRIMARY KEY,
+    access_token  TEXT    NOT NULL,
+    scope         TEXT    NOT NULL DEFAULT '',
+    github_login  TEXT    NOT NULL,
+    github_avatar TEXT    NOT NULL DEFAULT '',
+    created_at    INTEGER NOT NULL,
+    expires_at    INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS lab_sessions (
+    session_id       TEXT    NOT NULL PRIMARY KEY,
+    repo_id          TEXT    NOT NULL,
+    autopsy_json     TEXT    NOT NULL,
+    traits_json      TEXT,
+    diagnosis_json   TEXT,
+    donors_json      TEXT    NOT NULL DEFAULT '[]',
+    attachments_json TEXT    NOT NULL DEFAULT '[]',
+    updated_at       INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS awakening_sessions (
+    creature_id   TEXT    NOT NULL PRIMARY KEY,
+    session_id    TEXT    NOT NULL,
+    runtime       TEXT    NOT NULL DEFAULT 'sandpack',
+    status        TEXT    NOT NULL DEFAULT 'active',
+    current_round INTEGER NOT NULL DEFAULT 0,
+    milestone     TEXT,
+    max_rounds    INTEGER NOT NULL DEFAULT 5,
+    first_words   TEXT,
+    history_json  TEXT    NOT NULL DEFAULT '[]',
+    updated_at    INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS epitaph_cards (
+    id          TEXT    NOT NULL PRIMARY KEY,
+    repo_id     TEXT    NOT NULL,
+    title       TEXT    NOT NULL,
+    metaphor    TEXT    NOT NULL,
+    dates       TEXT    NOT NULL,
+    cause       TEXT    NOT NULL,
+    lines_json  TEXT    NOT NULL,
+    created_at  INTEGER NOT NULL
+  );
+`;
+
 export function migrate(sqlite: Database.Database): void {
   sqlite.exec(LLM_ROUTER_SCHEMA);
   sqlite.exec(WRECK_SCHEMA);
   sqlite.exec(STITCH_SCHEMA);
+  sqlite.exec(APP_EXPERIENCE_SCHEMA);
 }

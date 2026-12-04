@@ -1,0 +1,58 @@
+{
+  "repoId": "startup/quibi",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — startup/quibi just broke the surface.",
+      "evidenceLabels": [
+        "Name",
+        "Source 1"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2018, with grand plans and no lifeboats.",
+      "evidenceLabels": [
+        "Pitch",
+        "Years active"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Name: Quibi.",
+      "evidenceLabels": [
+        "Name",
+        "Source 1"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Pitch: Quick-bites mobile streaming platform with Turnstyle vertical/horizontal video rotation..",
+      "evidenceLabels": [
+        "Pitch"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Years active: 2018-2020.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2020, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: Storm. Sunk in a storm before landfall.",
+      "evidenceLabels": [
+        "Recorded cause",
+        "Notes"
+      ]
+    }
+  ]
+}

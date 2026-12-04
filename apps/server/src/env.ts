@@ -31,6 +31,8 @@ export const EnvSchema = z.object({
   DATABASE_PATH: z.string().default('./data/djr.db'),
 
   // LLM providers (llm-router). All optional: a missing key disables that provider.
+  HUGGINGFACE_API_KEY: optionalString,
+  HF_TOKEN: optionalString,
   GEMINI_API_KEY: optionalString,
   GROQ_API_KEY: optionalString,
   CEREBRAS_API_KEY: optionalString,
@@ -39,6 +41,8 @@ export const EnvSchema = z.object({
   CUSTOM_API_KEY: optionalString,
 
   // Per-provider daily budgets (llm-router budget guard). Unset = unlimited.
+  HUGGINGFACE_DAILY_TOKEN_LIMIT: optionalInt,
+  HUGGINGFACE_DAILY_REQUEST_LIMIT: optionalInt,
   GEMINI_DAILY_TOKEN_LIMIT: optionalInt,
   GEMINI_DAILY_REQUEST_LIMIT: optionalInt,
   GROQ_DAILY_TOKEN_LIMIT: optionalInt,

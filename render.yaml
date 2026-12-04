@@ -29,6 +29,8 @@ services:
         generateValue: true
       - key: SESSION_SECRET
         generateValue: true
+      - key: HUGGINGFACE_API_KEY
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: GROQ_API_KEY

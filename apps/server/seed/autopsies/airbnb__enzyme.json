@@ -1,0 +1,65 @@
+{
+  "repoId": "airbnb/enzyme",
+  "lastCommitSha": "b3c91a04e2f7891a",
+  "hash": "6d2f88c1e4a905b3",
+  "cause": "HullRot",
+  "contributingFactors": [
+    "AbandonedCrew"
+  ],
+  "seaMetaphor": "Rotted from the inside",
+  "evidence": [
+    {
+      "label": "Last commit",
+      "value": "2021-12-03",
+      "sourceUrl": "https://github.com/airbnb/enzyme/commits"
+    },
+    {
+      "label": "Open issues",
+      "value": "512 open, 68% unanswered",
+      "sourceUrl": "https://github.com/airbnb/enzyme/issues"
+    },
+    {
+      "label": "Stars",
+      "value": "20,100",
+      "sourceUrl": "https://github.com/airbnb/enzyme/stargazers"
+    },
+    {
+      "label": "Crew",
+      "value": "390 contributors",
+      "sourceUrl": "https://github.com/airbnb/enzyme/graphs/contributors"
+    }
+  ],
+  "dates": {
+    "created": "2015-11-10T00:00:00.000Z",
+    "lastPush": "2021-12-03T00:00:00.000Z",
+    "lastCommit": "2021-12-03T00:00:00.000Z",
+    "diedAt": "2021-12-03T00:00:00.000Z"
+  },
+  "confidence": "high",
+  "traits": {
+    "repoId": "airbnb/enzyme",
+    "hash": "6d2f88c1e4a905b3",
+    "trade": "Merchant",
+    "outfit": "merchant-outfit-01",
+    "rank": "Legendary",
+    "rankDecoration": "rank-legendary",
+    "ageYears": 6.1,
+    "greyRatio": 0.27,
+    "crewCount": 390,
+    "crewSilhouettes": 5,
+    "cause": "HullRot",
+    "conditionMesh": "condition-hull-rot",
+    "conditionDetails": [
+      "green-grey-decay",
+      "rusted-seam"
+    ],
+    "skinTone": 1,
+    "hairStyle": 2,
+    "facialHair": 1,
+    "genderExpression": 0,
+    "eyeColour": 4,
+    "accessory": 1,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.7
+  }
+}

@@ -1,5 +1,5 @@
-// Act II R3F content: sky, fog, water, parallax isles, the tilted wreck with its glow and debris,
-// the boat with the captain, and the ghost voyager rising with crew silhouettes and autopsy tags.
+// Act II R3F content: moonlit sea, rolling shader water, gothic shipwreck (/assets/art/wreck-ship.png),
+// weathered foreground pirate skiff (/assets/art/boat-bow.png), hero Captain, and spectral drowned voyager.
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
@@ -8,14 +8,14 @@ import type { CharacterTraits } from '@djr/shared';
 import type { JawDriver } from '@/scenes/characters/lip-sync';
 import type { Gesture } from '@/scenes/puppet/poses';
 import { riseFromWater } from '@/scenes/puppet/poses';
+import { soundscape } from '@/lib/audio';
+import { GothicSprite } from '@/scenes/art/GothicSprite';
 import { Captain } from '@/scenes/characters/Captain';
 import { Character } from '@/scenes/characters/Character';
 import { Debris, seededRandom } from '@/scenes/environments/Debris';
 import { Motes } from '@/scenes/environments/Motes';
-import { ParallaxLayer } from '@/scenes/environments/ParallaxLayer';
 import { SkyEnvironment } from '@/scenes/environments/SkyEnvironment';
 import { WaterPlane } from '@/scenes/environments/WaterPlane';
-import { SpritePart } from '@/scenes/puppet/SpritePart';
 import type { CameraDirector } from '@/scenes/stage/camera-director';
 import { DirectedCamera } from '@/scenes/stage/DirectedCamera';
 import type { QualityTier } from '@/state/settings';
@@ -24,10 +24,6 @@ import { ShipFire } from '@/acts/rest/ShipFire';
 import { AutopsyTag, tagAnchors } from './AutopsyTag';
 import { CAPTAIN_POS, VOYAGER_POS, WRECK_POS } from './shots';
 
-/**
- * Physically-based light units: the art-direction intensities are legacy (non-physical)
- * values, so point lights are scaled by this factor to read the same (see Implementation notes).
- */
 export const LIGHT_SCALE = 8;
 
 export type VoyagePhase =
@@ -42,15 +38,11 @@ export interface VoyageSceneProps {
   highlighted: ReadonlySet<string>;
   tier: QualityTier;
   reducedMotion: boolean;
-  /** Increments when the rise should snap to its end (skip cinematic). */
   skipNonce: number;
-  /** Put-to-rest cinematics (lab Req 8.5 / 9.4): the voyager sinks; the lantern fades or the ship burns. */
   ceremony?: 'bury' | 'burn' | null;
-  /** The floating autopsy tags (off during the put-to-rest ceremony). */
   showTags?: boolean;
 }
 
-/** Req 5.10: when traits are missing the voyager still appears, as a placeholder Wanderer. */
 export function fallbackTraits(target: WreckTarget): CharacterTraits {
   const hash = target.autopsy?.hash ?? '0000000000000000';
   return {
@@ -92,36 +84,34 @@ export function VoyageScene({
   showTags = true,
 }: VoyageSceneProps) {
   const voyagerRoot = useRef<Group>(null);
+  const boatRef = useRef<Group>(null);
   const hash = target?.autopsy?.hash ?? '5eed5eed5eed5eed';
   const tilt = useMemo(() => {
     const r = seededRandom(hash);
-    const deg = 5 + r() * 20; // Req 1.7: 5–25° of tilt
+    const deg = 4 + r() * 11;
     return ((r() > 0.5 ? 1 : -1) * deg * Math.PI) / 180;
   }, [hash]);
 
   const traits = useMemo(() => {
     if (!target) return null;
-    if (!target.traits)
-      console.warn(`[MISSING ASSET voyager-traits ${target.owner}/${target.repo}]`);
     return target.traits ?? fallbackTraits(target);
   }, [target]);
 
   const showVoyager = phase === 'rising' || phase === 'narrating' || phase === 'choosing';
 
-  // Rise from the water over 2.6 s when the wreck is reached (Req 5.2).
   useEffect(() => {
     const g = voyagerRoot.current;
     if (!g) return;
     if (!showVoyager) {
-      g.position.y = -2.6;
+      g.position.y = -2.8;
       return;
     }
-    const tl = riseFromWater(g, { from: -2.6, to: 0, duration: 2.6, reducedMotion });
+    if (phase === 'rising') soundscape.playGhostRise();
+    const tl = riseFromWater(g, { from: -2.8, to: 0, duration: 2.6, reducedMotion });
     if (phase !== 'rising') tl.progress(1);
     return () => {
       tl.kill();
     };
-    // phase transitions within the rise must not restart it
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showVoyager, traits, reducedMotion]);
 
@@ -129,8 +119,6 @@ export function VoyageScene({
     if (skipNonce && voyagerRoot.current) voyagerRoot.current.position.y = 0;
   }, [skipNonce]);
 
-  // Put to rest: the voyager sinks back under (burial) or goes down with the burning ship; the
-  // boat's lantern fades for a burial.
   const lantern = useRef<PointLight>(null);
   useEffect(() => {
     if (!ceremony) return;
@@ -139,7 +127,7 @@ export function VoyageScene({
     if (g)
       tl.to(
         g.position,
-        { y: -3.2, duration: reducedMotion ? 0 : 4.5, ease: 'power1.in' },
+        { y: -3.4, duration: reducedMotion ? 0 : 4.5, ease: 'power1.in' },
         ceremony === 'burn' ? 1.5 : 0.4,
       );
     if (ceremony === 'bury' && lantern.current)
@@ -153,10 +141,18 @@ export function VoyageScene({
     };
   }, [ceremony, reducedMotion]);
 
-  const glow = useRef<Group>(null);
+  const wreckRef = useRef<Group>(null);
   useFrame(({ clock }) => {
-    if (glow.current && !reducedMotion)
-      glow.current.rotation.z = tilt + Math.sin(clock.elapsedTime * 0.35) * 0.01;
+    if (reducedMotion) return;
+    const t = clock.elapsedTime;
+    if (wreckRef.current) {
+      wreckRef.current.rotation.z = tilt + Math.sin(t * 0.45) * 0.018;
+      wreckRef.current.position.y = WRECK_POS[1] + Math.sin(t * 0.6) * 0.08;
+    }
+    if (boatRef.current) {
+      boatRef.current.position.y = Math.sin(t * 0.9) * 0.05;
+      boatRef.current.rotation.z = Math.sin(t * 0.7) * 0.012;
+    }
   });
 
   const evidence = showTags ? (target?.autopsy?.evidence ?? []) : [];
@@ -164,86 +160,54 @@ export function VoyageScene({
 
   return (
     <>
-      <color attach="background" args={['#060c18']} />
-      <fogExp2 attach="fog" args={['#1e2a3a', 0.03]} />
-      <ambientLight color="#40506a" intensity={0.25} />
-      <directionalLight position={[8, 12, -10]} color="#c8d8e8" intensity={1.0} />
-      {/* Captain's face fill from camera-left, so he is always readable. */}
+      <color attach="background" args={['#050a14']} />
+      <fogExp2 attach="fog" args={['#111e2e', 0.024]} />
+      <ambientLight color="#4a607a" intensity={0.32} />
+      <directionalLight position={[8, 12, -10]} color="#c8d8e8" intensity={1.1} />
       <pointLight
-        position={[-3.4, 2.4, 5.5]}
+        position={[-3.2, 2.5, 5.5]}
         color="#f5a830"
-        intensity={0.6 * LIGHT_SCALE}
-        distance={8}
+        intensity={0.7 * LIGHT_SCALE}
+        distance={9}
         decay={1.4}
       />
       <DirectedCamera director={director} />
 
       <SkyEnvironment
         reducedMotion={reducedMotion}
-        zenith="#060a14"
-        horizon="#141826"
+        zenith="#050914"
+        horizon="#142034"
         distance={150}
-        starCount={tier === 'low' ? 900 : 2000}
-      />
-
-      <ParallaxLayer
-        id="environments/voyage-far-isles"
-        z={-90}
-        x={-10}
-        y={-0.5}
-        size={{ w: 220, h: 14 }}
-        placeholder={{ shape: 'silhouette', color: '#0c1626', seed: 5 }}
-        fog={false}
-        renderOrder={-60}
-      />
-      <ParallaxLayer
-        id="environments/voyage-mid-wrecks"
-        z={-34}
-        x={-14}
-        y={-0.4}
-        size={{ w: 26, h: 7 }}
-        placeholder={{ shape: 'silhouette', color: '#16263a', seed: 17 }}
-        renderOrder={-40}
-      />
-      <ParallaxLayer
-        id="environments/voyage-mid-rock"
-        z={-22}
-        x={16}
-        y={-0.4}
-        size={{ w: 12, h: 4 }}
-        placeholder={{ shape: 'silhouette', color: '#1a2c40', seed: 29 }}
-        renderOrder={-35}
+        starCount={tier === 'low' ? 900 : 2200}
       />
 
       <WaterPlane y={0} size={240} tier={tier} reducedMotion={reducedMotion} />
 
-      {/* The wreck: a sprite plane tilted on the water with a green emissive glow (Req 1.7). */}
-      <group ref={glow} position={WRECK_POS} rotation-z={tilt}>
-        <SpritePart
-          id="environments/wreck-hull"
-          size={{ w: 7.5, h: 4.2 }}
-          anchor={{ x: 0.5, y: 0.78 }}
-          placeholder={{
-            shape: 'silhouette',
-            color: '#152420',
-            seed: parseInt(hash.slice(8, 12), 16) % 97,
-          }}
-          renderOrder={-12}
+      {/* Bespoke gothic shipwreck breaking the midnight surface */}
+      <group ref={wreckRef} position={WRECK_POS} rotation-z={tilt}>
+        <GothicSprite
+          src="/assets/art/wreck-ship.png"
+          width={9.2}
+          height={7.2}
+          anchor={[0.5, 0.25]}
+          tint="#b8d6d0"
+          renderOrder={-10}
+          reducedMotion={reducedMotion}
         />
       </group>
       <pointLight
-        position={[WRECK_POS[0], 0.6, WRECK_POS[2] + 1]}
-        color="#204030"
-        intensity={0.3 * LIGHT_SCALE * 4}
-        distance={6}
-        decay={1}
+        position={[WRECK_POS[0], 1.2, WRECK_POS[2] + 1.5]}
+        color="#4dffd2"
+        intensity={0.5 * LIGHT_SCALE * 3}
+        distance={10}
+        decay={1.1}
       />
       <Debris hash={hash} around={WRECK_POS} reducedMotion={reducedMotion} />
       {ceremony === 'burn' && <ShipFire position={WRECK_POS} reducedMotion={reducedMotion} />}
 
-      {/* The voyager and its crew. */}
+      {/* Spectral Drowned Voyager + crew echoes */}
       <group position={[VOYAGER_POS[0], 0, VOYAGER_POS[2]]}>
-        <group ref={voyagerRoot} position={[0, -2.6, 0]}>
+        <group ref={voyagerRoot} position={[0, -2.8, 0]}>
           {traits && (
             <Character
               traits={traits}
@@ -255,17 +219,19 @@ export function VoyageScene({
           )}
         </group>
       </group>
+
       {showVoyager && (
         <Motes
-          count={tier === 'low' ? 60 : 140}
-          area={[3, 3, 2]}
+          count={tier === 'low' ? 60 : 160}
+          area={[3.6, 3.4, 2.2]}
           position={[VOYAGER_POS[0], 1.4, VOYAGER_POS[2]]}
           color="#4dffd2"
-          size={0.035}
-          rise={0.25}
+          size={0.04}
+          rise={0.28}
           reducedMotion={reducedMotion}
         />
       )}
+
       {evidence.map((e, i) => (
         <AutopsyTag
           key={`${e.label}-${i}`}
@@ -277,66 +243,43 @@ export function VoyageScene({
         />
       ))}
 
-      {/* Our boat in the foreground: hull, rail, mast and lantern. */}
-      <group position={[CAPTAIN_POS[0] - 0.6, 0, CAPTAIN_POS[2] + 0.45]}>
-        <SpritePart
-          id="props/boat-hull"
-          size={{ w: 6.2, h: 1.1 }}
-          anchor={{ x: 0.5, y: 0.35 }}
-          placeholder={{ shape: 'rounded', color: '#2a1c14' }}
-          renderOrder={260}
-        />
-        <group position={[0, 0.78, 0.02]}>
-          <SpritePart
-            id="props/boat-rail"
-            size={{ w: 6, h: 0.14 }}
-            anchor={{ x: 0.5, y: 0.5 }}
-            placeholder={{ shape: 'rect', color: '#3a2a1e' }}
-            renderOrder={261}
-          />
-        </group>
-        <group position={[-2.4, 0.6, -0.1]}>
-          <SpritePart
-            id="props/boat-mast"
-            size={{ w: 0.16, h: 5.5 }}
-            anchor={{ x: 0.5, y: 1 }}
-            placeholder={{ shape: 'rect', color: '#20160f' }}
-            renderOrder={150}
-          />
-        </group>
-        <group position={[1.6, 1.1, 0.05]}>
-          <SpritePart
-            id="props/lantern"
-            size={{ w: 0.12, h: 0.18 }}
-            anchor={{ x: 0.5, y: 0.5 }}
-            placeholder={{ shape: 'rounded', color: '#f5a830' }}
-            lit={false}
-            renderOrder={262}
+      {/* Foreground weathered pirate skiff & Hero Captain */}
+      <group ref={boatRef}>
+        <group position={[CAPTAIN_POS[0] + 0.45, -0.35, CAPTAIN_POS[2] + 0.55]}>
+          <GothicSprite
+            src="/assets/art/boat-bow.png"
+            width={6.6}
+            height={3.05}
+            anchor={[0.5, 0.18]}
+            fog={false}
+            renderOrder={260}
+            reducedMotion={reducedMotion}
           />
           <pointLight
             ref={lantern}
+            position={[2.7, 1.3, 0.35]}
             color="#f5a830"
-            intensity={0.6 * LIGHT_SCALE}
-            distance={8}
-            decay={1.5}
+            intensity={0.75 * LIGHT_SCALE}
+            distance={9}
+            decay={1.4}
           />
         </group>
+        <Captain
+          position={[CAPTAIN_POS[0] - 0.1, CAPTAIN_POS[1] + 0.18, CAPTAIN_POS[2]]}
+          scale={1.06}
+          jaw={jaw}
+          gesture={gesture}
+          reducedMotion={reducedMotion}
+        />
       </group>
-      <Captain
-        position={CAPTAIN_POS}
-        scale={1}
-        jaw={jaw}
-        gesture={gesture}
-        reducedMotion={reducedMotion}
-      />
 
       <Motes
         count={tier === 'low' ? 80 : 220}
-        area={[30, 3, 24]}
-        position={[0, 0.8, -4]}
-        color="#8098b0"
-        size={0.04}
-        rise={0.05}
+        area={[30, 3.4, 24]}
+        position={[0, 0.9, -4]}
+        color="#8ea8c4"
+        size={0.038}
+        rise={0.06}
         reducedMotion={reducedMotion}
       />
     </>

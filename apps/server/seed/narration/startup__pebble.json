@@ -1,0 +1,56 @@
+{
+  "repoId": "startup/pebble",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — startup/pebble just broke the surface.",
+      "evidenceLabels": [
+        "Name"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2012, with grand plans and no lifeboats.",
+      "evidenceLabels": [
+        "Pitch",
+        "Years active"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Name: Pebble.",
+      "evidenceLabels": [
+        "Name"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Pitch: Open-SDK e-paper smartwatch with week-long battery and developer watchface store..",
+      "evidenceLabels": [
+        "Pitch",
+        "Source 1"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Years active: 2012-2016.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2016, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: TheNavy. Sunk by the Navy.",
+      "evidenceLabels": [
+        "Recorded cause"
+      ]
+    }
+  ]
+}

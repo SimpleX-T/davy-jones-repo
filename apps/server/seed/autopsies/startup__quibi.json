@@ -1,0 +1,74 @@
+{
+  "repoId": "startup/quibi",
+  "lastCommitSha": "none",
+  "cause": "Storm",
+  "contributingFactors": [],
+  "seaMetaphor": "Sunk in a storm before landfall",
+  "evidence": [
+    {
+      "label": "Name",
+      "value": "Quibi",
+      "raw": "Quibi"
+    },
+    {
+      "label": "Pitch",
+      "value": "Quick-bites mobile streaming platform with Turnstyle vertical/horizontal video rotation.",
+      "raw": "Quick-bites mobile streaming platform with Turnstyle vertical/horizontal video rotation."
+    },
+    {
+      "label": "Years active",
+      "value": "2018-2020",
+      "raw": "2018-2020"
+    },
+    {
+      "label": "Recorded cause",
+      "value": "Storm",
+      "raw": "Storm"
+    },
+    {
+      "label": "Notes",
+      "value": "Ran out of funding and shut down after 6 months in a pandemic storm.",
+      "raw": "Ran out of funding and shut down after 6 months in a pandemic storm."
+    },
+    {
+      "label": "Source 1",
+      "value": "https://en.wikipedia.org/wiki/Quibi",
+      "raw": "https://en.wikipedia.org/wiki/Quibi",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Quibi"
+    }
+  ],
+  "dates": {
+    "created": "2018-01-01T00:00:00.000Z",
+    "lastPush": "2020-01-01T00:00:00.000Z",
+    "lastCommit": null,
+    "diedAt": "2020-01-01T00:00:00.000Z"
+  },
+  "confidence": "medium",
+  "hash": "177215bde9a2dd9e",
+  "traits": {
+    "repoId": "startup/quibi",
+    "hash": "177215bde9a2dd9e",
+    "trade": "Navigator",
+    "outfit": "navigator-outfit-01",
+    "rank": "Admiral",
+    "rankDecoration": "rank-admiral",
+    "ageYears": 2,
+    "greyRatio": 0,
+    "crewCount": 18,
+    "crewSilhouettes": 3,
+    "cause": "Storm",
+    "conditionMesh": "condition-storm",
+    "conditionDetails": [
+      "lashing-wounds",
+      "mast-splinter"
+    ],
+    "skinTone": 5,
+    "hairStyle": 3,
+    "facialHair": 4,
+    "genderExpression": 0,
+    "eyeColour": 3,
+    "accessory": 6,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.6
+  }
+}

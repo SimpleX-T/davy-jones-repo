@@ -1,0 +1,74 @@
+{
+  "repoId": "startup/vine",
+  "lastCommitSha": "none",
+  "cause": "TheNavy",
+  "contributingFactors": [],
+  "seaMetaphor": "Sunk by the Navy",
+  "evidence": [
+    {
+      "label": "Name",
+      "value": "Vine",
+      "raw": "Vine"
+    },
+    {
+      "label": "Pitch",
+      "value": "Six-second looping mobile video creation and discovery network.",
+      "raw": "Six-second looping mobile video creation and discovery network."
+    },
+    {
+      "label": "Years active",
+      "value": "2012-2017",
+      "raw": "2012-2017"
+    },
+    {
+      "label": "Recorded cause",
+      "value": "TheNavy",
+      "raw": "TheNavy"
+    },
+    {
+      "label": "Notes",
+      "value": "Shut down by parent company acquisition and strategic pivot.",
+      "raw": "Shut down by parent company acquisition and strategic pivot."
+    },
+    {
+      "label": "Source 1",
+      "value": "https://en.wikipedia.org/wiki/Vine_(service)",
+      "raw": "https://en.wikipedia.org/wiki/Vine_(service)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vine_(service)"
+    }
+  ],
+  "dates": {
+    "created": "2012-01-01T00:00:00.000Z",
+    "lastPush": "2017-01-01T00:00:00.000Z",
+    "lastCommit": null,
+    "diedAt": "2017-01-01T00:00:00.000Z"
+  },
+  "confidence": "medium",
+  "hash": "8cd9c701f2092c10",
+  "traits": {
+    "repoId": "startup/vine",
+    "hash": "8cd9c701f2092c10",
+    "trade": "Jeweller",
+    "outfit": "jeweller-outfit-01",
+    "rank": "Legendary",
+    "rankDecoration": "rank-legendary",
+    "ageYears": 5,
+    "greyRatio": 0.18,
+    "crewCount": 18,
+    "crewSilhouettes": 3,
+    "cause": "TheNavy",
+    "conditionMesh": "condition-the-navy",
+    "conditionDetails": [
+      "cannonball-wound",
+      "torn-coat"
+    ],
+    "skinTone": 1,
+    "hairStyle": 2,
+    "facialHair": 4,
+    "genderExpression": 1,
+    "eyeColour": 4,
+    "accessory": 1,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.4
+  }
+}

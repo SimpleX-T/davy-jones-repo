@@ -1,0 +1,48 @@
+{
+  "repoId": "bower/bower",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — bower/bower just broke the surface.",
+      "evidenceLabels": []
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2012, with grand plans and no lifeboats.",
+      "evidenceLabels": []
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads README notice: Recommend migrating to Yarn and Webpack.",
+      "evidenceLabels": [
+        "README notice"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Last commit: 2020-08-19.",
+      "evidenceLabels": [
+        "Last commit"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Stars: 15,100.",
+      "evidenceLabels": [
+        "Stars"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2020, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Last commit"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: AbandonedForNewVessel. Jumped ship for a younger vessel.",
+      "evidenceLabels": []
+    }
+  ]
+}

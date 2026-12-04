@@ -114,6 +114,7 @@ export interface Harness {
 }
 
 const ALL_KEYS = {
+  HUGGINGFACE_API_KEY: 'hf',
   GEMINI_API_KEY: 'g',
   GROQ_API_KEY: 'q',
   CEREBRAS_API_KEY: 'c',

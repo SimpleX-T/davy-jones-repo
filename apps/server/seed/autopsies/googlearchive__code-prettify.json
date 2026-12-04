@@ -1,0 +1,65 @@
+{
+  "repoId": "googlearchive/code-prettify",
+  "lastCommitSha": "453bd5f7576a8c12",
+  "hash": "4c81e0a3b9d257f6",
+  "cause": "Scuttled",
+  "contributingFactors": [
+    "HullRot"
+  ],
+  "seaMetaphor": "Sank their own ship on purpose",
+  "evidence": [
+    {
+      "label": "Archived",
+      "value": "true (archived Apr 2020)",
+      "sourceUrl": "https://github.com/googlearchive/code-prettify"
+    },
+    {
+      "label": "Last commit",
+      "value": "2020-04-06",
+      "sourceUrl": "https://github.com/googlearchive/code-prettify/commits"
+    },
+    {
+      "label": "Stars",
+      "value": "7,600",
+      "sourceUrl": "https://github.com/googlearchive/code-prettify/stargazers"
+    },
+    {
+      "label": "Crew",
+      "value": "42 contributors",
+      "sourceUrl": "https://github.com/googlearchive/code-prettify/graphs/contributors"
+    }
+  ],
+  "dates": {
+    "created": "2011-05-01T00:00:00.000Z",
+    "lastPush": "2020-04-06T00:00:00.000Z",
+    "lastCommit": "2020-04-06T00:00:00.000Z",
+    "diedAt": "2020-04-06T00:00:00.000Z"
+  },
+  "confidence": "high",
+  "traits": {
+    "repoId": "googlearchive/code-prettify",
+    "hash": "4c81e0a3b9d257f6",
+    "trade": "Merchant",
+    "outfit": "merchant-outfit-01",
+    "rank": "Admiral",
+    "rankDecoration": "rank-admiral",
+    "ageYears": 8.9,
+    "greyRatio": 0.53,
+    "crewCount": 42,
+    "crewSilhouettes": 4,
+    "cause": "Scuttled",
+    "conditionMesh": "condition-scuttled",
+    "conditionDetails": [
+      "waterlogged",
+      "wrist-chains"
+    ],
+    "skinTone": 3,
+    "hairStyle": 2,
+    "facialHair": 3,
+    "genderExpression": 0,
+    "eyeColour": 4,
+    "accessory": 6,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.4
+  }
+}

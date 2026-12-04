@@ -13,6 +13,7 @@ import {
   type LoggedEvent,
   type StitchService,
 } from '../services/fusion/service';
+import { buildHeroCreature, findShowcaseEntry, HERO_CREATURE_ID } from '../services/showcase/data';
 
 export const SSE_HEARTBEAT_MS = 15_000;
 
@@ -27,7 +28,8 @@ function conflict(reply: FastifyReply, err: unknown) {
 export const stitchRoutes: FastifyPluginAsync<{
   stitch: StitchService;
   heartbeatMs?: number;
-}> = async (app, { stitch, heartbeatMs = SSE_HEARTBEAT_MS }) => {
+  hasLlm?: boolean;
+}> = async (app, { stitch, heartbeatMs = SSE_HEARTBEAT_MS, hasLlm = true }) => {
   app.post('/api/stitch', async (req, reply) => {
     const body = StitchRequestSchema.safeParse(req.body);
     if (!body.success)
@@ -36,6 +38,45 @@ export const stitchRoutes: FastifyPluginAsync<{
     const header = req.headers['last-event-id'];
     const reconnect = header !== undefined;
     const lastId = Math.max(0, Number(header) || 0);
+
+    // Lost startups (no GitHub repo) or showcase wrecks without an active LLM key stream the
+    // pre-seeded hero creature cleanly so the entire 5-act demo never hits a dead end.
+    const showcase = findShowcaseEntry(skeletonRepo);
+    if (skeletonRepo.startsWith('startup/') || (showcase && !hasLlm)) {
+      reply.hijack();
+      const raw = reply.raw;
+      raw.writeHead(200, {
+        ...(reply.getHeaders() as Record<string, string>),
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        Connection: 'keep-alive',
+        'X-Accel-Buffering': 'no',
+        'Cross-Origin-Resource-Policy': 'cross-origin',
+      });
+      const hero = buildHeroCreature(sessionId);
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      const events: StitchEvent[] = [
+        { type: 'plan_ready', fusionPlan: hero.fusionPlan },
+        ...hero.fusionPlan.files.flatMap<StitchEvent>((f) => [
+          { type: 'file_started', path: f.path, organ: f.organ },
+          { type: 'file_written', path: f.path, organ: f.organ, donorId: f.donorId },
+          { type: 'organ_attached', organ: f.organ, filePaths: [f.path] },
+        ]),
+        { type: 'generation_complete' },
+        { type: 'stitch_complete', sessionId, creatureId: HERO_CREATURE_ID },
+      ];
+      let seq = 0;
+      for (const ev of events) {
+        if (raw.destroyed) break;
+        seq += 1;
+        if (seq > lastId) {
+          raw.write(sseFrame({ seq, event: ev }));
+          await wait(ev.type === 'organ_attached' ? 420 : 240);
+        }
+      }
+      raw.end();
+      return;
+    }
 
     const before = stitch.store.get(sessionId);
     const expired = before !== null && stitch.isExpired(before);

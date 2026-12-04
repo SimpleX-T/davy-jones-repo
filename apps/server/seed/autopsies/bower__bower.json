@@ -1,0 +1,66 @@
+{
+  "repoId": "bower/bower",
+  "lastCommitSha": "5c8e12b7d40a319f",
+  "hash": "2b9a40e8d1c735f4",
+  "cause": "AbandonedForNewVessel",
+  "contributingFactors": [
+    "HullRot",
+    "AbandonedCrew"
+  ],
+  "seaMetaphor": "Jumped ship for a younger vessel",
+  "evidence": [
+    {
+      "label": "README notice",
+      "value": "Recommend migrating to Yarn and Webpack",
+      "sourceUrl": "https://github.com/bower/bower#readme"
+    },
+    {
+      "label": "Last commit",
+      "value": "2020-08-19",
+      "sourceUrl": "https://github.com/bower/bower/commits"
+    },
+    {
+      "label": "Stars",
+      "value": "15,100",
+      "sourceUrl": "https://github.com/bower/bower/stargazers"
+    },
+    {
+      "label": "Crew",
+      "value": "215 contributors",
+      "sourceUrl": "https://github.com/bower/bower/graphs/contributors"
+    }
+  ],
+  "dates": {
+    "created": "2012-09-05T00:00:00.000Z",
+    "lastPush": "2020-08-19T00:00:00.000Z",
+    "lastCommit": "2020-08-19T00:00:00.000Z",
+    "diedAt": "2020-08-19T00:00:00.000Z"
+  },
+  "confidence": "high",
+  "traits": {
+    "repoId": "bower/bower",
+    "hash": "2b9a40e8d1c735f4",
+    "trade": "Merchant",
+    "outfit": "merchant-outfit-01",
+    "rank": "Admiral",
+    "rankDecoration": "rank-admiral",
+    "ageYears": 8,
+    "greyRatio": 0.44,
+    "crewCount": 215,
+    "crewSilhouettes": 5,
+    "cause": "AbandonedForNewVessel",
+    "conditionMesh": "condition-abandoned-vessel",
+    "conditionDetails": [
+      "half-dressed",
+      "missing-shoe"
+    ],
+    "skinTone": 0,
+    "hairStyle": 5,
+    "facialHair": 2,
+    "genderExpression": 0,
+    "eyeColour": 1,
+    "accessory": 1,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.7
+  }
+}

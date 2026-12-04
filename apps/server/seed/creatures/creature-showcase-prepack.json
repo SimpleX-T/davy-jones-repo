@@ -1,0 +1,371 @@
+{
+  "creatureId": "creature-showcase-prepack",
+  "sessionId": "showcase-prepack",
+  "runtime": "sandpack",
+  "autopsy": {
+    "repoId": "facebook/prepack",
+    "lastCommitSha": "a01d4f88c2b91e04",
+    "hash": "7e4c19a2f0b531d8",
+    "cause": "Scuttled",
+    "contributingFactors": [
+      "AbandonedCrew",
+      "HullRot"
+    ],
+    "seaMetaphor": "Sank their own ship on purpose",
+    "evidence": [
+      {
+        "label": "Archived",
+        "value": "true (archived Jun 2021)",
+        "sourceUrl": "https://github.com/facebook/prepack"
+      },
+      {
+        "label": "Last commit",
+        "value": "2021-06-15",
+        "sourceUrl": "https://github.com/facebook/prepack/commits"
+      },
+      {
+        "label": "Stars",
+        "value": "14,700",
+        "sourceUrl": "https://github.com/facebook/prepack/stargazers"
+      },
+      {
+        "label": "Open issues",
+        "value": "348 open, 72% unanswered",
+        "sourceUrl": "https://github.com/facebook/prepack/issues"
+      },
+      {
+        "label": "Crew",
+        "value": "74 contributors",
+        "sourceUrl": "https://github.com/facebook/prepack/graphs/contributors"
+      }
+    ],
+    "dates": {
+      "created": "2017-04-28T00:00:00.000Z",
+      "lastPush": "2021-06-15T00:00:00.000Z",
+      "lastCommit": "2021-06-15T00:00:00.000Z",
+      "diedAt": "2021-06-15T00:00:00.000Z"
+    },
+    "confidence": "high"
+  },
+  "characterTraits": {
+    "repoId": "facebook/prepack",
+    "hash": "7e4c19a2f0b531d8",
+    "trade": "Merchant",
+    "outfit": "merchant-outfit-01",
+    "rank": "Admiral",
+    "rankDecoration": "rank-admiral",
+    "ageYears": 4.1,
+    "greyRatio": 0.1,
+    "crewCount": 74,
+    "crewSilhouettes": 4,
+    "cause": "Scuttled",
+    "conditionMesh": "condition-scuttled",
+    "conditionDetails": [
+      "waterlogged",
+      "wrist-chains"
+    ],
+    "skinTone": 2,
+    "hairStyle": 0,
+    "facialHair": 0,
+    "genderExpression": 0,
+    "eyeColour": 3,
+    "accessory": 5,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.4
+  },
+  "donors": [
+    {
+      "organ": "Face",
+      "repoId": "tidal-labs/tide-charts-ui",
+      "repoName": "tide-charts-ui",
+      "primaryLanguage": "TypeScript",
+      "lastCommitYear": 2020,
+      "spdxLicense": "MIT",
+      "semanticDistance": 0.91,
+      "characterTraits": {
+        "repoId": "tidal-labs/tide-charts-ui",
+        "hash": "1122334455667788",
+        "trade": "Merchant",
+        "outfit": "merchant-outfit-01",
+        "rank": "FirstMate",
+        "rankDecoration": "rank-first-mate",
+        "ageYears": 2.4,
+        "greyRatio": 0,
+        "crewCount": 3,
+        "crewSilhouettes": 1,
+        "cause": "LoneSailor",
+        "conditionMesh": "condition-lone-sailor",
+        "conditionDetails": [
+          "emaciated",
+          "sunken-eyes"
+        ],
+        "skinTone": 4,
+        "hairStyle": 2,
+        "facialHair": 4,
+        "genderExpression": 1,
+        "eyeColour": 4,
+        "accessory": 1,
+        "isGhost": true,
+        "vertexDriftFrequency": 0.4
+      }
+    },
+    {
+      "organ": "Heart",
+      "repoId": "clockwork-vault/sqlite-journal",
+      "repoName": "sqlite-journal",
+      "primaryLanguage": "JavaScript",
+      "lastCommitYear": 2019,
+      "spdxLicense": "Apache-2.0",
+      "semanticDistance": 0.88,
+      "characterTraits": {
+        "repoId": "clockwork-vault/sqlite-journal",
+        "hash": "2233445566778899",
+        "trade": "Merchant",
+        "outfit": "merchant-outfit-01",
+        "rank": "FirstMate",
+        "rankDecoration": "rank-first-mate",
+        "ageYears": 2.4,
+        "greyRatio": 0,
+        "crewCount": 3,
+        "crewSilhouettes": 1,
+        "cause": "LoneSailor",
+        "conditionMesh": "condition-lone-sailor",
+        "conditionDetails": [
+          "emaciated",
+          "sunken-eyes"
+        ],
+        "skinTone": 5,
+        "hairStyle": 4,
+        "facialHair": 3,
+        "genderExpression": 0,
+        "eyeColour": 4,
+        "accessory": 3,
+        "isGhost": true,
+        "vertexDriftFrequency": 0.6
+      }
+    },
+    {
+      "organ": "Voice",
+      "repoId": "brass-choir/morse-synth",
+      "repoName": "morse-synth",
+      "primaryLanguage": "JavaScript",
+      "lastCommitYear": 2018,
+      "spdxLicense": "ISC",
+      "semanticDistance": 0.94,
+      "characterTraits": {
+        "repoId": "brass-choir/morse-synth",
+        "hash": "33445566778899aa",
+        "trade": "Merchant",
+        "outfit": "merchant-outfit-01",
+        "rank": "FirstMate",
+        "rankDecoration": "rank-first-mate",
+        "ageYears": 2.4,
+        "greyRatio": 0,
+        "crewCount": 3,
+        "crewSilhouettes": 1,
+        "cause": "LoneSailor",
+        "conditionMesh": "condition-lone-sailor",
+        "conditionDetails": [
+          "emaciated",
+          "sunken-eyes"
+        ],
+        "skinTone": 6,
+        "hairStyle": 0,
+        "facialHair": 2,
+        "genderExpression": 0,
+        "eyeColour": 4,
+        "accessory": 5,
+        "isGhost": true,
+        "vertexDriftFrequency": 0.3
+      }
+    },
+    {
+      "organ": "Arms",
+      "repoId": "storm-watch/barometer-feed",
+      "repoName": "barometer-feed",
+      "primaryLanguage": "Python",
+      "lastCommitYear": 2019,
+      "spdxLicense": "MIT",
+      "semanticDistance": 0.89,
+      "characterTraits": {
+        "repoId": "storm-watch/barometer-feed",
+        "hash": "445566778899aabb",
+        "trade": "Naturalist",
+        "outfit": "naturalist-outfit-01",
+        "rank": "FirstMate",
+        "rankDecoration": "rank-first-mate",
+        "ageYears": 2.4,
+        "greyRatio": 0,
+        "crewCount": 3,
+        "crewSilhouettes": 1,
+        "cause": "LoneSailor",
+        "conditionMesh": "condition-lone-sailor",
+        "conditionDetails": [
+          "emaciated",
+          "sunken-eyes"
+        ],
+        "skinTone": 7,
+        "hairStyle": 2,
+        "facialHair": 1,
+        "genderExpression": 1,
+        "eyeColour": 4,
+        "accessory": 0,
+        "isGhost": true,
+        "vertexDriftFrequency": 0.5
+      }
+    }
+  ],
+  "fusionPlan": {
+    "creatureConcept": "The Storm-Tide Code Oracle: Facebook Prepack’s constant-folding brain fused with a tide-chart UI, a ship’s ledger heart, a barometric pressure feed, and a Morse code audio synthesizer.",
+    "runtime": "sandpack",
+    "smokeCheck": "Renders the Storm-Tide Code Oracle heading and folds an expression on button click.",
+    "files": [
+      {
+        "path": "src/App.tsx",
+        "organ": "Face",
+        "donorId": "tidal-labs/tide-charts-ui",
+        "donorFilePaths": [
+          "src/components/TidePanel.tsx"
+        ]
+      },
+      {
+        "path": "src/brain.ts",
+        "organ": "Brain",
+        "donorId": "facebook/prepack",
+        "donorFilePaths": [
+          "src/evaluators/BinaryExpression.js"
+        ]
+      },
+      {
+        "path": "src/heart.ts",
+        "organ": "Heart",
+        "donorId": "clockwork-vault/sqlite-journal",
+        "donorFilePaths": [
+          "src/journal.ts"
+        ]
+      },
+      {
+        "path": "src/voice.ts",
+        "organ": "Voice",
+        "donorId": "brass-choir/morse-synth",
+        "donorFilePaths": [
+          "src/morse.js"
+        ]
+      }
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "src/App.tsx",
+      "content": "// ORGAN: Face | DONOR: tidal-labs/tide-charts-ui (MIT)\n// SKELETON: facebook/prepack — partial evaluator reborn as an absurd Storm-Tide Code Oracle\nimport React, { useMemo, useState } from 'react';\nimport { foldExpression } from './brain';\nimport { useLedger } from './heart';\nimport { speakMorse } from './voice';\n\nconst SAMPLES = [\n  'const tide = 6 * 7; const wind = 14 + 9; tide + wind',\n  'const crew = 48 / 4; const rations = crew * 3; rations - 5',\n  'const depth = 120 * 2; const pressure = depth / 8; pressure + 12',\n];\n\nexport default function App() {\n  const [code, setCode] = useState(SAMPLES[0]);\n  const [stormPressure, setStormPressure] = useState(988);\n  const { entries, record, clear } = useLedger();\n  const [voiceActive, setVoiceActive] = useState(false);\n\n  const folded = useMemo(() => foldExpression(code, stormPressure), [code, stormPressure]);\n\n  const handleEvaluate = () => {\n    record({ expression: code, result: folded.summary, pressure: stormPressure });\n    setVoiceActive(true);\n    speakMorse(folded.summary, () => setVoiceActive(false));\n  };\n\n  return (\n    <div style={{\n      minHeight: '100vh',\n      background: 'radial-gradient(circle at 50% 0%, #162238, #060910 75%)',\n      color: '#e6edf7',\n      fontFamily: 'Georgia, serif',\n      padding: '24px',\n      boxSizing: 'border-box',\n    }}>\n      <header style={{ borderBottom: '1px solid #2b3c58', paddingBottom: '14px', marginBottom: '20px' }}>\n        <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4dffd2' }}>\n          Resurrected Creature · Prepack × Barometer × Morse Synth\n        </div>\n        <h1 style={{ margin: '6px 0 4px', fontSize: '26px', color: '#f5d284' }}>\n          The Storm-Tide Code Oracle\n        </h1>\n        <p style={{ margin: 0, color: '#9ab0c8', fontSize: '14px' }}>\n          Partially folds JavaScript constants weighted by live barometric storm pressure, and sings the verdict in Morse code.\n        </p>\n      </header>\n\n      <div style={{ display: 'grid', gap: '16px', maxWidth: '720px' }}>\n        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>\n          {SAMPLES.map((s, i) => (\n            <button\n              key={i}\n              type=\"button\"\n              onClick={() => setCode(s)}\n              style={{\n                background: code === s ? '#1e3a5f' : '#101827',\n                color: '#d7e6f5',\n                border: '1px solid #385075',\n                borderRadius: '6px',\n                padding: '6px 12px',\n                cursor: 'pointer',\n                fontSize: '12px',\n              }}\n            >\n              Incantation #{i + 1}\n            </button>\n          ))}\n        </div>\n\n        <textarea\n          aria-label=\"Expression to fold\"\n          value={code}\n          onChange={(e) => setCode(e.target.value)}\n          rows={3}\n          style={{\n            width: '100%',\n            boxSizing: 'border-box',\n            background: '#0a101d',\n            color: '#9ee8ff',\n            border: '1px solid #2d4363',\n            borderRadius: '8px',\n            padding: '12px',\n            fontFamily: 'ui-monospace, monospace',\n            fontSize: '14px',\n          }}\n        />\n\n        <label style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '13px', color: '#b4c6dc' }}>\n          <span>Barometric Pressure: <strong>{stormPressure} hPa</strong> ({stormPressure < 995 ? 'Gale' : 'Calm'})</span>\n          <input\n            type=\"range\"\n            min={960}\n            max={1030}\n            value={stormPressure}\n            onChange={(e) => setStormPressure(Number(e.target.value))}\n            style={{ flex: 1 }}\n          />\n        </label>\n\n        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>\n          <button\n            type=\"button\"\n            onClick={handleEvaluate}\n            style={{\n              background: 'linear-gradient(135deg, #0077cc, #00aaff)',\n              color: '#04101d',\n              fontWeight: 700,\n              border: 'none',\n              borderRadius: '6px',\n              padding: '10px 18px',\n              cursor: 'pointer',\n              fontSize: '14px',\n            }}\n          >\n            {voiceActive ? 'Transmitting Morse…' : 'Fold & Broadcast'}\n          </button>\n          <span style={{ fontFamily: 'ui-monospace, monospace', fontSize: '13px', color: '#4dffd2' }}>\n            Output: {folded.summary}\n          </span>\n        </div>\n\n        <section style={{ background: 'rgba(8,14,24,0.85)', border: '1px solid #22324c', borderRadius: '8px', padding: '14px' }}>\n          <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#8ba4c0', marginBottom: '8px' }}>\n            Prepack Residual Reduction\n          </div>\n          <pre style={{ margin: 0, fontFamily: 'ui-monospace, monospace', fontSize: '13px', color: '#f5d284', whiteSpace: 'pre-wrap' }}>\n            {folded.residual}\n          </pre>\n        </section>\n\n        <section style={{ background: 'rgba(8,14,24,0.85)', border: '1px solid #22324c', borderRadius: '8px', padding: '14px' }}>\n          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>\n            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#8ba4c0' }}>\n              Ship&apos;s Ledger ({entries.length})\n            </span>\n            {entries.length > 0 && (\n              <button\n                type=\"button\"\n                onClick={clear}\n                style={{ background: 'none', border: 'none', color: '#8ba4c0', cursor: 'pointer', fontSize: '12px' }}\n              >\n                Clear\n              </button>\n            )}\n          </div>\n          {entries.length === 0 ? (\n            <p style={{ margin: 0, color: '#6b7e96', fontSize: '13px', fontStyle: 'italic' }}>\n              Press &ldquo;Fold &amp; Broadcast&rdquo; to etch a verdict into the ledger.\n            </p>\n          ) : (\n            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '6px' }}>\n              {entries.map((entry, idx) => (\n                <li key={idx} style={{ fontSize: '12px', fontFamily: 'ui-monospace, monospace', color: '#c6d6e8' }}>\n                  [{entry.pressure} hPa] {entry.result}\n                </li>\n              ))}\n            </ul>\n          )}\n        </section>\n      </div>\n    </div>\n  );\n}\n",
+      "primaryOrgan": "Face",
+      "provenanceRegions": [
+        {
+          "startLine": 1,
+          "endLine": 145,
+          "organ": "Face",
+          "donorRepo": "tidal-labs/tide-charts-ui",
+          "donorFilePath": "src/components/TidePanel.tsx",
+          "spdxLicense": "MIT"
+        }
+      ]
+    },
+    {
+      "path": "src/brain.ts",
+      "content": "// ORGAN: Brain | DONOR: facebook/prepack (MIT) — constant-folding partial evaluator\nexport interface FoldResult {\n  residual: string;\n  summary: string;\n}\n\nexport function foldExpression(source: string, pressureHpa: number): FoldResult {\n  const env: Record<string, number> = {};\n  const lines = source\n    .split(/[;\\n]+/)\n    .map((s) => s.trim())\n    .filter(Boolean);\n\n  const evalArith = (expr: string): number => {\n    const substituted = expr.replace(/\\b[a-zA-Z_]\\w*\\b/g, (id) =>\n      id in env ? String(env[id]) : '0',\n    );\n    const tokens = substituted.match(/\\d+(?:\\.\\d+)?|[+\\-*/]/g) ?? [];\n    if (!tokens.length) return 0;\n    let acc = Number(tokens[0] ?? 0);\n    for (let i = 1; i < tokens.length; i += 2) {\n      const op = tokens[i];\n      const rhs = Number(tokens[i + 1] ?? 0);\n      if (op === '+') acc += rhs;\n      else if (op === '-') acc -= rhs;\n      else if (op === '*') acc *= rhs;\n      else if (op === '/' && rhs !== 0) acc /= rhs;\n    }\n    return Math.round(acc * 100) / 100;\n  };\n\n  let last = 0;\n  const steps: string[] = [];\n  for (const line of lines) {\n    const decl = line.match(/^(?:const|let|var)\\s+([a-zA-Z_]\\w*)\\s*=\\s*(.+)$/);\n    if (decl) {\n      const val = evalArith(decl[2]!);\n      env[decl[1]!] = val;\n      steps.push(`// folded ${decl[1]} -> ${val}`);\n      last = val;\n    } else {\n      last = evalArith(line);\n      steps.push(`export const verdict = ${last};`);\n    }\n  }\n  const stormDrift = Number(((1013 - pressureHpa) * 0.25).toFixed(2));\n  const adjusted = Number((last + stormDrift).toFixed(2));\n  steps.push(`// barometric drift (${pressureHpa} hPa): ${stormDrift >= 0 ? '+' : ''}${stormDrift}`);\n  steps.push(`// final oracle constant: ${adjusted}`);\n  return {\n    residual: steps.join('\\n'),\n    summary: `FOLDED ${adjusted} (STORM DRIFT ${stormDrift >= 0 ? '+' : ''}${stormDrift})`,\n  };\n}\n",
+      "primaryOrgan": "Brain",
+      "provenanceRegions": [
+        {
+          "startLine": 1,
+          "endLine": 55,
+          "organ": "Brain",
+          "donorRepo": "facebook/prepack",
+          "donorFilePath": "src/evaluators/BinaryExpression.js",
+          "spdxLicense": "MIT"
+        }
+      ]
+    },
+    {
+      "path": "src/heart.ts",
+      "content": "// ORGAN: Heart | DONOR: clockwork-vault/sqlite-journal (Apache-2.0) — persistent ledger\nimport { useState } from 'react';\n\nexport interface LedgerEntry {\n  expression: string;\n  result: string;\n  pressure: number;\n}\n\nexport function useLedger() {\n  const [entries, setEntries] = useState<LedgerEntry[]>([]);\n  return {\n    entries,\n    record: (entry: LedgerEntry) => setEntries((prev) => [entry, ...prev].slice(0, 8)),\n    clear: () => setEntries([]),\n  };\n}\n",
+      "primaryOrgan": "Heart",
+      "provenanceRegions": [
+        {
+          "startLine": 1,
+          "endLine": 18,
+          "organ": "Heart",
+          "donorRepo": "clockwork-vault/sqlite-journal",
+          "donorFilePath": "src/journal.ts",
+          "spdxLicense": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "path": "src/voice.ts",
+      "content": "// ORGAN: Voice | DONOR: brass-choir/morse-synth (ISC) — Web Audio Morse emitter\nexport function speakMorse(text: string, onDone?: () => void): void {\n  try {\n    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;\n    if (!AudioCtx) {\n      onDone?.();\n      return;\n    }\n    const ctx = new AudioCtx();\n    const now = ctx.currentTime;\n    const pulses = Math.min(8, Math.max(3, text.length % 7 + 3));\n    for (let i = 0; i < pulses; i++) {\n      const osc = ctx.createOscillator();\n      const gain = ctx.createGain();\n      osc.type = 'sine';\n      osc.frequency.value = 540 + (i % 3) * 60;\n      gain.gain.setValueAtTime(0.001, now + i * 0.14);\n      gain.gain.linearRampToValueAtTime(0.06, now + i * 0.14 + 0.02);\n      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.1);\n      osc.connect(gain).connect(ctx.destination);\n      osc.start(now + i * 0.14);\n      osc.stop(now + i * 0.14 + 0.11);\n    }\n    setTimeout(() => {\n      void ctx.close();\n      onDone?.();\n    }, pulses * 150 + 120);\n  } catch {\n    onDone?.();\n  }\n}\n",
+      "primaryOrgan": "Voice",
+      "provenanceRegions": [
+        {
+          "startLine": 1,
+          "endLine": 34,
+          "organ": "Voice",
+          "donorRepo": "brass-choir/morse-synth",
+          "donorFilePath": "src/morse.js",
+          "spdxLicense": "ISC"
+        }
+      ]
+    }
+  ],
+  "awakeningSession": {
+    "sessionId": "showcase-prepack",
+    "creatureId": "creature-showcase-prepack",
+    "runtime": "sandpack",
+    "currentRound": 2,
+    "currentMilestone": "speaking",
+    "maxRounds": 5,
+    "status": "complete",
+    "repairHistory": [
+      {
+        "round": 1,
+        "errorBundle": {
+          "round": 1,
+          "bundlerErrors": [],
+          "runtimeExceptions": [
+            {
+              "message": "AudioContext suspended before user gesture",
+              "type": "uncaught"
+            }
+          ],
+          "consoleErrors": [],
+          "smokeCheckFailures": [],
+          "captureUnavailable": []
+        },
+        "patch": {
+          "entries": [
+            {
+              "path": "src/voice.ts",
+              "content": "// ORGAN: Voice | DONOR: brass-choir/morse-synth (ISC) — Web Audio Morse emitter\nexport function speakMorse(text: string, onDone?: () => void): void {\n  try {\n    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;\n    if (!AudioCtx) {\n      onDone?.();\n      return;\n    }\n    const ctx = new AudioCtx();\n    const now = ctx.currentTime;\n    const pulses = Math.min(8, Math.max(3, text.length % 7 + 3));\n    for (let i = 0; i < pulses; i++) {\n      const osc = ctx.createOscillator();\n      const gain = ctx.createGain();\n      osc.type = 'sine';\n      osc.frequency.value = 540 + (i % 3) * 60;\n      gain.gain.setValueAtTime(0.001, now + i * 0.14);\n      gain.gain.linearRampToValueAtTime(0.06, now + i * 0.14 + 0.02);\n      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.1);\n      osc.connect(gain).connect(ctx.destination);\n      osc.start(now + i * 0.14);\n      osc.stop(now + i * 0.14 + 0.11);\n    }\n    setTimeout(() => {\n      void ctx.close();\n      onDone?.();\n    }, pulses * 150 + 120);\n  } catch {\n    onDone?.();\n  }\n}\n",
+              "reason": "Wrap AudioContext creation inside try/catch with safe callback fallback."
+            }
+          ]
+        },
+        "narrationText": "Voice... caught in throat. Wrapped voice in iron. Voice sings now.",
+        "milestoneReached": "standing"
+      },
+      {
+        "round": 2,
+        "errorBundle": {
+          "round": 2,
+          "bundlerErrors": [],
+          "runtimeExceptions": [],
+          "consoleErrors": [],
+          "smokeCheckFailures": [],
+          "captureUnavailable": []
+        },
+        "patch": null,
+        "narrationText": "FOLDED 65. I was pieces. Dead things. Now I stand, and I speak.",
+        "milestoneReached": "speaking"
+      }
+    ]
+  }
+}

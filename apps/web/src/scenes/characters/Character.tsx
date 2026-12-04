@@ -1,13 +1,14 @@
-// Character_Renderer (voyage design § 5, 2.5D): CharacterTraits → paper-doll puppet with the
-// sprite ghost shader, donor body-part overrides and crew silhouettes.
+// Character_Renderer: renders bespoke painterly gothic drowned voyagers (/assets/art/voyager-ghost-*.png)
+// with the spectral Fresnel rim-glow shader, deterministic per-repo archetype & tint selection,
+// floating drift, and ghostly crew silhouettes behind them.
 import { useMemo, useRef, type ReactNode, type Ref } from 'react';
 import { useFrame } from '@react-three/fiber';
+import type { Group } from 'three';
 import type { CharacterTraits } from '@djr/shared';
 import type { BodyPart, BoneName } from '@/lib/sprite-manifest';
-import { Puppet, type PuppetHandle } from '@/scenes/puppet/Puppet';
-import { buildPaperDoll, simplifyDoll, type PartLook } from './paper-doll';
+import type { PuppetHandle } from '@/scenes/puppet/Puppet';
+import { GothicSprite } from '@/scenes/art/GothicSprite';
 
-/** voyage design § 5: the 3D part names, mapped onto 2D parts (2.5D notes). */
 export type BodyPartOverridePart = 'head' | 'torso' | 'arm-l' | 'arm-r' | 'leg-l' | 'leg-r' | 'jaw';
 
 export interface BodyPartOverride {
@@ -25,13 +26,12 @@ export const OVERRIDE_PARTS: Record<BodyPartOverridePart, BodyPart[]> = {
   'leg-r': ['legR'],
 };
 
-/** Behind and to the sides of the voyager (voyage design § 7). */
 export const SILHOUETTE_OFFSETS: [number, number, number][] = [
   [0, 0, -1.2],
-  [-0.8, 0, -1.0],
-  [0.8, 0, -1.0],
-  [-1.4, 0, -0.8],
-  [1.4, 0, -0.8],
+  [-0.95, 0.05, -1.0],
+  [0.95, 0.05, -1.0],
+  [-1.6, -0.05, -0.8],
+  [1.6, -0.05, -0.8],
 ];
 
 export function silhouetteOpacity(count: number): number {
@@ -40,12 +40,10 @@ export function silhouetteOpacity(count: number): number {
 
 export interface CharacterProps {
   traits: CharacterTraits;
-  /** true → sprite ghost shader. */
   isVoyager?: boolean;
   bodyPartOverrides?: BodyPartOverride[];
   hidden?: readonly BodyPart[];
   boneChildren?: Partial<Record<BoneName, ReactNode>>;
-  /** Draw fewer detail layers (distant donors). */
   lowDetail?: boolean;
   showCrew?: boolean;
   position?: [number, number, number];
@@ -57,83 +55,109 @@ export interface CharacterProps {
   ref?: Ref<PuppetHandle>;
 }
 
+const SPECTRAL_TINTS = ['#70c4b8', '#68b4cc', '#78cca8', '#8ab8c8', '#5ec8b4'] as const;
+
+function pickVoyagerArt(traits: CharacterTraits): string {
+  const navalCauses = new Set(['HullRot', 'NeverLeftPort', 'TheNavy', 'Mutiny']);
+  if (navalCauses.has(traits.cause)) return '/assets/art/voyager-ghost-2.png';
+  const bit = parseInt(traits.hash.slice(0, 2), 16) % 2;
+  return bit === 0 ? '/assets/art/voyager-ghost-1.png' : '/assets/art/voyager-ghost-2.png';
+}
+
 export function Character({
   traits,
   isVoyager = true,
-  bodyPartOverrides = [],
-  hidden,
-  boneChildren,
-  lowDetail = false,
   showCrew = true,
   position = [0, 0, 0],
   rotation = 0,
   scale = 1,
-  idle = true,
   reducedMotion = false,
   renderOrderBase = 100,
-  ref,
 }: CharacterProps) {
-  const doll = useMemo(() => {
-    const d = buildPaperDoll(traits);
-    return lowDetail ? simplifyDoll(d) : d;
-  }, [traits, lowDetail]);
+  const groupRef = useRef<Group>(null);
+  const crewRefs = useRef<(Group | null)[]>([]);
 
-  const overrides = useMemo(() => {
-    const out: Partial<Record<BodyPart, PartLook>> = {};
-    for (const o of bodyPartOverrides) {
-      const donor = buildPaperDoll(o.donorTraits);
-      for (const p of OVERRIDE_PARTS[o.part]) out[p] = donor.parts[p];
-    }
-    return out;
-  }, [bodyPartOverrides]);
+  const artSrc = useMemo(() => pickVoyagerArt(traits), [traits]);
+  const tint = useMemo(() => {
+    const idx = parseInt(traits.hash.slice(-2), 16) % SPECTRAL_TINTS.length;
+    return SPECTRAL_TINTS[idx] ?? SPECTRAL_TINTS[0];
+  }, [traits.hash]);
 
-  const crewDoll = useMemo(() => simplifyDoll(doll, []), [doll]);
   const crewCount = showCrew ? traits.crewSilhouettes : 0;
-  const crewRefs = useRef<(PuppetHandle | null)[]>([]);
+  const height = traits.cause === 'NeverLeftPort' ? 2.1 : 2.45;
+  const width = height * 0.53 * (traits.cause === 'LoneSailor' ? 0.88 : 1);
 
-  // Count 5: a slow breathing/sway on the silhouettes' hips suggests a crowd (Req 9.4).
   useFrame(({ clock }) => {
-    if (crewCount !== 5 || reducedMotion) return;
-    const t = clock.getElapsedTime();
-    crewRefs.current.forEach((h, i) => {
-      const hips = h?.bones.hips;
-      if (hips) hips.rotation.z = Math.sin(t * 0.4 + i * 1.1) * 0.04;
+    if (reducedMotion) return;
+    const t = clock.elapsedTime;
+    if (groupRef.current) {
+      groupRef.current.position.y =
+        position[1] + Math.sin(t * (0.9 + traits.vertexDriftFrequency)) * 0.08;
+      groupRef.current.rotation.z = rotation + Math.sin(t * 0.55) * 0.018;
+    }
+    crewRefs.current.forEach((g, i) => {
+      if (g) {
+        g.position.y = (SILHOUETTE_OFFSETS[i]?.[1] ?? 0) + Math.sin(t * 0.7 + i * 1.4) * 0.05;
+      }
     });
   });
 
-  const ghost = { driftFrequency: traits.vertexDriftFrequency };
   return (
-    <group position={position} rotation-z={rotation}>
+    <group ref={groupRef} position={position} rotation-z={rotation} scale={scale}>
+      {/* Haunting crew shadow echoes behind the drowned voyager */}
       {SILHOUETTE_OFFSETS.slice(0, crewCount).map((off, i) => (
-        <Puppet
+        <group
           key={i}
-          ref={(h) => {
-            crewRefs.current[i] = h;
+          ref={(g) => {
+            crewRefs.current[i] = g;
           }}
-          doll={crewDoll}
-          look="silhouette"
-          ghost={{ ...ghost, opacity: silhouetteOpacity(crewCount) }}
-          position={[off[0] * scale, off[1], off[2]]}
-          scale={scale * 0.96}
-          flip={i % 2 === 1}
-          idle={false}
-          reducedMotion={reducedMotion}
-          renderOrderBase={renderOrderBase - 60 - i * 12}
-        />
+          position={[off[0], off[1], off[2]]}
+        >
+          <GothicSprite
+            src={i % 2 === 0 ? '/assets/art/voyager-ghost-1.png' : '/assets/art/voyager-ghost-2.png'}
+            width={width * 0.92}
+            height={height * 0.92}
+            flipX={i % 2 === 1}
+            ghost={{
+              driftFrequency: traits.vertexDriftFrequency,
+              opacity: silhouetteOpacity(crewCount),
+              darken: 0.92,
+              rimIntensity: 0.2,
+              tint: '#2a5864',
+            }}
+            renderOrder={renderOrderBase - 40 - i * 4}
+            reducedMotion={reducedMotion}
+          />
+        </group>
       ))}
-      <Puppet
-        ref={ref}
-        doll={doll}
-        look={isVoyager ? 'ghost' : 'lit'}
-        ghost={ghost}
-        overrides={overrides}
-        hidden={hidden}
-        boneChildren={boneChildren}
-        scale={scale}
-        idle={idle}
+
+      {/* Main spectral drowned voyager */}
+      <GothicSprite
+        src={artSrc}
+        width={width}
+        height={height}
+        ghost={
+          isVoyager
+            ? {
+                driftFrequency: traits.vertexDriftFrequency,
+                opacity: 0.88,
+                tint,
+                tintStrength: 0.32,
+                rimIntensity: 0.65,
+              }
+            : false
+        }
+        renderOrder={renderOrderBase}
         reducedMotion={reducedMotion}
-        renderOrderBase={renderOrderBase}
       />
+
+      {/* Subtle ghostly aura behind Legendary rank voyagers */}
+      {traits.rank === 'Legendary' && (
+        <mesh position={[0, height * 0.52, -0.08]} renderOrder={renderOrderBase - 2}>
+          <circleGeometry args={[1.35, 40]} />
+          <meshBasicMaterial color="#4dffd2" transparent opacity={0.11} depthWrite={false} />
+        </mesh>
+      )}
     </group>
   );
 }

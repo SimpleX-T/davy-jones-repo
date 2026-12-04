@@ -1,0 +1,53 @@
+{
+  "repoId": "airbnb/enzyme",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — airbnb/enzyme just broke the surface.",
+      "evidenceLabels": []
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2015, with grand plans and no lifeboats.",
+      "evidenceLabels": [
+        "Stars"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Last commit: 2021-12-03.",
+      "evidenceLabels": [
+        "Last commit",
+        "Stars"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Open issues: 512 open, 68% unanswered.",
+      "evidenceLabels": [
+        "Last commit",
+        "Open issues"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Stars: 20,100.",
+      "evidenceLabels": [
+        "Stars"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2021, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Last commit",
+        "Stars"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: HullRot. Rotted from the inside.",
+      "evidenceLabels": []
+    }
+  ]
+}

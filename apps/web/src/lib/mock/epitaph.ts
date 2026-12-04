@@ -19,7 +19,7 @@ export function minimalEpitaph(a: Autopsy): {
   return {
     title: a.repoId,
     metaphor: a.seaMetaphor,
-    dates: `${fmt(a.dates.created)} — ${fmt(a.dates.lastCommit)}`,
+    dates: `${fmt(a.dates.created)} — ${a.dates.lastCommit ? fmt(a.dates.lastCommit) : a.dates.diedAt ? fmt(a.dates.diedAt) : 'Unknown'}`,
     lines: a.evidence.slice(0, 4).map((e) => `${e.label}: ${e.value}`),
   };
 }

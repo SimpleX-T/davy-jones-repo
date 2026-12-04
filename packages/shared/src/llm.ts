@@ -20,6 +20,7 @@ export type TaskName = z.infer<typeof TaskNameSchema>;
 
 /** Providers that may appear in config/models.json. `local` is the in-process embeddings fallback. */
 export const CONFIGURABLE_PROVIDERS = [
+  'huggingface',
   'gemini',
   'groq',
   'cerebras',

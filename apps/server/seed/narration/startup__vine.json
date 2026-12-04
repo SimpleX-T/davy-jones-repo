@@ -1,0 +1,54 @@
+{
+  "repoId": "startup/vine",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — startup/vine just broke the surface.",
+      "evidenceLabels": [
+        "Name"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2012, with grand plans and no lifeboats.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Name: Vine.",
+      "evidenceLabels": [
+        "Name"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Pitch: Six-second looping mobile video creation and discovery network..",
+      "evidenceLabels": [
+        "Pitch"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Years active: 2012-2017.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2017, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: TheNavy. Sunk by the Navy.",
+      "evidenceLabels": [
+        "Recorded cause"
+      ]
+    }
+  ]
+}

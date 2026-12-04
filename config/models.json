@@ -5,6 +5,20 @@
       "task": "narration.captain",
       "chain": [
         {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "huggingface",
+          "model": "meta-llama/Llama-3.3-70B-Instruct",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
           "provider": "groq",
           "model": "llama-3.1-8b-instant",
           "contextWindow": 131072,
@@ -37,6 +51,20 @@
     {
       "task": "narration.creature",
       "chain": [
+        {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "huggingface",
+          "model": "meta-llama/Llama-3.3-70B-Instruct",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
         {
           "provider": "groq",
           "model": "llama-3.1-8b-instant",
@@ -71,6 +99,20 @@
       "task": "autopsy.prose",
       "chain": [
         {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
+          "provider": "huggingface",
+          "model": "meta-llama/Llama-3.3-70B-Instruct",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
+        {
           "provider": "groq",
           "model": "llama-3.1-8b-instant",
           "contextWindow": 131072,
@@ -96,6 +138,13 @@
     {
       "task": "epitaph",
       "chain": [
+        {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": false,
+          "speedClass": "fast"
+        },
         {
           "provider": "groq",
           "model": "llama-3.1-8b-instant",
@@ -123,6 +172,20 @@
       "task": "diagnosis",
       "chain": [
         {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
           "provider": "gemini",
           "model": "gemini-1.5-flash",
           "contextWindow": 1048576,
@@ -141,6 +204,20 @@
     {
       "task": "donor.extract",
       "chain": [
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+          "contextWindow": 32768,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
         {
           "provider": "gemini",
           "model": "gemini-1.5-flash",
@@ -161,6 +238,20 @@
       "task": "skeleton.extract",
       "chain": [
         {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+          "contextWindow": 32768,
+          "jsonMode": true,
+          "speedClass": "standard"
+        },
+        {
           "provider": "gemini",
           "model": "gemini-1.5-flash",
           "contextWindow": 1048576,
@@ -179,6 +270,27 @@
     {
       "task": "fusion.plan",
       "chain": [
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen3-Coder-Next",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+          "contextWindow": 32768,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
         {
           "provider": "gemini",
           "model": "gemini-1.5-pro",
@@ -206,6 +318,27 @@
       "task": "codegen",
       "chain": [
         {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen3-Coder-Next",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+          "contextWindow": 32768,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
           "provider": "gemini",
           "model": "gemini-1.5-pro",
           "contextWindow": 2097152,
@@ -231,6 +364,27 @@
     {
       "task": "repair",
       "chain": [
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen3-Coder-Next",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "huggingface",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "contextWindow": 131072,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
+        {
+          "provider": "huggingface",
+          "model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+          "contextWindow": 32768,
+          "jsonMode": true,
+          "speedClass": "strong"
+        },
         {
           "provider": "gemini",
           "model": "gemini-1.5-pro",

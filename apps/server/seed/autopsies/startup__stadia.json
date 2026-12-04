@@ -1,0 +1,74 @@
+{
+  "repoId": "startup/stadia",
+  "lastCommitSha": "none",
+  "cause": "TheNavy",
+  "contributingFactors": [],
+  "seaMetaphor": "Sunk by the Navy",
+  "evidence": [
+    {
+      "label": "Name",
+      "value": "Google Stadia",
+      "raw": "Google Stadia"
+    },
+    {
+      "label": "Pitch",
+      "value": "Zero-download cloud game streaming platform directly in Chrome.",
+      "raw": "Zero-download cloud game streaming platform directly in Chrome."
+    },
+    {
+      "label": "Years active",
+      "value": "2019-2023",
+      "raw": "2019-2023"
+    },
+    {
+      "label": "Recorded cause",
+      "value": "TheNavy",
+      "raw": "TheNavy"
+    },
+    {
+      "label": "Notes",
+      "value": "Shut down by Google in January 2023 after missing user targets.",
+      "raw": "Shut down by Google in January 2023 after missing user targets."
+    },
+    {
+      "label": "Source 1",
+      "value": "https://en.wikipedia.org/wiki/Google_Stadia",
+      "raw": "https://en.wikipedia.org/wiki/Google_Stadia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Google_Stadia"
+    }
+  ],
+  "dates": {
+    "created": "2019-01-01T00:00:00.000Z",
+    "lastPush": "2023-01-01T00:00:00.000Z",
+    "lastCommit": null,
+    "diedAt": "2023-01-01T00:00:00.000Z"
+  },
+  "confidence": "medium",
+  "hash": "316031469508669b",
+  "traits": {
+    "repoId": "startup/stadia",
+    "hash": "316031469508669b",
+    "trade": "Courier",
+    "outfit": "courier-outfit-01",
+    "rank": "Admiral",
+    "rankDecoration": "rank-admiral",
+    "ageYears": 4,
+    "greyRatio": 0.09,
+    "crewCount": 18,
+    "crewSilhouettes": 3,
+    "cause": "TheNavy",
+    "conditionMesh": "condition-the-navy",
+    "conditionDetails": [
+      "cannonball-wound",
+      "torn-coat"
+    ],
+    "skinTone": 6,
+    "hairStyle": 0,
+    "facialHair": 2,
+    "genderExpression": 0,
+    "eyeColour": 3,
+    "accessory": 3,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.3
+  }
+}

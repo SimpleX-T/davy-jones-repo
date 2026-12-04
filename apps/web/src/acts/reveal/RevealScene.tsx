@@ -1,24 +1,18 @@
-// The creature revealed (lab Req 11): void, one warm spotlight, depth of field on the creature,
-// sutures pulsing #0080cc at 1 Hz as scars at every join, mismatched skin left uncorrected.
-import { Fragment, useEffect, useMemo, type ReactNode } from 'react';
-import type { CreatureData, Organ } from '@djr/shared';
+// Act V Creature Spotlight Showcase: clean full head-to-toe cathedral reveal of our gothic creature
+// illuminated by atmospheric Three.js lighting, dimmed lab backdrop, and floating golden dust motes
+// (no hard-edged geometric cones or discs).
+import { useEffect } from 'react';
+import type { CreatureData } from '@djr/shared';
 import { LIGHT_SCALE } from '@/acts/voyage/VoyageScene';
-import { composeCreature } from '@/scenes/characters/creature';
-import { ORGAN_SEAMS } from '@/scenes/characters/organs';
-import { buildPaperDoll } from '@/scenes/characters/paper-doll';
-import { Suture } from '@/scenes/characters/Suture';
+import { GothicSprite } from '@/scenes/art/GothicSprite';
 import { Motes } from '@/scenes/environments/Motes';
-import { ParallaxLayer } from '@/scenes/environments/ParallaxLayer';
-import type { BoneName } from '@/lib/sprite-manifest';
-import { Puppet } from '@/scenes/puppet/Puppet';
 import type { CameraDirector } from '@/scenes/stage/camera-director';
 import { DirectedCamera } from '@/scenes/stage/DirectedCamera';
 import { useFx } from '@/scenes/stage/fx';
 
-export const REVEAL_SCALE = 1.25;
+export const REVEAL_SCALE = 1.0;
 
 export function RevealScene({
-  creature,
   director,
   reducedMotion,
 }: {
@@ -26,95 +20,76 @@ export function RevealScene({
   director: CameraDirector;
   reducedMotion: boolean;
 }) {
-  const doll = useMemo(() => buildPaperDoll(creature.characterTraits), [creature]);
-  const composition = useMemo(() => {
-    const attached = new Map(
-      creature.donors.map((d) => [d.organ as Organ, buildPaperDoll(d.characterTraits)]),
-    );
-    return composeCreature(new Set(attached.keys()), attached);
-  }, [creature]);
-  const scars = useMemo(() => {
-    const byBone: Partial<Record<BoneName, ReactNode[]>> = {};
-    for (const d of creature.donors) {
-      ORGAN_SEAMS[d.organ as Organ].forEach((seam, i) =>
-        (byBone[seam.bone] ??= []).push(
-          <Suture
-            key={`${d.organ}-${i}`}
-            from={seam.from}
-            to={seam.to}
-            state="resting"
-            renderOrder={450}
-          />,
-        ),
-      );
-    }
-    const out: Partial<Record<BoneName, ReactNode>> = {};
-    for (const [bone, list] of Object.entries(byBone) as [BoneName, ReactNode[]][])
-      out[bone] = <Fragment key={bone}>{list}</Fragment>;
-    return out;
-  }, [creature]);
-
   useEffect(() => {
     const fx = useFx.getState();
     fx.setGrade('reveal');
-    fx.setDof(reducedMotion ? 0 : 0.006, 5.5);
+    fx.setDof(0);
     return () => useFx.getState().setDof(0);
   }, [reducedMotion]);
 
   return (
     <>
-      <color attach="background" args={['#080a10']} />
-      <fogExp2 attach="fog" args={['#080a10', 0.04]} />
+      <color attach="background" args={['#05070e']} />
+      <fogExp2 attach="fog" args={['#05070e', 0.024]} />
+      <ambientLight color="#303d58" intensity={0.5} />
       <DirectedCamera director={director} />
-      {/* One cinematic spotlight; no ambient. */}
+
+      {/* Warm cathedral spotlight from above + electric suture rim */}
       <spotLight
-        position={[0.5, 7, 3]}
-        angle={0.42}
-        penumbra={0.35}
-        color="#fff0d8"
-        intensity={2.0 * LIGHT_SCALE * 2}
-        distance={16}
-        decay={1.1}
+        position={[0.3, 8.5, 3.5]}
+        angle={0.44}
+        penumbra={0.55}
+        color="#fff0d0"
+        intensity={2.4 * LIGHT_SCALE * 2}
+        distance={22}
+        decay={1.0}
       />
-      <ParallaxLayer
-        id="environments/reveal-haze"
-        z={-12}
-        y={-2}
-        size={{ w: 40, h: 14 }}
-        placeholder={{ shape: 'rect', color: '#0c0f18' }}
-        renderOrder={-60}
-      />
-      <ParallaxLayer
-        id="environments/reveal-floor-pool"
-        z={-0.6}
-        y={-0.35}
-        size={{ w: 5, h: 0.6 }}
-        placeholder={{ shape: 'oval', color: '#2a2620' }}
-        renderOrder={-10}
-      />
-      <Puppet
-        doll={doll}
-        look="creature"
-        ghost={{
-          driftFrequency: creature.characterTraits.vertexDriftFrequency,
-          tint: '#c8b8a0',
-          tintStrength: 0.25,
-        }}
-        hidden={composition.hidden}
-        overrides={composition.overrides}
-        extraLayers={composition.extraLayers}
-        boneChildren={scars}
-        scale={REVEAL_SCALE}
+      <pointLight position={[0, 1.5, 1.4]} color="#2eb8ff" intensity={3.5} distance={8} />
+
+      {/* Subtle gothic laboratory cathedral backdrop dimmed behind the spotlight */}
+      <GothicSprite
+        src="/assets/art/lab-bg.webp"
+        width={24}
+        height={13.5}
+        anchor={[0.5, 0.5]}
+        position={[0, 1.4, -7.5]}
+        tint="#283246"
+        opacity={0.45}
+        fog={false}
+        renderOrder={-40}
         reducedMotion={reducedMotion}
-        renderOrderBase={300}
+      />
+
+      {/* Full head-to-toe creature cleanly framed from y=0.12 to y=2.62 (center y=1.37) */}
+      <group position={[0.45, 0.12, 0]} scale={REVEAL_SCALE}>
+        <GothicSprite
+          src="/assets/art/creature-body.png"
+          width={1.32}
+          height={2.52}
+          anchor={[0.5, 0]}
+          breathe
+          renderOrder={300}
+          fog={false}
+          reducedMotion={reducedMotion}
+        />
+      </group>
+
+      <Motes
+        count={160}
+        area={[7.5, 5, 4]}
+        position={[0.4, 1.6, 0]}
+        color="#e2c278"
+        size={0.03}
+        rise={0.045}
+        reducedMotion={reducedMotion}
       />
       <Motes
-        count={120}
-        area={[6, 4, 4]}
-        position={[0, 1.5, 0]}
-        color="#c0b090"
+        count={60}
+        area={[2.8, 3.2, 2]}
+        position={[0.45, 1.4, 0.4]}
+        color="#40c4ff"
         size={0.025}
-        rise={0.03}
+        rise={0.1}
         reducedMotion={reducedMotion}
       />
     </>

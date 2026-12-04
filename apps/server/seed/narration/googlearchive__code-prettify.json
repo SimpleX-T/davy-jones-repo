@@ -1,0 +1,51 @@
+{
+  "repoId": "googlearchive/code-prettify",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — googlearchive/code-prettify just broke the surface.",
+      "evidenceLabels": []
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2011, with grand plans and no lifeboats.",
+      "evidenceLabels": []
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Archived: true (archived Apr 2020).",
+      "evidenceLabels": [
+        "Archived",
+        "Last commit"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Last commit: 2020-04-06.",
+      "evidenceLabels": [
+        "Archived",
+        "Last commit"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Stars: 7,600.",
+      "evidenceLabels": [
+        "Stars"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2020, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Archived",
+        "Last commit"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: Scuttled. Sank their own ship on purpose.",
+      "evidenceLabels": []
+    }
+  ]
+}

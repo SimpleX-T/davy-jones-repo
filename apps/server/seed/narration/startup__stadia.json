@@ -1,0 +1,58 @@
+{
+  "repoId": "startup/stadia",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — startup/stadia just broke the surface.",
+      "evidenceLabels": [
+        "Name"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2019, with grand plans and no lifeboats.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Name: Google Stadia.",
+      "evidenceLabels": [
+        "Name",
+        "Notes"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Pitch: Zero-download cloud game streaming platform directly in Chrome..",
+      "evidenceLabels": [
+        "Pitch",
+        "Notes"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Years active: 2019-2023.",
+      "evidenceLabels": [
+        "Years active",
+        "Notes"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2023, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Years active",
+        "Notes"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: TheNavy. Sunk by the Navy.",
+      "evidenceLabels": [
+        "Recorded cause"
+      ]
+    }
+  ]
+}

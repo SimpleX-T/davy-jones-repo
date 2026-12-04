@@ -30,10 +30,25 @@ export function withTemplate(files: Record<string, string>) {
   for (const [path, code] of Object.entries(files))
     out[path.startsWith('/') ? path : `/${path}`] = { code };
   out['/public/index.html'] ??= { code: INDEX_HTML };
+  const appPath =
+    ['/src/App.tsx', '/src/App.jsx', '/src/App.js', '/App.tsx', '/App.jsx', '/App.js'].find(
+      (p) => p in out,
+    ) ?? null;
+  if (!out['/index.js'] && !out['/src/index.js'] && !out['/src/index.tsx'] && appPath) {
+    const importPath = '.' + appPath.replace(/\.(tsx|jsx|ts|js)$/, '');
+    out['/index.js'] = {
+      code: `import React from 'react';
+import { createRoot } from 'react-dom/client';
+import App from '${importPath}';
+const root = document.getElementById('root');
+if (root) createRoot(root).render(React.createElement(App));
+`,
+    };
+  }
   out['/package.json'] ??= {
     code: JSON.stringify({
-      main: '/index.js',
-      dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0', 'react-scripts': '^5.0.0' },
+      main: out['/index.js'] ? '/index.js' : out['/src/index.tsx'] ? '/src/index.tsx' : '/src/index.js',
+      dependencies: { react: '^18.2.0', 'react-dom': '^18.2.0', 'react-scripts': '^5.0.0' },
     }),
   };
   return out;

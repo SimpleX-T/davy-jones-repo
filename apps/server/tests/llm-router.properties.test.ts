@@ -26,6 +26,7 @@ import {
 const RUNS = { numRuns: 100 };
 const PROVIDERS = CONFIGURABLE_PROVIDERS as readonly RemoteProvider[];
 const KEY_ENV: Record<RemoteProvider, Partial<typeof ALL_KEYS>> = {
+  huggingface: { HUGGINGFACE_API_KEY: 'hf' },
   gemini: { GEMINI_API_KEY: 'g' },
   groq: { GROQ_API_KEY: 'q' },
   cerebras: { CEREBRAS_API_KEY: 'c' },
@@ -235,7 +236,7 @@ describe('LLMRouter properties', () => {
     await fc.assert(
       fc.asyncProperty(
         fc.shuffledSubarray([...PROVIDERS], { minLength: 1 }),
-        fc.array(behaviour, { minLength: 5, maxLength: 5 }),
+        fc.array(behaviour, { minLength: PROVIDERS.length, maxLength: PROVIDERS.length }),
         async (order, behaviours) => {
           const fakes = allFakes('{}');
           const env: Record<string, unknown> = { ...ALL_KEYS };

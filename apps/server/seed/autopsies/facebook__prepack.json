@@ -1,0 +1,71 @@
+{
+  "repoId": "facebook/prepack",
+  "lastCommitSha": "a01d4f88c2b91e04",
+  "hash": "7e4c19a2f0b531d8",
+  "cause": "Scuttled",
+  "contributingFactors": [
+    "AbandonedCrew",
+    "HullRot"
+  ],
+  "seaMetaphor": "Sank their own ship on purpose",
+  "evidence": [
+    {
+      "label": "Archived",
+      "value": "true (archived Jun 2021)",
+      "sourceUrl": "https://github.com/facebook/prepack"
+    },
+    {
+      "label": "Last commit",
+      "value": "2021-06-15",
+      "sourceUrl": "https://github.com/facebook/prepack/commits"
+    },
+    {
+      "label": "Stars",
+      "value": "14,700",
+      "sourceUrl": "https://github.com/facebook/prepack/stargazers"
+    },
+    {
+      "label": "Open issues",
+      "value": "348 open, 72% unanswered",
+      "sourceUrl": "https://github.com/facebook/prepack/issues"
+    },
+    {
+      "label": "Crew",
+      "value": "74 contributors",
+      "sourceUrl": "https://github.com/facebook/prepack/graphs/contributors"
+    }
+  ],
+  "dates": {
+    "created": "2017-04-28T00:00:00.000Z",
+    "lastPush": "2021-06-15T00:00:00.000Z",
+    "lastCommit": "2021-06-15T00:00:00.000Z",
+    "diedAt": "2021-06-15T00:00:00.000Z"
+  },
+  "confidence": "high",
+  "traits": {
+    "repoId": "facebook/prepack",
+    "hash": "7e4c19a2f0b531d8",
+    "trade": "Merchant",
+    "outfit": "merchant-outfit-01",
+    "rank": "Admiral",
+    "rankDecoration": "rank-admiral",
+    "ageYears": 4.1,
+    "greyRatio": 0.1,
+    "crewCount": 74,
+    "crewSilhouettes": 4,
+    "cause": "Scuttled",
+    "conditionMesh": "condition-scuttled",
+    "conditionDetails": [
+      "waterlogged",
+      "wrist-chains"
+    ],
+    "skinTone": 2,
+    "hairStyle": 0,
+    "facialHair": 0,
+    "genderExpression": 0,
+    "eyeColour": 3,
+    "accessory": 5,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.4
+  }
+}

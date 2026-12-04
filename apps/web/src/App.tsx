@@ -1,4 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
+import { CinemaChrome } from '@/components/hud/CinemaChrome';
 import { LoadingScreen } from '@/components/ui/LoadingScreen';
 import { useJourney } from '@/state/journey';
 import { useUrlSync } from '@/state/router';
@@ -41,8 +42,11 @@ export function App() {
   }
 
   return (
-    <Suspense fallback={<LoadingScreen progress={0} label="Raising the curtain…" />}>
-      {act}
-    </Suspense>
+    <>
+      <Suspense fallback={<LoadingScreen progress={0} label="Raising the curtain…" />}>
+        {act}
+      </Suspense>
+      <CinemaChrome />
+    </>
   );
 }

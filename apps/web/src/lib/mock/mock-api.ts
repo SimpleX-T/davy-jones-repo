@@ -137,7 +137,9 @@ export const mockApi: Api = {
   async *stitch(req, signal, lastEventId) {
     const s = session(req.sessionId);
     // Organs donated by someone other than the skeleton are the ones stitched on.
-    const organs = req.donors.filter((d) => d.repoId !== req.skeletonRepo).map((d) => d.organ);
+    const organs = (req.donors ?? [])
+      .filter((d) => d.repoId !== req.skeletonRepo)
+      .map((d) => d.organ);
     s.attachments = organs;
     if (!s.replay.length)
       s.replay = stitchScript(req.sessionId, FIXTURE_CREATURE_ID, organs, s.donors);

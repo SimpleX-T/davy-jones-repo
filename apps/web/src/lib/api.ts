@@ -1,12 +1,15 @@
 // Typed API client. Every response is validated against the @djr/shared schemas.
-// Until the server endpoints exist, VITE_MOCK_API (default on) serves the fixtures in ./mock
-// through the same interface, including SSE streams with realistic pacing.
+// Defaults to the real Fastify server (/api/* proxied in dev, VITE_API_URL in production).
+// Set VITE_MOCK_API=true for offline/mocked E2E test runs.
 import {
   AwakeningEventSchema,
   CreatureDataSchema,
   DiagnosisSchema,
   DonorAssignmentSchema,
+  FleetResponseSchema,
+  mapTraitsFromAutopsy,
   NarrationEventSchema,
+  NotDeadSchema,
   OrganSchema,
   StitchEventSchema,
   AutopsySchema,
@@ -18,6 +21,7 @@ import {
   type Diagnosis,
   type DonorAssignment,
   type ErrorBundlePost,
+  type FleetResponse,
   type NarrationEvent,
   type NarrationRequest,
   type Organ,
@@ -31,7 +35,7 @@ import { parseSSE } from './sse';
 
 const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '';
 
-export const USE_MOCKS = import.meta.env.VITE_MOCK_API !== 'false';
+export const USE_MOCKS = import.meta.env.VITE_MOCK_API === 'true';
 
 export function apiUrl(path: string): string {
   return `${API_BASE}${path}`;
@@ -117,6 +121,33 @@ async function* postStream<T>(
 
 // ─── Contracts ───────────────────────────────────────────────────────────────
 
+export const ShowcaseItemSchema = z.object({
+  owner: z.string(),
+  repo: z.string(),
+  title: z.string().optional(),
+  tagline: z.string().optional(),
+  kind: z.enum(['wreck', 'startup']).optional(),
+  language: z.string().optional(),
+  stars: z.number().optional(),
+  years: z.string().optional(),
+  cause: z.string().optional(),
+  seaMetaphor: z.string().optional(),
+});
+export type ShowcaseItem = z.infer<typeof ShowcaseItemSchema>;
+
+export const AuthMeSchema = z.object({
+  authenticated: z.boolean(),
+  oauthConfigured: z.boolean().default(false),
+  user: z
+    .object({
+      login: z.string(),
+      avatarUrl: z.string(),
+      scopes: z.array(z.string()),
+    })
+    .nullable(),
+});
+export type AuthMe = z.infer<typeof AuthMeSchema>;
+
 export type WreckResult =
   | {
       kind: 'dead';
@@ -127,18 +158,19 @@ export type WreckResult =
     }
   | { kind: 'not-dead'; message: string };
 
-const WreckOkSchema = z.object({
+const WrappedWreckSchema = z.object({
   autopsy: AutopsySchema,
-  traits: CharacterTraitsSchema.nullable(),
-  isDead: z.boolean().optional(),
+  traits: CharacterTraitsSchema.nullable().optional(),
   audioPath: z.string().optional(),
   owned: z.boolean().optional(),
 });
 
-/**
- * GET /api/session/:id (lab design § Resumable Routes; the sessions table). Donors may arrive
- * as the stored Record<Organ, DonorAssignment> or as an array; both normalise to an array.
- */
+const DirectExtrasSchema = z.object({
+  traits: CharacterTraitsSchema.nullable().optional(),
+  audioPath: z.string().optional(),
+  owned: z.boolean().optional(),
+});
+
 export const LabSessionSchema = z.object({
   sessionId: z.string(),
   autopsy: AutopsySchema.optional(),
@@ -150,11 +182,6 @@ export const LabSessionSchema = z.object({
 });
 export type LabSession = z.output<typeof LabSessionSchema>;
 
-/**
- * POST /api/stitch takes the shared StitchRequest (exactly 7 donors). The lab knows only
- * DonorAssignments, so organs the skeleton already has are "donated" by the skeleton itself
- * (distance 0) and embeddings are left for the server to fill from its pool (Implementation notes).
- */
 export function buildStitchRequest(
   sessionId: string,
   skeletonRepo: string,
@@ -193,7 +220,6 @@ export interface PushRequest {
   isPrivate: boolean;
 }
 
-// ─── Put to rest (lab design § POST /api/rest/*) ─────────────────────────────
 export const BuryResultSchema = z.object({
   success: z.literal(true),
   commitSha: z.string(),
@@ -210,10 +236,6 @@ export interface RestRequest {
   repoId: string;
 }
 
-/**
- * Where the client re-runs GitHub OAuth with an extra scope (burn needs `delete_repo`). The auth
- * routes are the server session's; this path is an assumed contract (see Implementation notes).
- */
 export function oauthUpgradeUrl(scope: string, returnTo: string): string {
   return apiUrl(
     `/api/auth/github?scope=${encodeURIComponent(scope)}&returnTo=${encodeURIComponent(returnTo)}`,
@@ -221,7 +243,12 @@ export function oauthUpgradeUrl(scope: string, returnTo: string): string {
 }
 
 export interface Api {
-  showcase(): Promise<{ owner: string; repo: string }[]>;
+  showcase(): Promise<ShowcaseItem[]>;
+  showcaseStartups?(): Promise<ShowcaseItem[]>;
+  authMe?(): Promise<AuthMe>;
+  authLogout?(): Promise<void>;
+  fleet?(username: string): Promise<FleetResponse>;
+  fleetMe?(): Promise<FleetResponse>;
   wreck(owner: string, repo: string): Promise<WreckResult>;
   narration(req: NarrationRequest, signal?: AbortSignal): AsyncIterable<NarrationEvent>;
   diagnosis(req: { sessionId: string; repoId: string; lastCommitSha: string }): Promise<Diagnosis>;
@@ -242,35 +269,81 @@ export interface Api {
   creatureZip(creatureId: string): Promise<Blob>;
   push(creatureId: string, req: PushRequest): Promise<{ repoUrl: string }>;
   bury(req: RestRequest): Promise<BuryResult>;
-  /** 422 when the typed name does not match; 401 `{ requiresScope }` when the token lacks delete_repo. */
   burn(req: RestRequest & { typedConfirmation: string }): Promise<{ success: true }>;
   wreath(req: RestRequest): Promise<WreathResult>;
 }
 
 const realApi: Api = {
-  showcase: () =>
-    request('/api/showcase/wrecks', z.array(z.object({ owner: z.string(), repo: z.string() }))),
+  showcase: () => request('/api/showcase/wrecks', z.array(ShowcaseItemSchema)),
+  showcaseStartups: () => request('/api/showcase/startups', z.array(ShowcaseItemSchema)),
+  authMe: () => request('/api/auth/me', AuthMeSchema),
+  async authLogout() {
+    await fetch(apiUrl('/api/auth/logout'), { method: 'POST', credentials: 'include' });
+  },
+  fleet: (username) =>
+    request(`/api/fleet/${encodeURIComponent(username)}`, FleetResponseSchema),
+  fleetMe: () => request('/api/fleet/me', FleetResponseSchema),
 
   async wreck(owner, repo) {
+    const path =
+      owner === 'startup'
+        ? `/api/wreck/startup/${encodeURIComponent(repo)}`
+        : `/api/wreck/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
     try {
-      const r = await request(
-        `/api/wreck/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
-        WreckOkSchema,
-      );
+      const res = await fetch(apiUrl(path), { credentials: 'include' });
+      const body: unknown = await res.json().catch(() => null);
+      if (!res.ok) {
+        const b = (body ?? {}) as { error?: string; message?: string };
+        if (b.error === 'NOT_DEAD') {
+          return {
+            kind: 'not-dead',
+            message:
+              b.message ??
+              'That ship is still sailing. I deal in wrecks, not the living. Bring me something dead.',
+          };
+        }
+        throw new ApiError(
+          res.status,
+          b.error ?? `HTTP_${res.status}`,
+          b.message ?? `GET ${path} → ${res.status}`,
+          body,
+        );
+      }
+
+      // Handle NotDead response from server's WreckService
+      const notDead = NotDeadSchema.safeParse(body);
+      if (notDead.success) {
+        return {
+          kind: 'not-dead',
+          message: `That ship is still sailing! ${notDead.data.repoId} was pushed recently. I deal in wrecks, not the living — bring me something dead.`,
+        };
+      }
+
+      // Handle wrapped { autopsy, traits, owned }
+      const wrapped = WrappedWreckSchema.safeParse(body);
+      if (wrapped.success) {
+        return {
+          kind: 'dead',
+          autopsy: wrapped.data.autopsy,
+          traits: wrapped.data.traits ?? mapTraitsFromAutopsy({ autopsy: wrapped.data.autopsy }),
+          audioPath: wrapped.data.audioPath,
+          owned: wrapped.data.owned,
+        };
+      }
+
+      // Handle bare Autopsy (+ optional traits/owned)
+      const autopsy = AutopsySchema.parse(body);
+      const extras = DirectExtrasSchema.safeParse(body);
       return {
         kind: 'dead',
-        autopsy: r.autopsy,
-        traits: r.traits,
-        audioPath: r.audioPath,
-        owned: r.owned,
+        autopsy,
+        traits: (extras.success ? extras.data.traits : null) ?? mapTraitsFromAutopsy({ autopsy }),
+        audioPath: extras.success ? extras.data.audioPath : undefined,
+        owned: extras.success ? extras.data.owned : undefined,
       };
     } catch (err) {
       if (err instanceof ApiError && err.code === 'NOT_DEAD')
         return { kind: 'not-dead', message: err.message };
-      if (err instanceof ApiError && err.code === 'PARTIAL') {
-        const p = WreckOkSchema.safeParse(err.body);
-        if (p.success) return { kind: 'dead', autopsy: p.data.autopsy, traits: null };
-      }
       throw err;
     }
   },
@@ -288,7 +361,7 @@ const realApi: Api = {
 
   async reroll(sessionId, organ) {
     try {
-      const r = await request('/api/stitch/reroll', z.object({ donor: DonorAssignmentSchema }), {
+      const r = await request('/api/lab/reroll', z.object({ donor: DonorAssignmentSchema }), {
         method: 'POST',
         body: JSON.stringify({ sessionId, organ }),
       });
@@ -350,7 +423,6 @@ const realApi: Api = {
       method: 'POST',
       body: JSON.stringify(req),
     });
-    // The server returns paths; the card and share page live on the API origin.
     return { cardUrl: apiUrl(r.cardUrl), shareUrl: apiUrl(r.shareUrl) };
   },
 };

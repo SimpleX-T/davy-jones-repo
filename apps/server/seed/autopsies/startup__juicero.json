@@ -1,0 +1,74 @@
+{
+  "repoId": "startup/juicero",
+  "lastCommitSha": "none",
+  "cause": "Storm",
+  "contributingFactors": [],
+  "seaMetaphor": "Sunk in a storm before landfall",
+  "evidence": [
+    {
+      "label": "Name",
+      "value": "Juicero",
+      "raw": "Juicero"
+    },
+    {
+      "label": "Pitch",
+      "value": "IoT Wi-Fi-connected cold-press juicer using QR-verified subscription produce packs.",
+      "raw": "IoT Wi-Fi-connected cold-press juicer using QR-verified subscription produce packs."
+    },
+    {
+      "label": "Years active",
+      "value": "2013-2017",
+      "raw": "2013-2017"
+    },
+    {
+      "label": "Recorded cause",
+      "value": "Storm",
+      "raw": "Storm"
+    },
+    {
+      "label": "Notes",
+      "value": "Ran out of funding after reporters squeezed the bags by hand.",
+      "raw": "Ran out of funding after reporters squeezed the bags by hand."
+    },
+    {
+      "label": "Source 1",
+      "value": "https://en.wikipedia.org/wiki/Juicero",
+      "raw": "https://en.wikipedia.org/wiki/Juicero",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Juicero"
+    }
+  ],
+  "dates": {
+    "created": "2013-01-01T00:00:00.000Z",
+    "lastPush": "2017-01-01T00:00:00.000Z",
+    "lastCommit": null,
+    "diedAt": "2017-01-01T00:00:00.000Z"
+  },
+  "confidence": "medium",
+  "hash": "4cb0da2b8fc9c176",
+  "traits": {
+    "repoId": "startup/juicero",
+    "hash": "4cb0da2b8fc9c176",
+    "trade": "ShipsEngineer",
+    "outfit": "ships-engineer-outfit-01",
+    "rank": "Commodore",
+    "rankDecoration": "rank-commodore",
+    "ageYears": 4,
+    "greyRatio": 0.09,
+    "crewCount": 18,
+    "crewSilhouettes": 3,
+    "cause": "Storm",
+    "conditionMesh": "condition-storm",
+    "conditionDetails": [
+      "lashing-wounds",
+      "mast-splinter"
+    ],
+    "skinTone": 3,
+    "hairStyle": 3,
+    "facialHair": 0,
+    "genderExpression": 1,
+    "eyeColour": 0,
+    "accessory": 2,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.6
+  }
+}

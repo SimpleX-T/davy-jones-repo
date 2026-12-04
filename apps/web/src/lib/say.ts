@@ -1,7 +1,7 @@
-// One-off spoken lines (captain or creature) outside a narration stream: lab dialogue, failure
-// lines, awakening narration. Lines queue so they never talk over each other; subtitles always
-// show; the jaw follows a text-timed driver.
+// One-off spoken lines (captain or creature) outside a narration stream.
+// Auto-ducks the procedural soundscape while speaking and respects the voice mute setting.
 import { sentenceDuration, TextTimedJaw } from '@/scenes/characters/lip-sync';
+import { soundscape, useAudio } from '@/lib/audio';
 import { tts, type VoiceId } from '@/lib/tts-web-speech';
 import { useNarration } from '@/state/narration';
 import { useSettings } from '@/state/settings';
@@ -21,10 +21,13 @@ export function say(text: string, speaker: VoiceId = 'captain'): Promise<void> {
     const line = { text, evidenceLabels: [] };
     useNarration.setState({ lines: [line], current: 0, status: 'speaking', speaker, error: null });
     lineJaw[speaker].start(text);
-    const handle = tts.say(text, speaker, { muted: !useSettings.getState().audio });
+    soundscape.setDucked(true);
+    const muted = !useSettings.getState().audio || useAudio.getState().voiceMuted;
+    const handle = tts.say(text, speaker, { muted });
     const readable = new Promise((r) => setTimeout(r, sentenceDuration(text) * 1000));
     await Promise.all([handle.done, readable]);
     lineJaw[speaker].stop();
+    soundscape.setDucked(false);
     if (gen !== generation) return;
     useNarration.setState((s) =>
       s.lines[0] === line ? { lines: [], current: -1, status: 'done' } : s,
@@ -34,12 +37,11 @@ export function say(text: string, speaker: VoiceId = 'captain'): Promise<void> {
   return queue;
 }
 
-/** Drop queued lines and silence the current one (leaving an act). */
 export function hush(): void {
   generation++;
   tts.stop();
   lineJaw.captain.stop();
   lineJaw.creature.stop();
+  soundscape.setDucked(false);
   useNarration.getState().reset();
-  queue = Promise.resolve();
 }

@@ -1,0 +1,74 @@
+{
+  "repoId": "startup/pebble",
+  "lastCommitSha": "none",
+  "cause": "TheNavy",
+  "contributingFactors": [],
+  "seaMetaphor": "Sunk by the Navy",
+  "evidence": [
+    {
+      "label": "Name",
+      "value": "Pebble",
+      "raw": "Pebble"
+    },
+    {
+      "label": "Pitch",
+      "value": "Open-SDK e-paper smartwatch with week-long battery and developer watchface store.",
+      "raw": "Open-SDK e-paper smartwatch with week-long battery and developer watchface store."
+    },
+    {
+      "label": "Years active",
+      "value": "2012-2016",
+      "raw": "2012-2016"
+    },
+    {
+      "label": "Recorded cause",
+      "value": "TheNavy",
+      "raw": "TheNavy"
+    },
+    {
+      "label": "Notes",
+      "value": "Shut down after Fitbit acquisition absorbed the hardware line.",
+      "raw": "Shut down after Fitbit acquisition absorbed the hardware line."
+    },
+    {
+      "label": "Source 1",
+      "value": "https://en.wikipedia.org/wiki/Pebble_(watch)",
+      "raw": "https://en.wikipedia.org/wiki/Pebble_(watch)",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pebble_(watch)"
+    }
+  ],
+  "dates": {
+    "created": "2012-01-01T00:00:00.000Z",
+    "lastPush": "2016-01-01T00:00:00.000Z",
+    "lastCommit": null,
+    "diedAt": "2016-01-01T00:00:00.000Z"
+  },
+  "confidence": "medium",
+  "hash": "d8562f5a75d739cd",
+  "traits": {
+    "repoId": "startup/pebble",
+    "hash": "d8562f5a75d739cd",
+    "trade": "ShipsEngineer",
+    "outfit": "ships-engineer-outfit-01",
+    "rank": "Admiral",
+    "rankDecoration": "rank-admiral",
+    "ageYears": 4,
+    "greyRatio": 0.09,
+    "crewCount": 18,
+    "crewSilhouettes": 3,
+    "cause": "TheNavy",
+    "conditionMesh": "condition-the-navy",
+    "conditionDetails": [
+      "cannonball-wound",
+      "torn-coat"
+    ],
+    "skinTone": 2,
+    "hairStyle": 1,
+    "facialHair": 2,
+    "genderExpression": 1,
+    "eyeColour": 4,
+    "accessory": 3,
+    "isGhost": true,
+    "vertexDriftFrequency": 0.3
+  }
+}

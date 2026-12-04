@@ -96,7 +96,30 @@ export default function Reveal() {
             <RevealScene creature={creature} director={director} reducedMotion={reducedMotion} />
           </StageCanvas>
           <Letterbox visible={stage === 'orbit'} />
-          {stage === 'orbit' && <SkipButton onSkip={finishOrbit} label="Skip orbit" />}
+          {stage === 'orbit' && (
+            <>
+              <SkipButton onSkip={finishOrbit} label="Skip orbit" />
+              <div className="reveal-placard">
+                <span className="reveal-placard__kicker">
+                  RESURRECTED FROM {creature.autopsy.repoId.toUpperCase()} · {creature.donors.length} DONOR ORGANS
+                </span>
+                <h2 className="reveal-placard__title">
+                  {creature.fusionPlan.creatureConcept.split(':')[0]}
+                </h2>
+                <p className="reveal-placard__desc">{creature.fusionPlan.creatureConcept}</p>
+                <div className="reveal-placard__donors">
+                  {creature.donors.map((d) => (
+                    <span key={d.organ} className="reveal-donor-chip">
+                      <strong>{d.organ}</strong> · {d.repoId}
+                    </span>
+                  ))}
+                </div>
+                <button type="button" className="btn btn--gold" onClick={finishOrbit}>
+                  Open the Velvet Curtain — Inspect Code &amp; Live App →
+                </button>
+              </div>
+            </>
+          )}
         </>
       )}
       {stage === 'project' && (

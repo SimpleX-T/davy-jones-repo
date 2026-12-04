@@ -1,0 +1,53 @@
+{
+  "repoId": "atom/atom",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — atom/atom just broke the surface.",
+      "evidenceLabels": []
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2012, with grand plans and no lifeboats.",
+      "evidenceLabels": [
+        "Last commit"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Archived: true (sunset Dec 2022).",
+      "evidenceLabels": [
+        "Archived",
+        "Last commit"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Last commit: 2022-12-15.",
+      "evidenceLabels": [
+        "Archived",
+        "Last commit"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Stars: 60,400.",
+      "evidenceLabels": [
+        "Stars"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2022, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Archived",
+        "Last commit"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: Scuttled. Sank their own ship on purpose.",
+      "evidenceLabels": []
+    }
+  ]
+}

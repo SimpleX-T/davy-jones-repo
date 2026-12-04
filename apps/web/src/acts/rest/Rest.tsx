@@ -26,8 +26,17 @@ const NO_HIGHLIGHTS: ReadonlySet<string> = new Set();
 const BURN_TO_BLACK_MS = 8000;
 
 function reason(err: unknown): string {
-  if (err instanceof ApiError) return err.message;
-  return err instanceof Error ? err.message : 'The sea would not take it.';
+  const raw =
+    err instanceof ApiError
+      ? err.message
+      : err instanceof Error
+        ? err.message
+        : 'The sea would not take it.';
+  // Never leak raw JSON validation arrays into the in-world dialogue.
+  if (raw.trim().startsWith('[') || raw.trim().startsWith('{')) {
+    return 'The harbor ledger refused that charter. Try again in a moment.';
+  }
+  return raw;
 }
 
 export default function Rest() {
@@ -35,7 +44,7 @@ export default function Rest() {
   const dispatch = journey.dispatch;
   const wreck = currentWreck(journey);
   const repoId = wreck ? `${wreck.owner}/${wreck.repo}` : '';
-  const sessionId = journey.sessionId ?? journey.lab.sessionId ?? 'voyage';
+  const sessionId = journey.sessionId || journey.lab.sessionId || 'voyage';
   const owned = !!wreck?.owned;
   const reducedMotion = useReducedMotion();
   const tier = useQuality();

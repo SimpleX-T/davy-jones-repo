@@ -1,0 +1,56 @@
+{
+  "repoId": "startup/juicero",
+  "lines": [
+    {
+      "index": 0,
+      "text": "Look alive, sailor — startup/juicero just broke the surface.",
+      "evidenceLabels": [
+        "Name",
+        "Pitch"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "Launched from port in 2013, with grand plans and no lifeboats.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 2,
+      "text": "The ledger reads Name: Juicero.",
+      "evidenceLabels": [
+        "Name",
+        "Pitch"
+      ]
+    },
+    {
+      "index": 3,
+      "text": "The ledger reads Pitch: IoT Wi-Fi-connected cold-press juicer using QR-verified subscription produce packs..",
+      "evidenceLabels": [
+        "Pitch"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "The ledger reads Years active: 2013-2017.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 5,
+      "text": "By 2017, the lantern went dark and the sea claimed the hull.",
+      "evidenceLabels": [
+        "Years active"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Verdict: Storm. Sunk in a storm before landfall.",
+      "evidenceLabels": [
+        "Recorded cause"
+      ]
+    }
+  ]
+}

@@ -1,15 +1,12 @@
-// A donor on its slab (lab Req 4, 5): ghost donor lying down, a toe tag with repo, year, language
-// and organ, a hover/focus tooltip (semantic distance %, license), a reroll die, and the
-// harvested state once its organ is stitched on. Reroll slides the donor out and the new one in.
-import { useEffect, useMemo, useRef, useState } from 'react';
+// Donor on its side slab (Act III): spectral gothic mariner silhouette lying on cold steel,
+// weathered parchment toe-tag with drag-to-attach + one-click Stitch + Reroll controls.
+import { useEffect, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import gsap from 'gsap';
 import type { Group } from 'three';
 import type { DonorAssignment, Organ } from '@djr/shared';
-import { ORGAN_COLOURS, ORGAN_GLYPH, ORGAN_PARTS } from '@/scenes/characters/organs';
-import { buildPaperDoll, simplifyDoll } from '@/scenes/characters/paper-doll';
-import { Puppet } from '@/scenes/puppet/Puppet';
-import { SpritePart } from '@/scenes/puppet/SpritePart';
+import { GothicSprite } from '@/scenes/art/GothicSprite';
+import { ORGAN_COLOURS, ORGAN_GLYPH } from '@/scenes/characters/organs';
 
 export const SLAB_SCALE = 0.82;
 
@@ -18,12 +15,10 @@ export interface DonorSlabProps {
   donor: DonorAssignment;
   position: [number, number, number];
   isAttached: boolean;
-  /** Its organ is in the user's hand right now. */
   isDragging: boolean;
   noAlternatives: boolean;
   rerolling: boolean;
   interactive: boolean;
-  /** Hide the DOM toe tag (during the stitch cinematic). */
   showTag: boolean;
   reducedMotion: boolean;
   onReroll: () => Promise<void>;
@@ -48,18 +43,13 @@ export function DonorSlab({
 }: DonorSlabProps) {
   const body = useRef<Group>(null);
   const [hover, setHover] = useState(false);
-  const doll = useMemo(
-    () => simplifyDoll(buildPaperDoll(donor.characterTraits), ['outfit', 'hair', 'face']),
-    [donor],
-  );
 
   const currentRepo = useRef(donor.repoId);
-  // Slide the new donor in whenever the donor changes (Req 5.4).
   useEffect(() => {
     currentRepo.current = donor.repoId;
     const g = body.current;
     if (!g || reducedMotion) return;
-    const tw = gsap.fromTo(g.position, { x: 3 }, { x: 0, duration: 0.45, ease: 'power2.out' });
+    const tw = gsap.fromTo(g.position, { x: 2.4 }, { x: 0, duration: 0.45, ease: 'power2.out' });
     return () => {
       tw.kill();
     };
@@ -67,51 +57,54 @@ export function DonorSlab({
 
   const reroll = async () => {
     const g = body.current;
-    if (g && !reducedMotion) await gsap.to(g.position, { x: -3, duration: 0.3, ease: 'power2.in' });
+    if (g && !reducedMotion) await gsap.to(g.position, { x: -2.4, duration: 0.28, ease: 'power2.in' });
     const before = currentRepo.current;
     await onReroll();
     if (!g) return;
     if (reducedMotion) g.position.x = 0;
-    // No new donor (409 or error): bring the same one back.
     else if (currentRepo.current === before)
-      gsap.to(g.position, { x: 0, duration: 0.35, ease: 'power2.out' });
+      gsap.to(g.position, { x: 0, duration: 0.32, ease: 'power2.out' });
   };
 
   const distance = Math.round(donor.semanticDistance * 100);
-  const hidden = isDragging ? ORGAN_PARTS[organ] : [];
+  const ghostArt =
+    parseInt(donor.characterTraits.hash.slice(0, 2), 16) % 2 === 0
+      ? '/assets/art/voyager-ghost-1.png'
+      : '/assets/art/voyager-ghost-2.png';
 
   return (
     <group position={position}>
-      <SpritePart
-        id="props/lab-donor-slab"
-        size={{ w: 2.3, h: 0.3 }}
-        anchor={{ x: 0.5, y: 0 }}
-        placeholder={{
-          shape: 'rect',
-          color: isAttached ? '#1e1b22' : hover ? '#4a4458' : '#34303c',
-        }}
-        renderOrder={40}
-      />
-      {!isAttached && (
+      {/* Cold surgical steel slab edge */}
+      <mesh position={[0, -0.06, -0.04]} renderOrder={40}>
+        <planeGeometry args={[2.35, 0.22]} />
+        <meshBasicMaterial
+          color={isAttached ? '#181a24' : hover ? '#354860' : '#232938'}
+          transparent
+          opacity={0.9}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {!isAttached && !isDragging && (
         <group ref={body}>
-          <Puppet
-            doll={doll}
-            look="ghost"
+          <GothicSprite
+            src={ghostArt}
+            width={0.95}
+            height={1.85}
+            anchor={[0.5, 0.5]}
+            position={[0, 0.36, 0.02]}
+            rotation={-Math.PI / 2}
             ghost={{
               driftFrequency: donor.characterTraits.vertexDriftFrequency,
-              rimIntensity: hover ? 0.75 : 0.3,
+              opacity: hover ? 0.92 : 0.72,
+              rimIntensity: hover ? 0.85 : 0.45,
+              tint: hover ? '#78e6ff' : '#6cb4b0',
             }}
-            hidden={hidden}
-            position={[-0.8, 0.06, 0.02]}
-            rotation={-Math.PI / 2}
-            scale={SLAB_SCALE}
-            idle={false}
+            renderOrder={60}
             reducedMotion={reducedMotion}
-            renderOrderBase={60}
           />
-          {/* Grab area over the whole donor. */}
           <mesh
-            position={[0, 0.2, 0.1]}
+            position={[0, 0.32, 0.1]}
             visible={false}
             onPointerOver={() => interactive && setHover(true)}
             onPointerOut={() => setHover(false)}
@@ -121,12 +114,13 @@ export function DonorSlab({
               onDragStart(e.nativeEvent);
             }}
           >
-            <planeGeometry args={[2.1, 0.7]} />
+            <planeGeometry args={[2.2, 0.85]} />
           </mesh>
         </group>
       )}
+
       {showTag && (
-        <Html position={[0, 0, 0.1]} zIndexRange={[30, 20]} style={{ pointerEvents: 'auto' }}>
+        <Html position={[0, -0.1, 0.12]} zIndexRange={[30, 20]} style={{ pointerEvents: 'auto' }}>
           <div
             className={`toe-tag${isAttached ? ' toe-tag--harvested' : ''}${hover ? ' toe-tag--focus' : ''}`}
             data-testid="toe-tag"
@@ -134,11 +128,27 @@ export function DonorSlab({
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
           >
-            <span className="toe-tag__organ" style={{ color: ORGAN_COLOURS[organ] }}>
-              {ORGAN_GLYPH[organ]} {organ}
-            </span>
+            <div className="toe-tag__top">
+              <span className="toe-tag__organ" style={{ color: ORGAN_COLOURS[organ] }}>
+                {ORGAN_GLYPH[organ]} {organ}
+              </span>
+              {!isAttached && (
+                <button
+                  type="button"
+                  className="toe-tag__reroll"
+                  disabled={!interactive || noAlternatives || rerolling}
+                  onClick={() => void reroll()}
+                  title={noAlternatives ? 'No other donors' : `Reroll ${organ} donor`}
+                  aria-label={
+                    noAlternatives ? `No alternatives for ${organ}` : `Reroll the ${organ} donor`
+                  }
+                >
+                  {noAlternatives ? '—' : rerolling ? '…' : '⚄'}
+                </button>
+              )}
+            </div>
             {isAttached ? (
-              <strong className="toe-tag__harvested">Harvested</strong>
+              <strong className="toe-tag__harvested">✓ Harvested</strong>
             ) : (
               <>
                 <button
@@ -153,22 +163,19 @@ export function DonorSlab({
                   {donor.repoId}
                 </button>
                 <span className="toe-tag__meta">
-                  {donor.lastCommitYear} · {donor.primaryLanguage}
+                  {donor.lastCommitYear} · {donor.primaryLanguage} · {distance}% alien
                 </span>
                 <button
                   type="button"
-                  className="toe-tag__reroll"
-                  disabled={!interactive || noAlternatives || rerolling}
-                  onClick={() => void reroll()}
-                  aria-label={
-                    noAlternatives ? `No alternatives for ${organ}` : `Reroll the ${organ} donor`
-                  }
+                  className="toe-tag__attach"
+                  disabled={!interactive}
+                  onClick={onKeyboardAttach}
                 >
-                  {noAlternatives ? 'No alternatives' : rerolling ? '…' : '⚄'}
+                  Stitch {organ} →
                 </button>
                 {hover && (
                   <span className="toe-tag__tip" role="tooltip">
-                    {distance}% dissimilar · {donor.spdxLicense}
+                    {distance}% dissimilar · {donor.spdxLicense} · Drag or click Stitch
                   </span>
                 )}
               </>

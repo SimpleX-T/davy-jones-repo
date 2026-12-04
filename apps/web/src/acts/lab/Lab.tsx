@@ -12,6 +12,7 @@ import {
   type StitchRequest,
 } from '@djr/shared';
 import { api, buildStitchRequest } from '@/lib/api';
+import { soundscape } from '@/lib/audio';
 import { hush, say } from '@/lib/say';
 import { ChoicePrompt } from '@/components/hud/ChoicePrompt';
 import { SkipButton } from '@/components/hud/SkipButton';
@@ -63,7 +64,7 @@ export default function Lab() {
   const [phase, setPhase] = useState<LabPhase>('loading');
   const [loadError, setLoadError] = useState<string | null>(null);
   const [traits, setTraits] = useState<CharacterTraits | null>(null);
-  const [panelExpanded, setPanelExpanded] = useState(true);
+  const [panelExpanded, setPanelExpanded] = useState(false);
   const [exhausted, setExhausted] = useState<ReadonlySet<Organ>>(new Set());
   const [rerolling, setRerolling] = useState<Organ | null>(null);
   const [keyboardAttach, setKeyboardAttach] = useState<{ organ: Organ; nonce: number } | null>(
@@ -195,6 +196,7 @@ export default function Lab() {
       dispatch({ type: 'ORGAN_ATTACHED', organ });
       setSparks((s) => ({ ...s, [organ]: (s[organ] ?? 0) + 1 }));
       cinematic.stitch();
+      soundscape.playSpark();
     },
     [dispatch],
   );
@@ -233,6 +235,7 @@ export default function Lab() {
     if (!sessionId || !wreck?.autopsy || !allAttached) return;
     setPhase('stitching');
     setPanelExpanded(false);
+    soundscape.playLeverPull();
     setTimeout(
       () => {
         cinematic.leverPull();
@@ -379,6 +382,28 @@ export default function Lab() {
             setPhase('diagnosis');
           }}
         />
+      )}
+
+      {interactive && slabOrgans.length > 0 && (
+        <div className="lab-hud-bar" role="status" aria-live="polite">
+          <span className="lab-hud-bar__step">
+            Organs Stitched: <strong>{lab.attachedOrgans.length}</strong> / {slabOrgans.length}
+          </span>
+          {!allAttached ? (
+            <span className="lab-hud-bar__hint">
+              Drag donor limbs onto the body or click <strong>Stitch</strong> on any toe tag
+            </span>
+          ) : (
+            <button
+              type="button"
+              className="btn btn--lever"
+              onClick={onPull}
+              data-testid="pull-lever-cta"
+            >
+              ⚡ Pull the Breaker Lever
+            </button>
+          )}
+        </div>
       )}
 
       {shownPhase === 'stitching' && (

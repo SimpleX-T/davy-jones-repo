@@ -4,6 +4,7 @@ import { cerebras } from './cerebras';
 import { custom } from './custom';
 import { gemini } from './gemini';
 import { groq } from './groq';
+import { huggingface } from './huggingface';
 import { openrouter } from './openrouter';
 import type { ProviderModule } from './openai-compatible';
 
@@ -12,6 +13,7 @@ export type { Connection, EmbedResponse, ProviderModule } from './openai-compati
 export type RemoteProvider = Exclude<ProviderName, 'local'>;
 
 export const DEFAULT_PROVIDERS: Record<RemoteProvider, ProviderModule> = {
+  huggingface,
   gemini,
   groq,
   cerebras,
@@ -23,6 +25,8 @@ export const DEFAULT_PROVIDERS: Record<RemoteProvider, ProviderModule> = {
 export function resolveProviderConfigs(
   env: Pick<
     Env,
+    | 'HUGGINGFACE_API_KEY'
+    | 'HF_TOKEN'
     | 'GEMINI_API_KEY'
     | 'GROQ_API_KEY'
     | 'CEREBRAS_API_KEY'
@@ -33,6 +37,7 @@ export function resolveProviderConfigs(
   modules: Record<RemoteProvider, ProviderModule> = DEFAULT_PROVIDERS,
 ): Map<RemoteProvider, ProviderConfig> {
   const keyed: [RemoteProvider, string | undefined, string | null][] = [
+    ['huggingface', env.HUGGINGFACE_API_KEY ?? env.HF_TOKEN, modules.huggingface.defaultBaseUrl],
     ['gemini', env.GEMINI_API_KEY, modules.gemini.defaultBaseUrl],
     ['groq', env.GROQ_API_KEY, modules.groq.defaultBaseUrl],
     ['cerebras', env.CEREBRAS_API_KEY, modules.cerebras.defaultBaseUrl],
