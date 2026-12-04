@@ -9,6 +9,7 @@ export default defineConfig({
   platform: 'node',
   target: 'node22',
   bundle: true,
+  external: ['sharp'],
   noExternal: [/^@djr\//],
   sourcemap: true,
   clean: true,
