@@ -164,6 +164,7 @@ export const awakenRoutes: FastifyPluginAsync<{
     let runtime: 'sandpack' | 'webcontainers' = 'sandpack';
     let concept = 'Resurrected software creature';
     let fileSet: Record<string, string> = {};
+    let storedArray: Array<{ path: string; content: string; [k: string]: unknown }> | null = null;
     let isDbCreature = false;
 
     const row = selCreature.get(creatureId);
@@ -172,7 +173,17 @@ export const awakenRoutes: FastifyPluginAsync<{
       const plan = JSON.parse(row.fusion_plan) as FusionPlan;
       runtime = plan.runtime;
       concept = plan.creatureConcept;
-      fileSet = JSON.parse(row.files) as Record<string, string>;
+      const parsedFiles: unknown = JSON.parse(row.files);
+      if (Array.isArray(parsedFiles)) {
+        storedArray = parsedFiles as Array<{ path: string; content: string; [k: string]: unknown }>;
+        for (const f of storedArray) {
+          if (f && typeof f.path === 'string' && typeof f.content === 'string') {
+            fileSet[f.path] = f.content;
+          }
+        }
+      } else if (parsedFiles && typeof parsedFiles === 'object') {
+        fileSet = parsedFiles as Record<string, string>;
+      }
     } else if (creatureId === HERO_CREATURE_ID) {
       const hero = buildHeroCreature(sessionId);
       runtime = hero.runtime;
@@ -337,7 +348,16 @@ export const awakenRoutes: FastifyPluginAsync<{
                 fileSet[entry.path] = entry.content;
               }
               if (isDbCreature) {
-                updateCreatureFiles.run(JSON.stringify(fileSet), creatureId);
+                if (storedArray) {
+                  for (const entry of patch.entries) {
+                    const hit = storedArray.find((f) => f.path === entry.path);
+                    if (hit) hit.content = entry.content;
+                    else storedArray.push({ path: entry.path, content: entry.content });
+                  }
+                  updateCreatureFiles.run(JSON.stringify(storedArray), creatureId);
+                } else {
+                  updateCreatureFiles.run(JSON.stringify(fileSet), creatureId);
+                }
               }
               emit({ type: 'round_complete', round, patch });
             }

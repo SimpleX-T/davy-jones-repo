@@ -45,25 +45,44 @@ interface AwakeningRow {
   history_json: string;
 }
 
+interface StoredStitchedFile {
+  path: string;
+  content: string;
+  organ?: Organ;
+  donorId?: string;
+  donorFilePaths?: string[];
+  license?: string;
+}
+
 function buildGeneratedFiles(
-  files: Record<string, string>,
+  raw: unknown,
   plan: FusionPlan,
   donorSpecs: DonorSpec[],
 ): GeneratedFile[] {
   const licenseByRepo = new Map(donorSpecs.map((d) => [d.repoId, d.license]));
   const planByPath = new Map(plan.files.map((f) => [f.path, f]));
 
-  return Object.entries(files).map(([path, content]) => {
-    const pf = planByPath.get(path);
-    const primaryOrgan: Organ = pf?.organ ?? 'Brain';
-    const donorRepo = pf?.donorId ?? donorSpecs[0]?.repoId ?? 'skeleton';
-    const donorFilePath = pf?.donorFilePaths[0] ?? path;
-    const spdxLicense = licenseByRepo.get(donorRepo) ?? 'MIT';
-    const lineCount = Math.max(1, content.split('\n').length);
+  const entries: StoredStitchedFile[] = Array.isArray(raw)
+    ? (raw as StoredStitchedFile[]).filter(
+        (f): f is StoredStitchedFile => Boolean(f && typeof f.path === 'string' && typeof f.content === 'string'),
+      )
+    : raw && typeof raw === 'object'
+      ? Object.entries(raw as Record<string, unknown>)
+          .filter(([, v]) => typeof v === 'string')
+          .map(([path, content]) => ({ path, content: content as string }))
+      : [];
+
+  return entries.map((item) => {
+    const pf = planByPath.get(item.path);
+    const primaryOrgan: Organ = item.organ ?? pf?.organ ?? 'Brain';
+    const donorRepo = item.donorId ?? pf?.donorId ?? donorSpecs[0]?.repoId ?? 'skeleton';
+    const donorFilePath = item.donorFilePaths?.[0] ?? pf?.donorFilePaths[0] ?? item.path;
+    const spdxLicense = item.license ?? licenseByRepo.get(donorRepo) ?? 'MIT';
+    const lineCount = Math.max(1, item.content.split('\n').length);
 
     return {
-      path,
-      content,
+      path: item.path,
+      content: item.content,
       primaryOrgan,
       provenanceRegions: [
         {
@@ -140,7 +159,7 @@ export const creatureRoutes: FastifyPluginAsync<{
     if (!row) return null;
 
     const fusionPlan = JSON.parse(row.fusion_plan) as FusionPlan;
-    const rawFiles = JSON.parse(row.files) as Record<string, string>;
+    const rawFiles: unknown = JSON.parse(row.files);
     const donorSpecs = JSON.parse(row.donor_specs) as DonorSpec[];
     const lab = selLab.get(row.session_id);
     const aw = selAwakening.get(creatureId);
