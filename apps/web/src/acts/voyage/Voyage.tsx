@@ -4,7 +4,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { useFrame } from '@react-three/fiber';
-import { useProgress } from '@react-three/drei';
 import { api } from '@/lib/api';
 import { ChoicePrompt } from '@/components/hud/ChoicePrompt';
 import { SkipButton } from '@/components/hud/SkipButton';
@@ -69,7 +68,6 @@ export default function Voyage() {
   const target = useJourney(currentWreck);
   const reducedMotion = useReducedMotion();
   const tier = useQuality();
-  const { active: assetsLoading, progress: assetProgress } = useProgress();
 
   const [canvasReady, setCanvasReady] = useState(false);
   const [letterbox, setLetterbox] = useState(true);
@@ -79,7 +77,7 @@ export default function Voyage() {
   const [player, setPlayer] = useState<NarrationPlayer | null>(null);
   const shotBase = useRef(0);
 
-  const ready = canvasReady && !assetsLoading;
+  const ready = canvasReady;
   const owner = target?.owner;
   const repo = target?.repo;
   const autopsy = target?.autopsy ?? null;
@@ -257,7 +255,7 @@ export default function Voyage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [cinematicRunning, skip]);
 
-  const loadProgress = (canvasReady ? 0.3 : 0) + (assetsLoading ? assetProgress / 100 : 1) * 0.7;
+  const loadProgress = canvasReady ? 1 : 0.45;
   const repoLabel = target ? `${target.owner}/${target.repo}` : '';
 
   return (

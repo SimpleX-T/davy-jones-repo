@@ -1,4 +1,5 @@
 import { Suspense, useEffect, type ReactNode } from 'react';
+import { Environment, Lightformer } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { ACESFilmicToneMapping, SRGBColorSpace } from 'three';
 import { maybeLoadStudio } from '@/lib/theatre';
@@ -45,6 +46,34 @@ export function StageCanvas({ children, onReady, label }: StageCanvasProps) {
       }}
     >
       <Suspense fallback={null}>
+        {/* Offline procedural studio IBL so PBR GLB skin, fabric, eyes, and brass look crisp */}
+        <Environment resolution={256} frames={1}>
+          <Lightformer
+            form="ring"
+            intensity={1.6}
+            color="#c8dcff"
+            position={[0, 6, 4]}
+            scale={[10, 10, 1]}
+            target={[0, 1, 0]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.4}
+            color="#ffe0b0"
+            position={[6, 3, 5]}
+            scale={[6, 6, 1]}
+            target={[0, 1, 0]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.3}
+            color="#48c4ff"
+            position={[-6, 2, -4]}
+            scale={[8, 6, 1]}
+            target={[0, 1, 0]}
+          />
+        </Environment>
+        <hemisphereLight args={['#a8c4e8', '#141a28', 0.65]} />
         {children}
         <PostFX />
       </Suspense>

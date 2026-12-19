@@ -32,6 +32,8 @@ interface CachedAudio {
 
 const audioCache = new Map<string, CachedAudio>();
 const MAX_CACHE_ITEMS = 160;
+let kokoroCooldownUntil = 0;
+const KOKORO_COOLDOWN_MS = 5 * 60_000;
 
 function cacheSet(key: string, entry: CachedAudio) {
   if (audioCache.size >= MAX_CACHE_ITEMS) {
@@ -58,13 +60,13 @@ async function synthesizeKokoro(
       voice: profile.voice,
       speed: profile.speed,
     }),
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(4_500),
   });
   if (!res.ok) throw new Error(`Kokoro HTTP ${res.status}`);
   const body = (await res.json()) as { audio?: { url?: string; content_type?: string } };
   const audioUrl = body.audio?.url;
   if (!audioUrl) throw new Error('Kokoro returned no audio URL');
-  const wavRes = await fetch(audioUrl, { signal: AbortSignal.timeout(15_000) });
+  const wavRes = await fetch(audioUrl, { signal: AbortSignal.timeout(6_000) });
   if (!wavRes.ok) throw new Error(`Kokoro audio fetch HTTP ${wavRes.status}`);
   const data = Buffer.from(await wavRes.arrayBuffer());
   return { data, contentType: body.audio?.content_type ?? 'audio/wav' };
@@ -112,11 +114,12 @@ export const ttsRoutes: FastifyPluginAsync<{ env?: Env }> = async (app, { env })
     }
 
     let result: CachedAudio | null = null;
-    if (hfToken) {
+    if (hfToken && Date.now() >= kokoroCooldownUntil) {
       try {
         result = await synthesizeKokoro(text, voice, hfToken);
       } catch (err) {
-        app.log.warn({ err }, 'Kokoro HF TTS failed; falling back to Edge Neural TTS');
+        kokoroCooldownUntil = Date.now() + KOKORO_COOLDOWN_MS;
+        app.log.warn({ err }, 'Kokoro HF TTS failed; cooling down 5m and using Edge Neural TTS');
       }
     }
 

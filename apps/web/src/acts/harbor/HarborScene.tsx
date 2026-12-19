@@ -59,7 +59,7 @@ export function HarborScene() {
 
       {/* Hero Captain standing proudly on the midnight pier between the title and the charts */}
       <Captain
-        position={[-0.38, -0.35, 1.55]}
+        position={[0.08, -0.35, 1.55]}
         scale={1.16}
         jaw={lineJaw.captain}
         reducedMotion={reducedMotion}

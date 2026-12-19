@@ -7,7 +7,6 @@ import type { PointLight } from 'three';
 import type { AwakeningMilestone, CharacterTraits, DonorAssignment, Organ } from '@djr/shared';
 import type { JawDriver } from '@/scenes/characters/lip-sync';
 import { FrankensteinModel } from '@/scenes/characters/FrankensteinModel';
-import { OperatingSlab3D } from '@/scenes/characters/FrankensteinProps';
 import { CREATURE_ROOT, CREATURE_SCALE } from '../shots';
 
 export type CreaturePose = AwakeningMilestone | 'dormant' | 'collapse';
@@ -55,10 +54,7 @@ export function CreatureAnimator({
 
   return (
     <group position={CREATURE_ROOT} scale={CREATURE_SCALE}>
-      {/* Sculpted 3D surgical steel operating table */}
-      <OperatingSlab3D energized={energized} />
-
-      {/* Full articulated 3D Frankenstein Creature awakening on the slab */}
+      {/* Full articulated 3D Frankenstein Creature awakening across the gothic operating slab */}
       <FrankensteinModel
         traits={traits}
         donors={donorMap}
