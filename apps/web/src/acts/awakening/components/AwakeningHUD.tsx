@@ -21,6 +21,7 @@ export interface AwakeningHUDProps {
   firstWords: string | null;
   onRetry: () => void;
   onHarbor: () => void;
+  onRevealAnyway?: () => void;
 }
 
 export function AwakeningHUD({
@@ -32,6 +33,7 @@ export function AwakeningHUD({
   firstWords,
   onRetry,
   onHarbor,
+  onRevealAnyway,
 }: AwakeningHUDProps) {
   return (
     <>
@@ -45,6 +47,17 @@ export function AwakeningHUD({
         {connection === 'reconnecting' && (
           <span className="awaken-hud__conn">Connection lost — reconnecting…</span>
         )}
+        {(status === 'active' || status === 'waiting') && onRevealAnyway && (
+          <button
+            type="button"
+            className="cinema-pill"
+            style={{ marginLeft: '0.5rem' }}
+            onClick={onRevealAnyway}
+            data-testid="skip-awakening"
+          >
+            Skip to Reveal →
+          </button>
+        )}
       </div>
       {firstWords && (
         <p className="first-words" data-testid="first-words">
@@ -55,7 +68,10 @@ export function AwakeningHUD({
         <ChoicePrompt
           title="It moved, but it would not wake. Some organs are rejecting the body."
           choices={[
-            { id: 'retry', label: 'Retry with different donors', tone: 'life', onSelect: onRetry },
+            ...(onRevealAnyway
+              ? [{ id: 'reveal', label: 'Inspect code anyway', tone: 'life' as const, onSelect: onRevealAnyway }]
+              : []),
+            { id: 'retry', label: 'Retry with different donors', onSelect: onRetry },
             { id: 'harbor', label: 'Back to harbour', onSelect: onHarbor },
           ]}
         />

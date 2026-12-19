@@ -17,7 +17,7 @@ import {
 } from '@djr/shared';
 import { z } from 'zod';
 import type { PipelineLlm } from '../services/fusion/llm';
-import { buildHeroCreature, HERO_CREATURE_ID } from '../services/showcase/data';
+import { findShowcaseCreature } from '../services/showcase/data';
 
 interface CreatureRow {
   creature_id: string;
@@ -49,33 +49,50 @@ Fix the root cause cleanly while keeping the application interactive and faithfu
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const sse = (seq: number, event: AwakeningEvent) => `id: ${seq}\ndata: ${JSON.stringify(event)}\n\n`;
 
-function hasErrors(post: ErrorBundlePost): boolean {
+function filterActionableErrors(post: ErrorBundlePost) {
   const b = post.errorBundle;
+  const interactionUnavailable = b.captureUnavailable.includes('interactionCheck');
+  const smokeCheckFailures = b.smokeCheckFailures.filter(
+    (f) => !(interactionUnavailable && f.checkType === 'interaction'),
+  );
+  const consoleErrors = b.consoleErrors.filter((c) => c.level === 'error');
+  return {
+    bundlerErrors: b.bundlerErrors,
+    runtimeExceptions: b.runtimeExceptions,
+    smokeCheckFailures,
+    consoleErrors,
+  };
+}
+
+function hasErrors(post: ErrorBundlePost): boolean {
+  const { bundlerErrors, runtimeExceptions, consoleErrors, smokeCheckFailures } =
+    filterActionableErrors(post);
   return (
-    b.bundlerErrors.length > 0 ||
-    b.runtimeExceptions.length > 0 ||
-    b.consoleErrors.length > 0 ||
-    b.smokeCheckFailures.length > 0
+    bundlerErrors.length > 0 ||
+    runtimeExceptions.length > 0 ||
+    consoleErrors.length > 0 ||
+    smokeCheckFailures.length > 0
   );
 }
 
 function milestoneForErrorBundle(post: ErrorBundlePost): AwakeningMilestone {
-  const b = post.errorBundle;
-  if (b.bundlerErrors.some((e) => e.isFatal)) return 'convulsing';
-  if (b.bundlerErrors.length > 0) return 'twitching';
-  if (b.runtimeExceptions.length > 0) return 'sitting_up';
-  if (b.smokeCheckFailures.some((s) => s.checkType === 'smoke')) return 'sitting_up';
-  if (b.smokeCheckFailures.some((s) => s.checkType === 'interaction')) return 'standing';
+  const { bundlerErrors, runtimeExceptions, smokeCheckFailures } = filterActionableErrors(post);
+  if (bundlerErrors.some((e) => e.isFatal)) return 'convulsing';
+  if (bundlerErrors.length > 0) return 'twitching';
+  if (runtimeExceptions.length > 0) return 'sitting_up';
+  if (smokeCheckFailures.some((s) => s.checkType === 'smoke')) return 'sitting_up';
+  if (smokeCheckFailures.some((s) => s.checkType === 'interaction')) return 'standing';
   return 'walking';
 }
 
 function summarizeError(post: ErrorBundlePost): string {
-  const b = post.errorBundle;
-  if (b.bundlerErrors[0]) return `Build error: ${b.bundlerErrors[0].message}`;
-  if (b.runtimeExceptions[0]) return `Runtime crash: ${b.runtimeExceptions[0].message}`;
-  if (b.smokeCheckFailures[0])
-    return `Check failed: expected ${b.smokeCheckFailures[0].expected}, got ${b.smokeCheckFailures[0].actual}`;
-  if (b.consoleErrors[0]) return `Console error: ${b.consoleErrors[0].message}`;
+  const { bundlerErrors, runtimeExceptions, smokeCheckFailures, consoleErrors } =
+    filterActionableErrors(post);
+  if (bundlerErrors[0]) return `Build error: ${bundlerErrors[0].message}`;
+  if (runtimeExceptions[0]) return `Runtime crash: ${runtimeExceptions[0].message}`;
+  if (smokeCheckFailures[0])
+    return `Check failed: expected ${smokeCheckFailures[0].expected}, got ${smokeCheckFailures[0].actual}`;
+  if (consoleErrors[0]) return `Console error: ${consoleErrors[0].message}`;
   return 'All checks passed.';
 }
 
@@ -160,14 +177,15 @@ export const awakenRoutes: FastifyPluginAsync<{
     }
     const { sessionId, creatureId } = parsed.data;
 
-    // Resolve creature source files and runtime (DB creature or hero showcase creature).
-    let runtime: 'sandpack' | 'webcontainers' = 'sandpack';
+    // Resolve creature source files and runtime (DB creature or showcase creature).
+    let runtime: 'sandpack' | 'webcontainers';
     let concept = 'Resurrected software creature';
     let fileSet: Record<string, string> = {};
     let storedArray: Array<{ path: string; content: string; [k: string]: unknown }> | null = null;
     let isDbCreature = false;
 
     const row = selCreature.get(creatureId);
+    const showcaseCreature = row ? null : findShowcaseCreature(creatureId, sessionId);
     if (row) {
       isDbCreature = true;
       const plan = JSON.parse(row.fusion_plan) as FusionPlan;
@@ -184,11 +202,10 @@ export const awakenRoutes: FastifyPluginAsync<{
       } else if (parsedFiles && typeof parsedFiles === 'object') {
         fileSet = parsedFiles as Record<string, string>;
       }
-    } else if (creatureId === HERO_CREATURE_ID) {
-      const hero = buildHeroCreature(sessionId);
-      runtime = hero.runtime;
-      concept = hero.fusionPlan.creatureConcept;
-      fileSet = Object.fromEntries(hero.sourceFiles.map((f) => [f.path, f.content]));
+    } else if (showcaseCreature) {
+      runtime = showcaseCreature.runtime;
+      concept = showcaseCreature.fusionPlan.creatureConcept;
+      fileSet = Object.fromEntries(showcaseCreature.sourceFiles.map((f) => [f.path, f.content]));
     } else {
       return reply.code(404).send({ error: 'not_found', message: `Creature ${creatureId} not found.` });
     }
@@ -257,7 +274,7 @@ export const awakenRoutes: FastifyPluginAsync<{
       let awakened = false;
       for (let round = 1; round <= maxRounds && !raw.destroyed; round++) {
         emit({ type: 'round_started', round, fileSet });
-        const post = await waitForErrors(sessionId, round, 14_000);
+        const post = await waitForErrors(sessionId, round, 24_000);
 
         if (!post) {
           // Sandbox did not report errors within timeout — treat as healthy progression for smooth UX.

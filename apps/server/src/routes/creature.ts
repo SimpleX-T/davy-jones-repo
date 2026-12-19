@@ -18,7 +18,7 @@ import { z } from 'zod';
 import { repoHash } from '../lib/hash';
 import { buildZip } from '../lib/zip';
 import { hasScope, type SessionStore } from '../services/auth/session';
-import { buildHeroCreature, findShowcaseEntry, HERO_CREATURE_ID } from '../services/showcase/data';
+import { findShowcaseCreature, findShowcaseEntry } from '../services/showcase/data';
 
 interface CreatureRow {
   creature_id: string;
@@ -153,7 +153,8 @@ export const creatureRoutes: FastifyPluginAsync<{
   );
 
   function loadCreature(creatureId: string): CreatureData | null {
-    if (creatureId === HERO_CREATURE_ID) return buildHeroCreature();
+    const showcaseCreature = findShowcaseCreature(creatureId);
+    if (showcaseCreature) return showcaseCreature;
 
     const row = selCreature.get(creatureId);
     if (!row) return null;

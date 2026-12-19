@@ -278,6 +278,11 @@ export default function Awakening() {
         firstWords={firstWords}
         onRetry={() => dispatch({ type: 'AWAKENING_RETRY' })}
         onHarbor={() => dispatch({ type: 'HARBOR' })}
+        onRevealAnyway={
+          creatureId
+            ? () => dispatch({ type: 'AWAKENING_COMPLETE', creatureId })
+            : undefined
+        }
       />
       {(!canvasReady || !creature) && (
         <LoadingScreen progress={canvasReady ? 0.6 : 0.2} label="Charging the coils…" />

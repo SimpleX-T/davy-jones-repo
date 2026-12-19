@@ -1,11 +1,11 @@
-// Donor on its side slab (Act III): spectral gothic mariner silhouette lying on cold steel,
-// weathered parchment toe-tag with drag-to-attach + one-click Stitch + Reroll controls.
+// Donor on its side slab (Act III): 3D metallic surgical tray displaying a rotating sculpted
+// 3D anatomical donor organ with weathered parchment toe-tag, drag-to-attach, Stitch & Reroll.
 import { useEffect, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
 import gsap from 'gsap';
 import type { Group } from 'three';
 import type { DonorAssignment, Organ } from '@djr/shared';
-import { GothicSprite } from '@/scenes/art/GothicSprite';
+import { DonorOrganSculpt3D } from '@/scenes/characters/FrankensteinProps';
 import { ORGAN_COLOURS, ORGAN_GLYPH } from '@/scenes/characters/organs';
 
 export const SLAB_SCALE = 0.82;
@@ -49,7 +49,7 @@ export function DonorSlab({
     currentRepo.current = donor.repoId;
     const g = body.current;
     if (!g || reducedMotion) return;
-    const tw = gsap.fromTo(g.position, { x: 2.4 }, { x: 0, duration: 0.45, ease: 'power2.out' });
+    const tw = gsap.fromTo(g.position, { x: 2.0 }, { x: 0, duration: 0.45, ease: 'power2.out' });
     return () => {
       tw.kill();
     };
@@ -57,7 +57,7 @@ export function DonorSlab({
 
   const reroll = async () => {
     const g = body.current;
-    if (g && !reducedMotion) await gsap.to(g.position, { x: -2.4, duration: 0.28, ease: 'power2.in' });
+    if (g && !reducedMotion) await gsap.to(g.position, { x: -2.0, duration: 0.28, ease: 'power2.in' });
     const before = currentRepo.current;
     await onReroll();
     if (!g) return;
@@ -67,44 +67,55 @@ export function DonorSlab({
   };
 
   const distance = Math.round(donor.semanticDistance * 100);
-  const ghostArt =
-    parseInt(donor.characterTraits.hash.slice(0, 2), 16) % 2 === 0
-      ? '/assets/art/voyager-ghost-1.png'
-      : '/assets/art/voyager-ghost-2.png';
+  const organColor = ORGAN_COLOURS[organ];
 
   return (
     <group position={position}>
-      {/* Cold surgical steel slab edge */}
-      <mesh position={[0, -0.06, -0.04]} renderOrder={40}>
-        <planeGeometry args={[2.35, 0.22]} />
-        <meshBasicMaterial
-          color={isAttached ? '#181a24' : hover ? '#354860' : '#232938'}
-          transparent
-          opacity={0.9}
-          depthWrite={false}
+      {/* 3D Cold surgical steel specimen plinth with brass rim */}
+      <mesh position={[0, -0.06, 0]}>
+        <boxGeometry args={[2.1, 0.14, 0.65]} />
+        <meshStandardMaterial
+          color={isAttached ? '#181c26' : hover ? '#36465c' : '#252c3b'}
+          roughness={0.42}
+          metalness={0.76}
+        />
+      </mesh>
+      <mesh position={[0, 0.02, 0.32]}>
+        <boxGeometry args={[2.12, 0.03, 0.04]} />
+        <meshStandardMaterial
+          color="#c4963c"
+          emissive={hover && !isAttached ? organColor : '#281d0a'}
+          emissiveIntensity={hover && !isAttached ? 0.9 : 0.15}
+          metalness={0.86}
+          roughness={0.3}
         />
       </mesh>
 
       {!isAttached && !isDragging && (
         <group ref={body}>
-          <GothicSprite
-            src={ghostArt}
-            width={0.95}
-            height={1.85}
-            anchor={[0.5, 0.5]}
-            position={[0, 0.36, 0.02]}
-            rotation={-Math.PI / 2}
-            ghost={{
-              driftFrequency: donor.characterTraits.vertexDriftFrequency,
-              opacity: hover ? 0.92 : 0.72,
-              rimIntensity: hover ? 0.85 : 0.45,
-              tint: hover ? '#78e6ff' : '#6cb4b0',
-            }}
-            renderOrder={60}
-            reducedMotion={reducedMotion}
-          />
+          {/* Luminous 3D organ specimen hovering over the surgical tray */}
+          <group position={[0, 0.44, 0.08]}>
+            <DonorOrganSculpt3D
+              organ={organ}
+              hovered={hover}
+              reducedMotion={reducedMotion}
+              scale={1.15}
+            />
+            {/* Containment glass specimen halo ring */}
+            <mesh position={[0, -0.34, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.34, 0.012, 8, 24]} />
+              <meshStandardMaterial
+                color={organColor}
+                emissive={organColor}
+                emissiveIntensity={hover ? 2.0 : 0.8}
+                toneMapped={false}
+              />
+            </mesh>
+          </group>
+
+          {/* Generous invisible drag hit target */}
           <mesh
-            position={[0, 0.32, 0.1]}
+            position={[0, 0.36, 0.25]}
             visible={false}
             onPointerOver={() => interactive && setHover(true)}
             onPointerOut={() => setHover(false)}
@@ -114,13 +125,13 @@ export function DonorSlab({
               onDragStart(e.nativeEvent);
             }}
           >
-            <planeGeometry args={[2.2, 0.85]} />
+            <planeGeometry args={[2.2, 0.95]} />
           </mesh>
         </group>
       )}
 
       {showTag && (
-        <Html position={[0, -0.1, 0.12]} zIndexRange={[30, 20]} style={{ pointerEvents: 'auto' }}>
+        <Html position={[0, -0.1, 0.22]} zIndexRange={[30, 20]} style={{ pointerEvents: 'auto' }}>
           <div
             className={`toe-tag${isAttached ? ' toe-tag--harvested' : ''}${hover ? ' toe-tag--focus' : ''}`}
             data-testid="toe-tag"
@@ -129,7 +140,7 @@ export function DonorSlab({
             onMouseLeave={() => setHover(false)}
           >
             <div className="toe-tag__top">
-              <span className="toe-tag__organ" style={{ color: ORGAN_COLOURS[organ] }}>
+              <span className="toe-tag__organ" style={{ color: organColor }}>
                 {ORGAN_GLYPH[organ]} {organ}
               </span>
               {!isAttached && (

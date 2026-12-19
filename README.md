@@ -39,7 +39,7 @@ pnpm dev
 HUGGINGFACE_API_KEY=hf_your_token_here
 ```
 
-When set, narration, diagnosis, fusion planning, code generation, and awakening repair all run via Hugging Face (`meta-llama/Llama-3.3-70B-Instruct`, `Qwen/Qwen2.5-72B-Instruct`, `Qwen/Qwen2.5-Coder-32B-Instruct`) with automatic fallback to Groq, Gemini, Cerebras, OpenRouter, or deterministic in-world fallbacks if exhausted.
+When set, narration, diagnosis, fusion planning, code generation, and awakening repair all run via Hugging Face (`deepseek-ai/DeepSeek-V3.2`, `Qwen/Qwen3-Coder-Next`, `Qwen/Qwen3-Coder-30B-A3B-Instruct`, plus Kokoro neural TTS) with automatic fallback to Groq, Gemini, Cerebras, OpenRouter, or deterministic in-world fallbacks if exhausted.
 
 ### GitHub Token & OAuth
 

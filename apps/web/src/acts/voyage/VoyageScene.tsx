@@ -162,8 +162,9 @@ export function VoyageScene({
     <>
       <color attach="background" args={['#050a14']} />
       <fogExp2 attach="fog" args={['#111e2e', 0.024]} />
-      <ambientLight color="#4a607a" intensity={0.32} />
-      <directionalLight position={[8, 12, -10]} color="#c8d8e8" intensity={1.1} />
+      <ambientLight color="#567294" intensity={0.55} />
+      <directionalLight position={[6, 10, 8]} color="#d4e4f4" intensity={1.15} />
+      <directionalLight position={[-8, 12, -10]} color="#88b8d8" intensity={0.85} />
       <pointLight
         position={[-3.2, 2.5, 5.5]}
         color="#f5a830"

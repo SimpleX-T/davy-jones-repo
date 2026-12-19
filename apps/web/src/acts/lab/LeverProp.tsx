@@ -1,11 +1,10 @@
-// The lever (lab Req 6.8, 7.1–7.2): dull red until every organ is on, then bright red with a
-// "Pull the lever" prompt. Click, touch, or the focusable DOM button (Enter/Space) pulls it:
-// 600 ms throw, then onPulled. The bloom/CA spike is cinematic.leverPull().
+// 3D Victorian Frankenstein Knife-Switch Breaker Lever (Act III):
+// slate & forged-iron base, brass contact terminals, and heavy articulated steel lever
+// with an illuminated crimson bakelite grip that ignites when all donor organs are stitched.
 import { useEffect, useRef } from 'react';
 import { Html } from '@react-three/drei';
 import gsap from 'gsap';
 import type { Group } from 'three';
-import { SpritePart } from '@/scenes/puppet/SpritePart';
 
 export type LeverState = 'idle' | 'lit' | 'pulled';
 
@@ -16,8 +15,8 @@ export interface LeverPropProps {
   onPull: () => void;
 }
 
-const REST = 0.55;
-const PULLED = -0.75;
+const REST = 0.62;
+const PULLED = -0.68;
 
 export function LeverProp({ state, position, reducedMotion, onPull }: LeverPropProps) {
   const arm = useRef<Group>(null);
@@ -41,37 +40,74 @@ export function LeverProp({ state, position, reducedMotion, onPull }: LeverPropP
   }, [state, reducedMotion]);
 
   const lit = state !== 'idle';
+
   return (
     <group position={position}>
-      <SpritePart
-        id="props/lab-lever-base"
-        size={{ w: 0.7, h: 0.9 }}
-        anchor={{ x: 0.5, y: 1 }}
-        placeholder={{ shape: 'rect', color: '#2e2a30' }}
-        renderOrder={70}
-      />
-      <group ref={arm} position={[0, 0.1, 0.02]} rotation-z={REST}>
-        <SpritePart
-          id="props/lab-lever-arm"
-          size={{ w: 0.09, h: 1.1 }}
-          anchor={{ x: 0.5, y: 1 }}
-          placeholder={{ shape: 'rect', color: '#5a5258' }}
-          renderOrder={71}
-        />
-        <group position={[0, 1.1, 0.01]}>
-          <SpritePart
-            id={lit ? 'props/lab-lever-handle-lit' : 'props/lab-lever-handle'}
-            size={{ w: 0.24, h: 0.24 }}
-            anchor={{ x: 0.5, y: 0.5 }}
-            placeholder={{ shape: 'oval', color: lit ? '#ff3020' : '#8a2010' }}
-            lit={!lit}
-            renderOrder={72}
+      {/* Heavy Slate & Iron Switchboard Pedestal */}
+      <mesh position={[0, 0.42, 0]}>
+        <boxGeometry args={[0.74, 0.92, 0.28]} />
+        <meshStandardMaterial color="#1f2430" roughness={0.55} metalness={0.62} />
+      </mesh>
+      {/* Brass corner rivets & dual contact jaws */}
+      {([-0.24, 0.24] as const).map((x, i) => (
+        <mesh key={i} position={[x, 0.72, 0.16]}>
+          <cylinderGeometry args={[0.048, 0.058, 0.14, 10]} />
+          <meshStandardMaterial
+            color="#c8963c"
+            emissive={state === 'pulled' ? '#4de4ff' : '#2a1d08'}
+            emissiveIntensity={state === 'pulled' ? 2.2 : 0.2}
+            roughness={0.28}
+            metalness={0.9}
           />
-          {lit && <pointLight color="#ff3020" intensity={state === 'lit' ? 6 : 2} distance={2.5} />}
+        </mesh>
+      ))}
+      {/* Central copper fulcrum axle */}
+      <mesh position={[0, 0.16, 0.15]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.09, 0.09, 0.14, 14]} />
+        <meshStandardMaterial color="#b48432" roughness={0.3} metalness={0.88} />
+      </mesh>
+
+      {/* Articulated 3D Lever Arm & Illuminated Crimson Handle */}
+      <group ref={arm} position={[0, 0.16, 0.19]} rotation-z={REST}>
+        <mesh position={[0, 0.52, 0]}>
+          <cylinderGeometry args={[0.036, 0.044, 1.05, 12]} />
+          <meshStandardMaterial color="#808b9e" roughness={0.32} metalness={0.88} />
+        </mesh>
+        {/* Insulated glowing crimson bakelite grip sphere + crossbar */}
+        <group position={[0, 1.08, 0]}>
+          <mesh>
+            <sphereGeometry args={[0.145, 16, 16]} />
+            <meshStandardMaterial
+              color={lit ? '#ff3a28' : '#781c14'}
+              emissive={lit ? '#ff2a18' : '#280604'}
+              emissiveIntensity={state === 'lit' ? 2.4 : state === 'pulled' ? 1.2 : 0.2}
+              roughness={0.26}
+              metalness={0.18}
+              toneMapped={!lit}
+            />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.042, 0.042, 0.44, 12]} />
+            <meshStandardMaterial
+              color={lit ? '#ff4a38' : '#681912'}
+              emissive={lit ? '#ff2614' : '#1e0402'}
+              emissiveIntensity={state === 'lit' ? 1.6 : 0.2}
+              roughness={0.32}
+            />
+          </mesh>
+          {lit && (
+            <pointLight
+              color="#ff3824"
+              intensity={state === 'lit' ? 6.5 : 2.5}
+              distance={3.6}
+            />
+          )}
         </group>
       </group>
+
+      {/* Clickable hit target */}
       <mesh
-        position={[0, 0.6, 0.1]}
+        position={[0, 0.65, 0.28]}
         visible={false}
         onPointerDown={(e) => {
           if (state !== 'lit') return;
@@ -79,10 +115,11 @@ export function LeverProp({ state, position, reducedMotion, onPull }: LeverPropP
           onPull();
         }}
       >
-        <planeGeometry args={[1, 1.6]} />
+        <planeGeometry args={[1.1, 1.7]} />
       </mesh>
+
       {state === 'lit' && (
-        <Html position={[0, 1.75, 0]} center zIndexRange={[30, 20]}>
+        <Html position={[0, 1.82, 0.2]} center zIndexRange={[30, 20]}>
           <button
             type="button"
             className="btn btn--danger lever-prompt"

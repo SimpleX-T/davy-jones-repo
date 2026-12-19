@@ -91,7 +91,14 @@ export function ProjectView({
   return (
     <div className="project" data-testid="project-view" data-tab={tab}>
       <header className="project__bar">
-        <h1 className="project__title">{creature.fusionPlan.creatureConcept.split(':')[0]}</h1>
+        <h1 className="project__title">
+          {(() => {
+            const full = creature.fusionPlan.creatureConcept.trim();
+            const colon = full.indexOf(':');
+            if (colon > 0 && colon < 72) return full.slice(0, colon).trim();
+            return full.length > 64 ? `${full.slice(0, 61).trimEnd()}…` : full;
+          })()}
+        </h1>
         <nav className="project__tabs" role="tablist" aria-label="Project panes">
           {(['editor', 'preview', 'report'] as Tab[]).map((t) => (
             <button

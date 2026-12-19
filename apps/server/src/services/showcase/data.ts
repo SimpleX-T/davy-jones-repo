@@ -888,3 +888,468 @@ export function buildHeroCreature(sessionId = 'showcase-prepack'): CreatureData 
     },
   };
 }
+
+// ─── Tailored Showcase Creatures (for Lost Startups & non-Prepack fallback) ─
+
+interface ShowcaseBlueprint {
+  title: string;
+  subtitle: string;
+  concept: string;
+  accent: string;
+  buttonLabel: string;
+  metricLabel: string;
+  metricUnit: string;
+  metricMin: number;
+  metricMax: number;
+  metricDefault: number;
+  presets: Array<{ label: string; prompt: string }>;
+  verdictPrefix: string;
+}
+
+const SHOWCASE_BLUEPRINTS: Record<string, ShowcaseBlueprint> = {
+  'startup/quibi': {
+    title: 'Quibi Reborn — The Turnstile Pocket Cinema',
+    subtitle: 'Rotates 6-second micro-drama scripts between Portrait & Landscape while scoring dramatic tension in Morse.',
+    concept:
+      'The Turnstile Pocket Cinema: Quibi’s short-form mobile cinema resurrected with a live orientation-flipping storyboard, dramatic tension dial, and brass theatre-chime synthesizer.',
+    accent: '#ff6b9d',
+    buttonLabel: 'Roll 6-Second Take',
+    metricLabel: 'Turnstile Rotation',
+    metricUnit: 'deg',
+    metricMin: 0,
+    metricMax: 90,
+    metricDefault: 45,
+    presets: [
+      { label: 'Pilot Episode', prompt: 'A $1.75B yacht hits an iceberg of vertical video.' },
+      { label: 'Cliffhanger', prompt: 'Rotate the phone! The villain only exists in landscape.' },
+      { label: 'Director Cut', prompt: 'Six seconds left before the subscription expires.' },
+    ],
+    verdictPrefix: 'TAKE ROLLED',
+  },
+  'startup/vine': {
+    title: 'Vine Reborn — The Six-Second Loop Loom',
+    subtitle: 'Weaves hypnotic 6-second beat loops and remixes punchlines with zero algorithmic feed.',
+    concept:
+      'The Six-Second Loop Loom: Vine’s iconic 6-second creative constraint fused with a live Web Audio step-beat synthesizer and remix ledger.',
+    accent: '#00e6a8',
+    buttonLabel: 'Loop 6s Reel',
+    metricLabel: 'Loop Tempo',
+    metricUnit: 'BPM',
+    metricMin: 70,
+    metricMax: 160,
+    metricDefault: 118,
+    presets: [
+      { label: 'Classic Loop', prompt: 'Do it for the Vine — 6 beats, 1 unforgettable punchline.' },
+      { label: 'Remix Cut', prompt: 'Jump-cut every 0.75 seconds until the crowd cheers.' },
+      { label: 'Ghost Reel', prompt: 'Resurrected from 2017 archive tape with fresh chords.' },
+    ],
+    verdictPrefix: 'LOOPED',
+  },
+  'startup/juicero': {
+    title: 'Juicero Reborn — The Un-DRM’d Hand-Press Oracle',
+    subtitle: 'Calculates exact bare-hand squeeze force vs. $400 Wi-Fi DRM pack verification (always approves!).',
+    concept:
+      'The Un-DRM’d Hand-Press Oracle: Juicero’s infamous Wi-Fi juice press liberated with a manual grip-force calculator, QR-bypass ledger, and celebratory chime.',
+    accent: '#7cff5b',
+    buttonLabel: 'Squeeze By Hand',
+    metricLabel: 'Bare-Hand Grip Force',
+    metricUnit: 'N',
+    metricMin: 20,
+    metricMax: 400,
+    metricDefault: 185,
+    presets: [
+      { label: 'Kale Pack', prompt: 'Bypass Wi-Fi QR check; extract 240ml cold-pressed kale.' },
+      { label: 'Expired Pouch', prompt: 'DRM says no — two human hands say delicious.' },
+      { label: 'Citrus Press', prompt: 'Zero cloud servers required for orange juice.' },
+    ],
+    verdictPrefix: 'PRESSED',
+  },
+  'startup/pebble': {
+    title: 'Pebble Reborn — The E-Ink Tide Watch',
+    subtitle: 'High-contrast 1-bit e-paper watchface designer with week-long battery simulation and tactile chirps.',
+    concept:
+      'The E-Ink Tide Watch: Pebble’s beloved open-SDK e-paper smartwatch revived with a live monochrome watchface composer, 7-day battery estimator, and piezo beep voice.',
+    accent: '#4dffd2',
+    buttonLabel: 'Flash Watchface',
+    metricLabel: 'Refresh Cadence',
+    metricUnit: 'sec',
+    metricMin: 1,
+    metricMax: 60,
+    metricDefault: 15,
+    presets: [
+      { label: 'Tide Dial', prompt: 'HIGH TIDE 14:20 · BATTERY 94% · 6 DAYS LEFT' },
+      { label: 'Hacker Mono', prompt: 'COMMITS: 42 · BUILD: GREEN · SUNLIGHT READABLE' },
+      { label: 'Lighthouse', prompt: 'FOG HORN READY · NO CHARGER NEEDED ALL WEEK' },
+    ],
+    verdictPrefix: 'FLASHED',
+  },
+  'startup/stadia': {
+    title: 'Stadia Reborn — The Local-First Arcade Cabinet',
+    subtitle: 'Zero-latency local browser arcade controller testbed that keeps your saves even when the cloud sinks.',
+    concept:
+      'The Local-First Arcade Cabinet: Google Stadia’s instant-play vision stitched onto a local browser state ledger, frame-latency simulator, and retro arcade synth.',
+    accent: '#ff8a4c',
+    buttonLabel: 'Insert Coin & Play',
+    metricLabel: 'Simulated Ping',
+    metricUnit: 'ms',
+    metricMin: 1,
+    metricMax: 120,
+    metricDefault: 12,
+    presets: [
+      { label: 'Speedrun', prompt: '0ms local render — no cloud server can shut this down.' },
+      { label: 'Couch Co-op', prompt: 'Save file exported straight to your ship ledger.' },
+      { label: 'Boss Rush', prompt: '60 FPS locked inside a single browser tab.' },
+    ],
+    verdictPrefix: 'PLAYABLE',
+  },
+};
+
+export function showcaseCreatureIdFor(repoId: string): string {
+  const norm = repoId.toLowerCase();
+  if (norm === 'facebook/prepack') return HERO_CREATURE_ID;
+  return `creature-showcase-${norm.replace(/[^a-z0-9]+/g, '-')}`;
+}
+
+export function buildShowcaseCreature(repoId: string, sessionId = 'showcase'): CreatureData {
+  const norm = repoId.toLowerCase();
+  if (norm === 'facebook/prepack') return buildHeroCreature(sessionId);
+  const entry = findShowcaseEntry(norm) ?? SHOWCASE_WRECKS[0]!;
+  const creatureId = showcaseCreatureIdFor(`${entry.owner}/${entry.repo}`);
+  const bp: ShowcaseBlueprint = SHOWCASE_BLUEPRINTS[`${entry.owner}/${entry.repo}`.toLowerCase()] ?? {
+    title: `${entry.title} Reborn — The Salvaged Vessel`,
+    subtitle: `${entry.tagline} Rebuilt from donor parts into a live interactive browser instrument.`,
+    concept: `${entry.title} Reborn: ${entry.tagline} Stitched with a live UI face, ship’s ledger heart, and Web Audio beacon voice.`,
+    accent: '#4dffd2',
+    buttonLabel: 'Ignite Salvaged Engine',
+    metricLabel: 'Coil Charge',
+    metricUnit: '%',
+    metricMin: 10,
+    metricMax: 100,
+    metricDefault: 72,
+    presets: [
+      { label: 'Hull Check', prompt: `Reviving ${entry.title} (${entry.years}) from the deep.` },
+      { label: 'Donor Graft', prompt: 'All stitched organs reporting nominal voltage.' },
+      { label: 'Full Steam', prompt: `${entry.title} lives again inside the sandbox.` },
+    ],
+    verdictPrefix: 'ALIVE',
+  };
+
+  const appCode = `// ORGAN: Face | DONOR: tidal-labs/tide-charts-ui (MIT)
+// SKELETON: ${entry.owner}/${entry.repo} — ${bp.title}
+import React, { useMemo, useState } from 'react';
+import { evaluatePulse } from './brain';
+import { useLedger } from './heart';
+import { speakMorse } from './voice';
+
+const PRESETS = ${JSON.stringify(bp.presets, null, 2)};
+
+export default function App() {
+  const [input, setInput] = useState(PRESETS[0].prompt);
+  const [metric, setMetric] = useState(${bp.metricDefault});
+  const { entries, record, clear } = useLedger();
+  const [singing, setSinging] = useState(false);
+
+  const output = useMemo(() => evaluatePulse(input, metric), [input, metric]);
+
+  const handleRun = () => {
+    record({ expression: input, result: output.summary, pressure: metric });
+    setSinging(true);
+    speakMorse(output.summary, () => setSinging(false));
+  };
+
+  return (
+    <div style={{
+      minHeight: '100vh',
+      background: 'radial-gradient(circle at 50% 0%, #152136, #060910 75%)',
+      color: '#e8eef7',
+      fontFamily: 'Georgia, serif',
+      padding: '24px',
+      boxSizing: 'border-box',
+    }}>
+      <header style={{ borderBottom: '1px solid #2b3c58', paddingBottom: '14px', marginBottom: '20px' }}>
+        <div style={{ fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '${bp.accent}' }}>
+          Resurrected Creature · ${entry.title} × Donor Organs
+        </div>
+        <h1 style={{ margin: '6px 0 4px', fontSize: '26px', color: '#f5d284' }}>
+          ${bp.title}
+        </h1>
+        <p style={{ margin: 0, color: '#9ab0c8', fontSize: '14px' }}>
+          ${bp.subtitle}
+        </p>
+      </header>
+
+      <div style={{ display: 'grid', gap: '16px', maxWidth: '720px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {PRESETS.map((p, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setInput(p.prompt)}
+              style={{
+                background: input === p.prompt ? '#1e3a5f' : '#101827',
+                color: '#d7e6f5',
+                border: '1px solid #385075',
+                borderRadius: '6px',
+                padding: '6px 12px',
+                cursor: 'pointer',
+                fontSize: '12px',
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+
+        <textarea
+          aria-label="Creature prompt"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          rows={3}
+          style={{
+            width: '100%',
+            boxSizing: 'border-box',
+            background: '#0a101d',
+            color: '#9ee8ff',
+            border: '1px solid #2d4363',
+            borderRadius: '8px',
+            padding: '12px',
+            fontFamily: 'ui-monospace, monospace',
+            fontSize: '14px',
+          }}
+        />
+
+        <label style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '13px', color: '#b4c6dc' }}>
+          <span>${bp.metricLabel}: <strong>{metric} ${bp.metricUnit}</strong></span>
+          <input
+            type="range"
+            min={${bp.metricMin}}
+            max={${bp.metricMax}}
+            value={metric}
+            onChange={(e) => setMetric(Number(e.target.value))}
+            style={{ flex: 1 }}
+          />
+        </label>
+
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={handleRun}
+            style={{
+              background: 'linear-gradient(135deg, #0077cc, ${bp.accent})',
+              color: '#04101d',
+              fontWeight: 700,
+              border: 'none',
+              borderRadius: '6px',
+              padding: '10px 18px',
+              cursor: 'pointer',
+              fontSize: '14px',
+            }}
+          >
+            {singing ? 'Transmitting Signal…' : '${bp.buttonLabel}'}
+          </button>
+          <span style={{ fontFamily: 'ui-monospace, monospace', fontSize: '13px', color: '${bp.accent}' }}>
+            {output.summary}
+          </span>
+        </div>
+
+        <section style={{ background: 'rgba(8,14,24,0.85)', border: '1px solid #22324c', borderRadius: '8px', padding: '14px' }}>
+          <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#8ba4c0', marginBottom: '8px' }}>
+            Live Creature Telemetry
+          </div>
+          <pre style={{ margin: 0, fontFamily: 'ui-monospace, monospace', fontSize: '13px', color: '#f5d284', whiteSpace: 'pre-wrap' }}>
+            {output.detail}
+          </pre>
+        </section>
+
+        <section style={{ background: 'rgba(8,14,24,0.85)', border: '1px solid #22324c', borderRadius: '8px', padding: '14px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <span style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#8ba4c0' }}>
+              Ship&apos;s Ledger ({entries.length})
+            </span>
+            {entries.length > 0 && (
+              <button type="button" onClick={clear} style={{ background: 'none', border: 'none', color: '#8ba4c0', cursor: 'pointer', fontSize: '12px' }}>
+                Clear
+              </button>
+            )}
+          </div>
+          {entries.length === 0 ? (
+            <p style={{ margin: 0, color: '#6b7e96', fontSize: '13px', fontStyle: 'italic' }}>
+              Press &ldquo;${bp.buttonLabel}&rdquo; to record a living pulse in the ledger.
+            </p>
+          ) : (
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '6px' }}>
+              {entries.map((entry, idx) => (
+                <li key={idx} style={{ fontSize: '12px', fontFamily: 'ui-monospace, monospace', color: '#c6d6e8' }}>
+                  [{entry.pressure} ${bp.metricUnit}] {entry.result}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+`;
+
+  const brainCode = `// ORGAN: Brain | SKELETON: ${entry.owner}/${entry.repo}
+export interface PulseResult {
+  summary: string;
+  detail: string;
+}
+
+export function evaluatePulse(text: string, metric: number): PulseResult {
+  const words = text.trim().split(/\\s+/).filter(Boolean).length;
+  const energy = Math.round(words * 11 + metric * 1.4);
+  return {
+    summary: \`${bp.verdictPrefix} · ENERGY \${energy} · \${metric} ${bp.metricUnit}\`,
+    detail: [
+      \`// skeleton: ${entry.owner}/${entry.repo} (${entry.autopsy.cause})\`,
+      \`// tokens analyzed: \${words}\`,
+      \`// dial: \${metric} ${bp.metricUnit}\`,
+      \`// vitality score: \${energy}\`,
+      \`export const status = "ALIVE";\`,
+    ].join('\\n'),
+  };
+}
+`;
+
+  return {
+    creatureId,
+    sessionId,
+    runtime: 'sandpack',
+    autopsy: entry.autopsy,
+    characterTraits: entry.traits,
+    donors: HERO_DONORS,
+    fusionPlan: {
+      creatureConcept: bp.concept,
+      runtime: 'sandpack',
+      smokeCheck: `Renders ${bp.title} and responds to ${bp.buttonLabel}.`,
+      files: [
+        {
+          path: 'src/App.tsx',
+          organ: 'Face',
+          donorId: 'tidal-labs/tide-charts-ui',
+          donorFilePaths: ['src/components/TidePanel.tsx'],
+        },
+        {
+          path: 'src/brain.ts',
+          organ: 'Brain',
+          donorId: `${entry.owner}/${entry.repo}`,
+          donorFilePaths: ['src/core.ts'],
+        },
+        {
+          path: 'src/heart.ts',
+          organ: 'Heart',
+          donorId: 'clockwork-vault/sqlite-journal',
+          donorFilePaths: ['src/journal.ts'],
+        },
+        {
+          path: 'src/voice.ts',
+          organ: 'Voice',
+          donorId: 'brass-choir/morse-synth',
+          donorFilePaths: ['src/morse.js'],
+        },
+      ],
+    },
+    sourceFiles: [
+      {
+        path: 'src/App.tsx',
+        content: appCode,
+        primaryOrgan: 'Face',
+        provenanceRegions: [
+          {
+            startLine: 1,
+            endLine: appCode.split('\n').length,
+            organ: 'Face',
+            donorRepo: 'tidal-labs/tide-charts-ui',
+            donorFilePath: 'src/components/TidePanel.tsx',
+            spdxLicense: 'MIT',
+          },
+        ],
+      },
+      {
+        path: 'src/brain.ts',
+        content: brainCode,
+        primaryOrgan: 'Brain',
+        provenanceRegions: [
+          {
+            startLine: 1,
+            endLine: brainCode.split('\n').length,
+            organ: 'Brain',
+            donorRepo: `${entry.owner}/${entry.repo}`,
+            donorFilePath: 'src/core.ts',
+            spdxLicense: 'MIT',
+          },
+        ],
+      },
+      {
+        path: 'src/heart.ts',
+        content: HERO_HEART_TS,
+        primaryOrgan: 'Heart',
+        provenanceRegions: [
+          {
+            startLine: 1,
+            endLine: HERO_HEART_TS.split('\n').length,
+            organ: 'Heart',
+            donorRepo: 'clockwork-vault/sqlite-journal',
+            donorFilePath: 'src/journal.ts',
+            spdxLicense: 'Apache-2.0',
+          },
+        ],
+      },
+      {
+        path: 'src/voice.ts',
+        content: HERO_VOICE_TS,
+        primaryOrgan: 'Voice',
+        provenanceRegions: [
+          {
+            startLine: 1,
+            endLine: HERO_VOICE_TS.split('\n').length,
+            organ: 'Voice',
+            donorRepo: 'brass-choir/morse-synth',
+            donorFilePath: 'src/morse.js',
+            spdxLicense: 'ISC',
+          },
+        ],
+      },
+    ],
+    awakeningSession: {
+      sessionId,
+      creatureId,
+      runtime: 'sandpack',
+      currentRound: 2,
+      currentMilestone: 'speaking',
+      maxRounds: 5,
+      status: 'complete',
+      repairHistory: [
+        {
+          round: 1,
+          errorBundle: {
+            round: 1,
+            bundlerErrors: [],
+            runtimeExceptions: [],
+            consoleErrors: [],
+            smokeCheckFailures: [],
+            captureUnavailable: [],
+          },
+          patch: null,
+          narrationText: `${entry.title}... wakes. New heart beats. I stand. I speak.`,
+          milestoneReached: 'speaking',
+        },
+      ],
+    },
+  };
+}
+
+export function findShowcaseCreature(creatureId: string, sessionId = 'showcase'): CreatureData | null {
+  if (creatureId === HERO_CREATURE_ID) return buildHeroCreature(sessionId);
+  const all = [...SHOWCASE_WRECKS, ...SHOWCASE_STARTUPS];
+  for (const entry of all) {
+    const repoId = `${entry.owner}/${entry.repo}`;
+    if (showcaseCreatureIdFor(repoId) === creatureId) {
+      return buildShowcaseCreature(repoId, sessionId);
+    }
+  }
+  return null;
+}

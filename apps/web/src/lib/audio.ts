@@ -3,6 +3,7 @@
 // gothic lab electrical hum, Tesla coil crackles, thunderclaps, awakening heartbeat, and curtain swell.
 // Automatically ducks when Captain or Creature narration plays.
 import { create } from 'zustand';
+import { tts } from '@/lib/tts-web-speech';
 
 export type SoundAct = 'harbor' | 'voyage' | 'lab' | 'awakening' | 'reveal' | 'silent';
 
@@ -331,7 +332,14 @@ export const useAudio = create<AudioState>((set, get) => ({
     soundscape.setMuted(next);
     set({ muted: next });
   },
-  toggleVoiceMute: () => set({ voiceMuted: !get().voiceMuted }),
+  toggleVoiceMute: () => {
+    const next = !get().voiceMuted;
+    if (next) {
+      tts.stop();
+      soundscape.setDucked(false);
+    }
+    set({ voiceMuted: next });
+  },
   setAct: (act) => {
     soundscape.setAct(act);
     set({ act });

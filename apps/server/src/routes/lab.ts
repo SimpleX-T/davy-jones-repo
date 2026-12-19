@@ -137,7 +137,7 @@ function donorMetaToAssignment(meta: DonorMeta): DonorAssignment {
 }
 
 function pickPoolDonors(skeletonRepo: string, exclude: Set<string> = new Set()): DonorAssignment[] {
-  let pool: ReturnType<typeof loadDonorPool> = [];
+  let pool: ReturnType<typeof loadDonorPool>;
   try {
     pool = loadDonorPool();
   } catch {
@@ -384,7 +384,7 @@ export const labRoutes: FastifyPluginAsync<{
       nextDonor = donorMetaToAssignment(r.donor);
     } catch {
       const used = new Set(currentDonors.map((d) => d.repoId.toLowerCase()));
-      let pool: ReturnType<typeof loadDonorPool> = [];
+      let pool: ReturnType<typeof loadDonorPool>;
       try {
         pool = loadDonorPool();
       } catch {

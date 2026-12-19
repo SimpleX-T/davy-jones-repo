@@ -1,12 +1,14 @@
-// The gothic creature/skeleton suspended in the lab harness (/assets/art/creature-body.png):
-// ghosted & dormant while missing organs, lighting up with anatomical drop rings, crackling
-// electric-blue sutures, and spark bursts as each donor organ is stitched on.
+// Act III 3D Frankenstein Conjuring Harness:
+// renders our articulated 3D FrankensteinModel suspended inside a forged-iron Tesla gantry.
+// Missing organs appear as ghostly holographic wireframes; dragging or clicking a donor organ
+// conjures the solid 3D organ straight onto the creature with crackling sutures and sparks!
 import { useImperativeHandle, useMemo, useRef, type Ref } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { Vector3, type Group, type Mesh, type MeshBasicMaterial } from 'three';
-import type { CharacterTraits, DonorAssignment, Organ } from '@djr/shared';
-import { GothicSprite } from '@/scenes/art/GothicSprite';
+import { ORGANS, type CharacterTraits, type DonorAssignment, type Organ } from '@djr/shared';
+import { FrankensteinModel } from '@/scenes/characters/FrankensteinModel';
+import { HarnessFrame3D } from '@/scenes/characters/FrankensteinProps';
 import { Sparks } from '@/scenes/characters/Sparks';
 import { Suture, type SutureState } from '@/scenes/characters/Suture';
 
@@ -25,36 +27,37 @@ export interface SkeletonHarnessProps {
   snap: boolean;
   sparks: Partial<Record<Organ, number>>;
   labels: readonly Organ[];
+  surge?: number;
   position: [number, number, number];
   scale: number;
   reducedMotion: boolean;
   ref?: Ref<SkeletonHandle>;
 }
 
-// Anatomical local coordinates on the 1.55 × 2.95 creature sprite (feet at y = 0).
+// Anatomical 3D local coordinates matching FrankensteinModel (feet at y = 0, crown at y ≈ 2.48).
 const ORGAN_POS: Record<Organ, [number, number]> = {
-  Brain: [0, 2.72],
-  Eyes: [0, 2.58],
-  Face: [0, 2.46],
-  Voice: [0, 2.26],
-  Heart: [0.06, 1.88],
-  Arms: [0.46, 1.62],
-  Legs: [-0.2, 0.78],
+  Brain: [0, 2.38],
+  Eyes: [0, 2.16],
+  Face: [0, 2.1],
+  Voice: [0, 1.95],
+  Heart: [0.05, 1.54],
+  Arms: [0.46, 1.48],
+  Legs: [-0.18, 0.62],
 };
 
 const ORGAN_SEAM_LINES: Record<Organ, Array<[[number, number], [number, number]]>> = {
-  Brain: [[[-0.14, 2.72], [0.14, 2.72]]],
-  Eyes: [[[-0.14, 2.58], [0.14, 2.58]]],
-  Face: [[[-0.12, 2.42], [0.12, 2.42]]],
-  Voice: [[[-0.15, 2.24], [0.15, 2.24]]],
-  Heart: [[[-0.12, 1.72], [0.22, 2.02]]],
+  Brain: [[[-0.16, 2.32], [0.16, 2.32]]],
+  Eyes: [[[-0.14, 2.16], [0.14, 2.16]]],
+  Face: [[[-0.14, 2.02], [0.14, 2.02]]],
+  Voice: [[[-0.15, 1.92], [0.15, 1.92]]],
+  Heart: [[[-0.1, 1.4], [0.2, 1.66]]],
   Arms: [
-    [[-0.36, 2.02], [-0.48, 1.55]],
-    [[0.36, 2.02], [0.48, 1.55]],
+    [[-0.36, 1.76], [-0.46, 1.38]],
+    [[0.36, 1.76], [0.46, 1.38]],
   ],
   Legs: [
-    [[-0.24, 1.08], [-0.24, 0.56]],
-    [[0.24, 1.08], [0.24, 0.56]],
+    [[-0.18, 0.96], [-0.18, 0.46]],
+    [[0.18, 0.96], [0.18, 0.46]],
   ],
 };
 
@@ -64,14 +67,14 @@ function SnapRing({ active, missing }: { active: boolean; missing: boolean }) {
     const m = mesh.current;
     if (!m) return;
     const k = active
-      ? 1.2 + Math.sin(clock.elapsedTime * 10) * 0.1
-      : 0.92 + Math.sin(clock.elapsedTime * 3.5) * 0.06;
+      ? 1.24 + Math.sin(clock.elapsedTime * 10) * 0.1
+      : 0.94 + Math.sin(clock.elapsedTime * 3.5) * 0.06;
     m.scale.setScalar(k);
-    (m.material as MeshBasicMaterial).opacity = active ? 0.98 : missing ? 0.42 : 0.15;
+    (m.material as MeshBasicMaterial).opacity = active ? 0.98 : missing ? 0.5 : 0.15;
   });
   return (
-    <mesh ref={mesh} position={[0, 0, 0.08]} renderOrder={500}>
-      <ringGeometry args={[0.14, 0.19, 36]} />
+    <mesh ref={mesh} position={[0, 0, 0.24]} renderOrder={500}>
+      <ringGeometry args={[0.15, 0.21, 36]} />
       <meshBasicMaterial
         color={active ? '#4dffd2' : '#00aaff'}
         transparent
@@ -85,6 +88,7 @@ function SnapRing({ active, missing }: { active: boolean; missing: boolean }) {
 export function SkeletonHarness({
   traits,
   missing,
+  donors,
   attached,
   sutureStates,
   nodes,
@@ -92,14 +96,13 @@ export function SkeletonHarness({
   snap,
   sparks,
   labels,
+  surge = 0,
   position,
   scale,
   reducedMotion,
   ref,
 }: SkeletonHarnessProps) {
   const rootRef = useRef<Group>(null);
-  const allAttached = missing.size > 0 && [...missing].every((o) => attached.includes(o));
-  const progressRatio = missing.size > 0 ? attached.length / missing.size : 1;
 
   useImperativeHandle(ref, () => ({
     anchorWorld(organ) {
@@ -107,46 +110,52 @@ export function SkeletonHarness({
       if (!root) return null;
       const [lx, ly] = ORGAN_POS[organ];
       root.updateWorldMatrix(true, false);
-      return root.localToWorld(new Vector3(lx, ly, 0));
+      return root.localToWorld(new Vector3(lx, ly, 0.15));
     },
   }));
 
   const missingList = useMemo(() => [...missing], [missing]);
+  const materializedOrgans = useMemo(() => {
+    const set = new Set<Organ>();
+    for (const o of ORGANS) {
+      if (!missing.has(o) || attached.includes(o)) set.add(o);
+    }
+    return set;
+  }, [missing, attached]);
 
   return (
-    <group ref={rootRef} position={[position[0], position[1] - 0.35, position[2]]} scale={scale * 0.78}>
-      <GothicSprite
-        src="/assets/art/creature-body.png"
-        width={1.55}
-        height={2.95}
-        anchor={[0.5, 0]}
-        ghost={
-          allAttached
-            ? false
-            : {
-                driftFrequency: traits.vertexDriftFrequency,
-                opacity: 0.55 + progressRatio * 0.42,
-                tint: '#7ba6b4',
-                tintStrength: 0.48 - progressRatio * 0.32,
-                rimIntensity: 0.45,
-              }
-        }
-        breathe={allAttached}
-        renderOrder={300}
+    <group
+      ref={rootRef}
+      position={[position[0], position[1] - 0.35, position[2]]}
+      scale={scale * 0.88}
+    >
+      {/* Key & rim lighting dedicated to sculpting the 3D Frankenstein creature in the lab */}
+      <pointLight position={[0, 2.4, 2.4]} color="#d6e8ff" intensity={5.2} distance={10} />
+      <pointLight position={[0, 1.5, -1.5]} color="#38b8ff" intensity={3.8} distance={7} />
+
+      <HarnessFrame3D surge={surge} />
+
+      <FrankensteinModel
+        traits={traits}
+        donors={donors}
+        materializedOrgans={materializedOrgans}
+        pose="harness"
+        surge={surge}
         reducedMotion={reducedMotion}
       />
 
       {/* Glowing electric sutures for each attached donor organ */}
       {attached.map((organ) =>
         ORGAN_SEAM_LINES[organ].map(([from, to], idx) => (
-          <Suture
-            key={`s-${organ}-${idx}`}
-            from={from}
-            to={to}
-            state={sutureStates[organ] ?? 'idle'}
-            nodes={nodes[organ] ?? 2}
-            renderOrder={450}
-          />
+          <group key={`s-${organ}-${idx}`} position={[0, 0, 0.22]}>
+            <Suture
+              from={from}
+              to={to}
+              state={sutureStates[organ] ?? 'idle'}
+              nodes={nodes[organ] ?? 2}
+              renderOrder={450}
+            />
+          </group>
         )),
       )}
 
@@ -157,11 +166,11 @@ export function SkeletonHarness({
         const nonce = sparks[organ] ?? 0;
         const isDragged = dragging === organ;
         return (
-          <group key={organ} position={[x, y, 0.05]}>
+          <group key={organ} position={[x, y, 0.12]}>
             {isDragged && <SnapRing active={snap} missing={!isAttached} />}
-            {nonce > 0 && !reducedMotion && <Sparks position={[0, 0, 0.06]} nonce={nonce} />}
+            {nonce > 0 && !reducedMotion && <Sparks position={[0, 0, 0.16]} nonce={nonce} />}
             {labels.includes(organ) && (
-              <Html center position={[0.45, 0.14, 0]} style={{ pointerEvents: 'none' }}>
+              <Html center position={[0.48, 0.14, 0.15]} style={{ pointerEvents: 'none' }}>
                 <span className="organ-float">{organ} Stitched</span>
               </Html>
             )}

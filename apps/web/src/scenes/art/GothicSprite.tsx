@@ -79,19 +79,17 @@ export function GothicSprite({
   breathe = false,
   reducedMotion = false,
 }: GothicSpriteProps) {
-  const [texture, setTexture] = useState<Texture | null>(() => textureCache.get(src) ?? null);
+  const cachedTexture = textureCache.get(src) ?? null;
+  const [loaded, setLoaded] = useState<{ src: string; tex: Texture } | null>(null);
+  const texture = cachedTexture ?? (loaded?.src === src ? loaded.tex : null);
   const meshRef = useRef<Mesh>(null);
 
   useEffect(() => {
+    if (textureCache.has(src)) return;
     let active = true;
-    const hit = textureCache.get(src);
-    if (hit) {
-      setTexture(hit);
-      return;
-    }
     void loadArtTexture(src)
-      .then((t) => {
-        if (active) setTexture(t);
+      .then((tex) => {
+        if (active) setLoaded({ src, tex });
       })
       .catch((err) => console.warn(`[art] failed to load ${src}`, err));
     return () => {

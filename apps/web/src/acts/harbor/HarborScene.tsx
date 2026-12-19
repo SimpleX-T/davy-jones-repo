@@ -36,8 +36,9 @@ export function HarborScene() {
     <>
       <color attach="background" args={['#050912']} />
       <fogExp2 attach="fog" args={['#0d1626', 0.018]} />
-      <ambientLight intensity={0.28} color="#3a5275" />
-      <directionalLight position={[4, 10, -8]} intensity={0.65} color="#b8d0ec" />
+      <ambientLight intensity={0.48} color="#4e6a94" />
+      <directionalLight position={[4, 10, 6]} intensity={1.15} color="#c8dcf4" />
+      <directionalLight position={[-5, 6, -6]} intensity={0.75} color="#7aa8d8" />
       <pointLight ref={lanternA} position={[-3.2, 2.5, 0.5]} color="#f5a830" distance={11} />
       <pointLight ref={lanternB} position={[1.4, 2.0, -3.5]} color="#e88c28" distance={9} />
 

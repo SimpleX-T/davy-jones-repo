@@ -103,10 +103,23 @@ export default function Reveal() {
                 <span className="reveal-placard__kicker">
                   RESURRECTED FROM {creature.autopsy.repoId.toUpperCase()} · {creature.donors.length} DONOR ORGANS
                 </span>
-                <h2 className="reveal-placard__title">
-                  {creature.fusionPlan.creatureConcept.split(':')[0]}
-                </h2>
-                <p className="reveal-placard__desc">{creature.fusionPlan.creatureConcept}</p>
+                {(() => {
+                  const full = creature.fusionPlan.creatureConcept.trim();
+                  const colon = full.indexOf(':');
+                  const title =
+                    colon > 0 && colon < 72
+                      ? full.slice(0, colon).trim()
+                      : full.length > 64
+                        ? `${full.slice(0, 61).trimEnd()}…`
+                        : full;
+                  const desc = colon > 0 && colon < 72 ? full.slice(colon + 1).trim() : full;
+                  return (
+                    <>
+                      <h2 className="reveal-placard__title">{title}</h2>
+                      {desc && desc !== title && <p className="reveal-placard__desc">{desc}</p>}
+                    </>
+                  );
+                })()}
                 <div className="reveal-placard__donors">
                   {creature.donors.map((d) => (
                     <span key={d.organ} className="reveal-donor-chip">

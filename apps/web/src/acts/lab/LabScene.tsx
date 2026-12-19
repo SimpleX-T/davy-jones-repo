@@ -91,6 +91,7 @@ export function LabScene(p: LabSceneProps) {
         snap={snap}
         sparks={p.sparks}
         labels={p.labels}
+        surge={p.surge}
         position={SKELETON_POS}
         scale={SKELETON_SCALE}
         reducedMotion={p.reducedMotion}

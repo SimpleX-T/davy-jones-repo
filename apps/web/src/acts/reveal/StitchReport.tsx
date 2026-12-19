@@ -32,9 +32,13 @@ export function StitchReport({ creature }: { creature: CreatureData }) {
       <section>
         <h3>Skeleton</h3>
         <p>
-          <a href={`https://github.com/${skeleton}`} target="_blank" rel="noreferrer">
-            {skeleton}
-          </a>{' '}
+          {skeleton.startsWith('startup/') ? (
+            <strong>{skeleton}</strong>
+          ) : (
+            <a href={`https://github.com/${skeleton}`} target="_blank" rel="noreferrer">
+              {skeleton}
+            </a>
+          )}{' '}
           · {language(creature)} · {creature.autopsy.cause}: {creature.autopsy.seaMetaphor}
         </p>
       </section>

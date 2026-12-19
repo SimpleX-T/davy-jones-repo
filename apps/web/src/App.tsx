@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { CinemaChrome } from '@/components/hud/CinemaChrome';
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import { LoadingScreen } from '@/components/ui/LoadingScreen';
 import { useJourney } from '@/state/journey';
 import { useUrlSync } from '@/state/router';
@@ -15,6 +16,7 @@ const Reveal = lazy(() => import('@/acts/reveal/Reveal'));
 export function App() {
   useUrlSync();
   const current = useJourney((s) => s.current);
+  const dispatch = useJourney((s) => s.dispatch);
   const sessionId = useJourney((s) => s.lab.sessionId);
   const creatureId = useJourney((s) => s.reveal.creatureId);
 
@@ -43,9 +45,14 @@ export function App() {
 
   return (
     <>
-      <Suspense fallback={<LoadingScreen progress={0} label="Raising the curtain…" />}>
-        {act}
-      </Suspense>
+      <ErrorBoundary
+        resetKey={`${current}:${sessionId ?? ''}:${creatureId ?? ''}`}
+        onReset={() => dispatch({ type: 'HARBOR' })}
+      >
+        <Suspense fallback={<LoadingScreen progress={0} label="Raising the curtain…" />}>
+          {act}
+        </Suspense>
+      </ErrorBoundary>
       <CinemaChrome />
     </>
   );

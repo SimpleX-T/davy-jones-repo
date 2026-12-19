@@ -220,9 +220,19 @@ export default function Lab() {
   );
 
   const attachViaKeyboard = useCallback(
-    (organ: Organ) => setKeyboardAttach({ organ, nonce: Date.now() }),
+    (organ: Organ) =>
+      setKeyboardAttach((prev) => ({ organ, nonce: (prev?.nonce ?? 0) + 1 })),
     [],
   );
+
+  const stitchAllRemaining = useCallback(() => {
+    const remaining = slabOrgans.filter((o) => !lab.attachedOrgans.includes(o));
+    remaining.forEach((organ, idx) => {
+      setTimeout(() => {
+        onAttach(organ);
+      }, reducedMotion ? 0 : idx * 140);
+    });
+  }, [slabOrgans, lab.attachedOrgans, onAttach, reducedMotion]);
 
   // All attached → lever lit (Req 6.8).
   const ready = allAttached && (phase === 'attaching' || phase === 'diagnosis');
@@ -390,9 +400,20 @@ export default function Lab() {
             Organs Stitched: <strong>{lab.attachedOrgans.length}</strong> / {slabOrgans.length}
           </span>
           {!allAttached ? (
-            <span className="lab-hud-bar__hint">
-              Drag donor limbs onto the body or click <strong>Stitch</strong> on any toe tag
-            </span>
+            <>
+              <span className="lab-hud-bar__hint">
+                Drag donor limbs onto the body or click <strong>Stitch</strong>
+              </span>
+              <button
+                type="button"
+                className="btn btn--life"
+                style={{ padding: '0.35rem 0.78rem', fontSize: '0.75rem' }}
+                onClick={stitchAllRemaining}
+                data-testid="stitch-all-cta"
+              >
+                ⚡ Stitch All
+              </button>
+            </>
           ) : (
             <button
               type="button"

@@ -13,7 +13,7 @@ import {
   type LoggedEvent,
   type StitchService,
 } from '../services/fusion/service';
-import { buildHeroCreature, findShowcaseEntry, HERO_CREATURE_ID } from '../services/showcase/data';
+import { buildShowcaseCreature, findShowcaseEntry } from '../services/showcase/data';
 
 export const SSE_HEARTBEAT_MS = 15_000;
 
@@ -53,7 +53,7 @@ export const stitchRoutes: FastifyPluginAsync<{
         'X-Accel-Buffering': 'no',
         'Cross-Origin-Resource-Policy': 'cross-origin',
       });
-      const hero = buildHeroCreature(sessionId);
+      const hero = buildShowcaseCreature(skeletonRepo, sessionId);
       const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
       const events: StitchEvent[] = [
         { type: 'plan_ready', fusionPlan: hero.fusionPlan },
@@ -63,7 +63,7 @@ export const stitchRoutes: FastifyPluginAsync<{
           { type: 'organ_attached', organ: f.organ, filePaths: [f.path] },
         ]),
         { type: 'generation_complete' },
-        { type: 'stitch_complete', sessionId, creatureId: HERO_CREATURE_ID },
+        { type: 'stitch_complete', sessionId, creatureId: hero.creatureId },
       ];
       let seq = 0;
       for (const ev of events) {

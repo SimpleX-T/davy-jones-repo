@@ -85,10 +85,16 @@ export function CinemaChrome() {
     if (key === prevChapter.current) return;
     prevChapter.current = key;
     if (key === 'harbor' || reducedMotion) return;
-    setCard(CHAPTERS[current]);
-    soundscape.playChapterChime();
-    const t = setTimeout(() => setCard(null), 1850);
-    return () => clearTimeout(t);
+    const chapter = CHAPTERS[current];
+    const show = setTimeout(() => {
+      setCard(chapter);
+      soundscape.playChapterChime();
+    }, 0);
+    const hide = setTimeout(() => setCard(null), 1850);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
   }, [current, reducedMotion]);
 
   useEffect(() => {

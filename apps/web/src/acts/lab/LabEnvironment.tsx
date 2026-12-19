@@ -78,7 +78,9 @@ export function LabEnvironment({ reducedMotion, surge, lowTier }: LabEnvironment
     <>
       <color attach="background" args={['#08070f']} />
       <fogExp2 attach="fog" args={[LAB_FOG, 0.012]} />
-      <ambientLight color="#38304a" intensity={0.45} />
+      <ambientLight color="#4d4868" intensity={0.72} />
+      <directionalLight position={[3, 7, 8]} color="#e6d6bc" intensity={0.95} />
+      <directionalLight position={[-6, 5, 4]} color="#7ec4ff" intensity={0.65} />
 
       {/* Overhead sodium-amber surgical arc lamp */}
       <spotLight
